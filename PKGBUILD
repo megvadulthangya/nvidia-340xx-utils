@@ -447,7 +447,7 @@ sha256sums=('995d44fef587ff5284497a47a95d71adbee0c13020d615e940ac928f180f5b77'
             '0ce6dd386a9fc1e8393b3f97c7b17cb9d1aab824ae7026d936738c3dae255fa3'
             'ee60e3d664c317045da6c509ee500674df1c126977ec87526bd30c2c919b4546'
             '85de626e0e007b00bff41d14ac71d46c5f7652e4e960b1317cfe8c985858a50b'
-            '480b4192dc17dae68268c15b7b59703849e364f7126e46e16a79c2b2def36912')
+            '27bb26bba4dd6e8fb71188301907ce6fc4494084e928dae56b01ded8ff7511e4')
 
 # =============================================================================
 # SYMLINK GENERÁTOR – a .so SONAME-ekhez szükséges linkek létrehozása.
@@ -634,6 +634,14 @@ EOF_HEADER
     # -----------------------------------------------------------------------
     if ! grep -q "nvidia-uvm" dkms.conf; then
         cat uvm/dkms.conf.fragment >> dkms.conf
+    fi
+    # Register the dedicated NVIDIA workqueue helper as the third DKMS module.
+    if ! grep -q '^BUILT_MODULE_NAME\[2\]="nvidia-340xx-wq"$' dkms.conf; then
+        printf '%s\n' \
+            'BUILT_MODULE_NAME[2]="nvidia-340xx-wq"' \
+            'BUILT_MODULE_LOCATION[2]="."' \
+            'DEST_MODULE_LOCATION[2]="/kernel/drivers/video"' \
+            >> dkms.conf
     fi
     sed -i "s/__JOBS/`nproc`/" dkms.conf
     sed -i -E 's/^([[:space:]]*)CLEAN/\1clean/' dkms.conf

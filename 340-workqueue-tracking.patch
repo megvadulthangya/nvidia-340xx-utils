@@ -67,55 +67,46 @@
  #
  
 -module-sign: $(MODULE_OBJECT)
--	$(NVQ)if [ -z "$(MODSECKEY)" ] || [ -z "$(MODPUBKEY)" ]; then \
+-   $(NVQ)if [ -z "$(MODSECKEY)" ] || [ -z "$(MODPUBKEY)" ]; then \
 +module-sign: module
-+	$(NVQ)if [ -z "$(MODSECKEY)" ] || [ -z "$(MODPUBKEY)" ]; then \
- 	 echo "ERROR: MODSECKEY and MODPUBKEY must be set to sign modules!"; \
- 	 exit 1; \
- 	elif ! [ -f "$(MODSECKEY)" ]; then \
++   $(NVQ)if [ -z "$(MODSECKEY)" ] || [ -z "$(MODPUBKEY)" ]; then \
+     echo "ERROR: MODSECKEY and MODPUBKEY must be set to sign modules!"; \
+     exit 1; \
+    elif ! [ -f "$(MODSECKEY)" ]; then \
 @@ -334,12 +338,14 @@
- 	HASH=$(CONFIG_MODULE_SIG_HASH); \
-+	HASH_RC=0; \
+    HASH=$(CONFIG_MODULE_SIG_HASH); \
++   HASH_RC=0; \
   if [ -z "$$HASH" ]; then \
- 	 HASH=$$($(CONFTEST) guess_module_signing_hash | sed s/\"//g); \
-+	 HASH_RC=$$?; \
- 	fi; \
--	if [ $$? -eq 0 ] && [ -n $$HASH ]; then \
--	 "$(MOD_SIGN_CMD)" $$HASH "$(MODSECKEY)" "$(MODPUBKEY)" \
+     HASH=$$($(CONFTEST) guess_module_signing_hash | sed s/\"//g); \
++    HASH_RC=$$?; \
+    fi; \
+-   if [ $$? -eq 0 ] && [ -n $$HASH ]; then \
+-    "$(MOD_SIGN_CMD)" $$HASH "$(MODSECKEY)" "$(MODPUBKEY)" \
 - "$(MODULE_OBJECT)"; \
--	 if [ $$? -eq 0 ]; then \
--	 exit 0; \
--	 fi; \
--	fi; \
--	"$(MOD_SIGN_CMD)" "$(MODSECKEY)" "$(MODPUBKEY)" $(MODULE_OBJECT)
-+	for MODULE in $(NVIDIA_MODULE_OBJECTS); do \
-+	 if [ $$HASH_RC -eq 0 ] && [ -n "$$HASH" ]; then \
-+	  if "$(MOD_SIGN_CMD)" "$$HASH" "$(MODSECKEY)" "$(MODPUBKEY)" "$$MODULE"; then \
-+	   continue; \
-+	  fi; \
-+	 fi; \
-+	 "$(MOD_SIGN_CMD)" "$(MODSECKEY)" "$(MODPUBKEY)" "$$MODULE" || exit $$?; \
-+	done
+-    if [ $$? -eq 0 ]; then \
+-    exit 0; \
+-    fi; \
+-   fi; \
+-   "$(MOD_SIGN_CMD)" "$(MODSECKEY)" "$(MODPUBKEY)" $(MODULE_OBJECT)
++   for MODULE in $(NVIDIA_MODULE_OBJECTS); do \
++    if [ $$HASH_RC -eq 0 ] && [ -n "$$HASH" ]; then \
++     if "$(MOD_SIGN_CMD)" "$$HASH" "$(MODSECKEY)" "$(MODPUBKEY)" "$$MODULE"; then \
++      continue; \
++     fi; \
++    fi; \
++    "$(MOD_SIGN_CMD)" "$(MODSECKEY)" "$(MODPUBKEY)" "$$MODULE" || exit $$?; \
++   done
 @@ -350,4 +356,4 @@
  module-install: suser-sanity-check module
- 	$(NVQ)mkdir -p $(MODULE_ROOT)/video; \
--	install -m 0664 -o root -g root $(MODULE_OBJECT) $(MODULE_ROOT)/video; \
-+	install -m 0664 -o root -g root $(NVIDIA_MODULE_OBJECTS) $(MODULE_ROOT)/video; \
- 	PATH="$(PATH):/bin:/sbin" depmod -a
+    $(NVQ)mkdir -p $(MODULE_ROOT)/video; \
+-   install -m 0664 -o root -g root $(MODULE_OBJECT) $(MODULE_ROOT)/video; \
++   install -m 0664 -o root -g root $(NVIDIA_MODULE_OBJECTS) $(MODULE_ROOT)/video; \
+    PATH="$(PATH):/bin:/sbin" depmod -a
 @@ -394,3 +400,4 @@
- 	$(NVQ)$(RM) -f $(MODULE_GLUE_OBJS) $(KERNEL_GLUE_OBJS)
- 	$(NVQ)$(RM) -f build-in.o nv-linux*.o *.d .*.cmd .*.flags
-+	$(NVQ)$(RM) -f nv-workqueue.o
- 	$(NVQ)$(RM) -f $(MODULE_NAME)*.o $(MODULE_NAME)*.ko*
---- a/dkms.conf
-+++ b/dkms.conf
-@@ -10,3 +10,6 @@
- DEST_MODULE_LOCATION[1]="/kernel/drivers/video"
- MAKE[0]+="; IGNORE_PREEMPT_RT_PRESENCE=1 make -C uvm module KERNEL_UNAME=${kernelver} KBUILD_EXTMOD=${dkms_tree}/${PACKAGE_NAME}/${PACKAGE_VERSION}/build/uvm"
- clean+="; IGNORE_PREEMPT_RT_PRESENCE=1 make -C uvm clean"
-+BUILT_MODULE_NAME[2]="nvidia-340xx-wq"
-+BUILT_MODULE_LOCATION[2]="."
-+DEST_MODULE_LOCATION[2]="/kernel/drivers/video"
+    $(NVQ)$(RM) -f $(MODULE_GLUE_OBJS) $(KERNEL_GLUE_OBJS)
+    $(NVQ)$(RM) -f build-in.o nv-linux*.o *.d .*.cmd .*.flags
++   $(NVQ)$(RM) -f nv-workqueue.o
+    $(NVQ)$(RM) -f $(MODULE_NAME)*.o $(MODULE_NAME)*.ko*
 --- a/os-interface.c
 +++ b/os-interface.c
 @@ -9,6 +9,13 @@
