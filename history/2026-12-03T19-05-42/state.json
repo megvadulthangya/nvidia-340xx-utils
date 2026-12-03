@@ -1,0 +1,94 @@
+{
+  "builds": {
+    "340xx/normal/linux-next-nvidia-340xx": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 0,
+      "status": "not-built",
+      "suspicious_total": 0
+    },
+    "340xx/normal/linux61-nvidia-340xx": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 0,
+      "status": "not-built",
+      "suspicious_total": 0
+    },
+    "340xx/normal/linux612-nvidia-340xx": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 0,
+      "status": "not-built",
+      "suspicious_total": 0
+    },
+    "340xx/normal/linux618-nvidia-340xx": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 0,
+      "status": "not-built",
+      "suspicious_total": 0
+    },
+    "340xx/normal/linux66-nvidia-340xx": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 0,
+      "status": "not-built",
+      "suspicious_total": 0
+    },
+    "340xx/normal/linux73-nvidia-340xx": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 0,
+      "status": "not-built",
+      "suspicious_total": 0
+    },
+    "340xx/normal/linux74-nvidia-340xx": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 0,
+      "status": "not-built",
+      "suspicious_total": 0
+    },
+    "340xx/rt/linux61-rt-nvidia-340xx": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 0,
+      "status": "not-built",
+      "suspicious_total": 0
+    },
+    "340xx/rt/linux612-rt-nvidia-340xx": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 0,
+      "status": "not-built",
+      "suspicious_total": 0
+    },
+    "340xx/rt/linux66-rt-nvidia-340xx": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 0,
+      "status": "not-built",
+      "suspicious_total": 0
+    },
+    "340xx/utils/nvidia-340xx-utils": {
+      "clean_total": 0,
+      "clean_uniq": 0,
+      "err_count": 0,
+      "noise_total": 0,
+      "status": "failed",
+      "suspicious_total": 0
+    }
+  },
+  "clean_signatures": {},
+  "timestamp": "2026-12-03T19-05-42"
+}
