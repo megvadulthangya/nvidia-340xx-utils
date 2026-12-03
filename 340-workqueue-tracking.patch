@@ -1,0 +1,500 @@
+--- a/nv-linux.h
++++ b/nv-linux.h
+@@ -1702,11 +1702,19 @@
+ typedef struct nv_work_s {
+     nv_task_t task;
+     void *data;
+ } nv_work_t;
+ 
+-#define NV_TASKQUEUE_SCHEDULE(work) schedule_work(work)
+-#define NV_TASKQUEUE_FLUSH()                           \
+-    flush_scheduled_work();
++int NV_API_CALL nv_workqueue_init(void);
++void NV_API_CALL nv_workqueue_shutdown(void);
++int NV_API_CALL nv_workqueue_schedule(nv_task_t *work);
++void NV_API_CALL nv_workqueue_complete(void);
++void NV_API_CALL nv_workqueue_flush(void);
++
++int nvidia_340xx_wq_queue(nv_task_t *work);
++void nvidia_340xx_wq_flush(void);
++
++#define NV_TASKQUEUE_SCHEDULE(work) nv_workqueue_schedule(work)
++#define NV_TASKQUEUE_FLUSH() nv_workqueue_flush()
+ #if (NV_INIT_WORK_ARGUMENT_COUNT == 2)
+ #define NV_TASKQUEUE_INIT(tq,handler,data)             \
+     {                                                  \
+--- a/nv.h
++++ b/nv.h
+@@ -388,5 +388,6 @@
+ #define NV_FLAG_SKIP_CFG_CHECK         0x2000
+ #define NV_FLAG_UNBIND_LOCK            0x4000
++#define NV_FLAG_GVI_STOPPING           0x8000
+ 
+ #define NV_PM_ACPI_HIBERNATE    0x0001
+ #define NV_PM_ACPI_STANDBY      0x0002
+--- a/Makefile
++++ b/Makefile
+@@ -205,5 +205,15 @@
+ src ?= .
+ include $(src)/nvidia-modules-common.mk
++
++# Build the helper once for a normal module, or alongside the frontend in
++# multiple-instance mode. Do not rebuild it concurrently for every instance.
++ifeq ($(NV_MODULE_SUFFIX),)
++obj-m += nvidia-340xx-wq.o
++nvidia-340xx-wq-y := nv-workqueue.o
++else ifeq ($(NV_MODULE_SUFFIX),frontend)
++obj-m += nvidia-340xx-wq.o
++nvidia-340xx-wq-y := nv-workqueue.o
++endif
+ 
+ #
+ # Generate multiple targets at runtime depending on the items present in
+--- a/nvidia-modules-common.mk
++++ b/nvidia-modules-common.mk
+@@ -127,4 +127,8 @@
+ MODULE_OBJECT := $(MODULE_NAME).ko
++NVIDIA_MODULE_OBJECTS := $(MODULE_OBJECT)
++ifeq ($(MODULE_BASENAME),nvidia)
++NVIDIA_MODULE_OBJECTS += nvidia-340xx-wq.ko
++endif
+ 
+ ifneq ($(KERNELRELEASE),)
+ # Begin of Kbuild section
+@@ -316,9 +320,9 @@
+ # Sign the NVIDIA kernel module with the provided key. In the multiple NVIDIA
+ # kernel module case only the specified module is built and signed.
+ #
+ 
+-module-sign: $(MODULE_OBJECT)
+-	$(NVQ)if [ -z "$(MODSECKEY)" ] || [ -z "$(MODPUBKEY)" ]; then \
++module-sign: module
++	$(NVQ)if [ -z "$(MODSECKEY)" ] || [ -z "$(MODPUBKEY)" ]; then \
+ 	 echo "ERROR: MODSECKEY and MODPUBKEY must be set to sign modules!"; \
+ 	 exit 1; \
+ 	elif ! [ -f "$(MODSECKEY)" ]; then \
+@@ -334,12 +338,14 @@
+ 	HASH=$(CONFIG_MODULE_SIG_HASH); \
++	HASH_RC=0; \
+  if [ -z "$$HASH" ]; then \
+ 	 HASH=$$($(CONFTEST) guess_module_signing_hash | sed s/\"//g); \
++	 HASH_RC=$$?; \
+ 	fi; \
+-	if [ $$? -eq 0 ] && [ -n $$HASH ]; then \
+-	 "$(MOD_SIGN_CMD)" $$HASH "$(MODSECKEY)" "$(MODPUBKEY)" \
+- "$(MODULE_OBJECT)"; \
+-	 if [ $$? -eq 0 ]; then \
+-	 exit 0; \
+-	 fi; \
+-	fi; \
+-	"$(MOD_SIGN_CMD)" "$(MODSECKEY)" "$(MODPUBKEY)" $(MODULE_OBJECT)
++	for MODULE in $(NVIDIA_MODULE_OBJECTS); do \
++	 if [ $$HASH_RC -eq 0 ] && [ -n "$$HASH" ]; then \
++	  if "$(MOD_SIGN_CMD)" "$$HASH" "$(MODSECKEY)" "$(MODPUBKEY)" "$$MODULE"; then \
++	   continue; \
++	  fi; \
++	 fi; \
++	 "$(MOD_SIGN_CMD)" "$(MODSECKEY)" "$(MODPUBKEY)" "$$MODULE" || exit $$?; \
++	done
+@@ -350,4 +356,4 @@
+ module-install: suser-sanity-check module
+ 	$(NVQ)mkdir -p $(MODULE_ROOT)/video; \
+-	install -m 0664 -o root -g root $(MODULE_OBJECT) $(MODULE_ROOT)/video; \
++	install -m 0664 -o root -g root $(NVIDIA_MODULE_OBJECTS) $(MODULE_ROOT)/video; \
+ 	PATH="$(PATH):/bin:/sbin" depmod -a
+@@ -394,3 +400,4 @@
+ 	$(NVQ)$(RM) -f $(MODULE_GLUE_OBJS) $(KERNEL_GLUE_OBJS)
+ 	$(NVQ)$(RM) -f build-in.o nv-linux*.o *.d .*.cmd .*.flags
++	$(NVQ)$(RM) -f nv-workqueue.o
+ 	$(NVQ)$(RM) -f $(MODULE_NAME)*.o $(MODULE_NAME)*.ko*
+--- a/dkms.conf
++++ b/dkms.conf
+@@ -10,3 +10,6 @@
+ DEST_MODULE_LOCATION[1]="/kernel/drivers/video"
+ MAKE[0]+="; IGNORE_PREEMPT_RT_PRESENCE=1 make -C uvm module KERNEL_UNAME=${kernelver} KBUILD_EXTMOD=${dkms_tree}/${PACKAGE_NAME}/${PACKAGE_VERSION}/build/uvm"
+ clean+="; IGNORE_PREEMPT_RT_PRESENCE=1 make -C uvm clean"
++BUILT_MODULE_NAME[2]="nvidia-340xx-wq"
++BUILT_MODULE_LOCATION[2]="."
++DEST_MODULE_LOCATION[2]="/kernel/drivers/video"
+--- a/os-interface.c
++++ b/os-interface.c
+@@ -9,6 +9,13 @@
+  */
+ 
+ #define  __NO_VERSION__
++#include <linux/atomic.h>
++#include <linux/errno.h>
++#include <linux/spinlock.h>
++#include <linux/version.h>
++#include <linux/wait.h>
++#include <linux/workqueue.h>
++
+ #include "nv-misc.h"
+ 
+ #include "os-interface.h"
+@@ -664,4 +671,9 @@
+ 
+ 
+ 
++static DEFINE_SPINLOCK(nv_workqueue_state_lock);
++static DECLARE_WAIT_QUEUE_HEAD(nv_workqueue_wait_queue);
++static atomic_t nv_workqueue_pending = ATOMIC_INIT(0);
++static NvBool nv_workqueue_accepting = NV_FALSE;
++
+ #define MAX_ERROR_STRING 512
+@@ -1018,6 +1030,104 @@
+     }
+ }
+ 
++/*
++ * Keep NVIDIA work on a private queue. Flushing a system-wide workqueue can
++ * wait for unrelated kernel work and can introduce lock-ordering problems.
++ */
++static void nv_workqueue_flush_private_queue(void)
++{
++    nvidia_340xx_wq_flush();
++}
++
++int NV_API_CALL nv_workqueue_init(void)
++{
++    unsigned long flags;
++    int status = 0;
++
++    spin_lock_irqsave(&nv_workqueue_state_lock, flags);
++
++    if (nv_workqueue_accepting ||
++        atomic_read(&nv_workqueue_pending) != 0)
++    {
++        status = -EBUSY;
++    }
++    else
++    {
++        nv_workqueue_accepting = NV_TRUE;
++    }
++
++    spin_unlock_irqrestore(&nv_workqueue_state_lock, flags);
++
++    return status;
++}
++
++void NV_API_CALL nv_workqueue_shutdown(void)
++{
++    unsigned long flags;
++
++    for (;;)
++    {
++        wait_event(nv_workqueue_wait_queue,
++                   atomic_read(&nv_workqueue_pending) == 0);
++
++        spin_lock_irqsave(&nv_workqueue_state_lock, flags);
++
++        if (atomic_read(&nv_workqueue_pending) == 0)
++        {
++            nv_workqueue_accepting = NV_FALSE;
++            spin_unlock_irqrestore(&nv_workqueue_state_lock, flags);
++            break;
++        }
++
++        spin_unlock_irqrestore(&nv_workqueue_state_lock, flags);
++    }
++
++    nv_workqueue_flush_private_queue();
++}
++
++int NV_API_CALL nv_workqueue_schedule(nv_task_t *work)
++{
++    unsigned long flags;
++    int queued;
++    int wake = 0;
++
++    spin_lock_irqsave(&nv_workqueue_state_lock, flags);
++
++    if (!nv_workqueue_accepting)
++    {
++        spin_unlock_irqrestore(&nv_workqueue_state_lock, flags);
++        return 0;
++    }
++
++    atomic_inc(&nv_workqueue_pending);
++
++    /* Queue before releasing the lock so shutdown cannot miss this item. */
++    queued = nvidia_340xx_wq_queue(work);
++    if (!queued)
++        wake = atomic_dec_and_test(&nv_workqueue_pending);
++
++    spin_unlock_irqrestore(&nv_workqueue_state_lock, flags);
++
++    if (wake)
++        wake_up(&nv_workqueue_wait_queue);
++
++    return queued;
++}
++
++void NV_API_CALL nv_workqueue_complete(void)
++{
++    if (atomic_dec_and_test(&nv_workqueue_pending))
++        wake_up(&nv_workqueue_wait_queue);
++}
++
++void NV_API_CALL nv_workqueue_flush(void)
++{
++    wait_event(nv_workqueue_wait_queue,
++               atomic_read(&nv_workqueue_pending) == 0);
++
++    nv_workqueue_flush_private_queue();
++}
++
+ static void os_execute_work_item(
+     NV_TASKQUEUE_DATA_T *data
+ )
+@@ -1029,16 +1139,17 @@
+     nv_work_t *work = NV_TASKQUEUE_UNPACK_DATA(data);
+     nv_stack_t *sp = NULL;
+ 
+-    NV_KMEM_CACHE_ALLOC_STACK(sp);
+-    if (sp == NULL)
++    NV_KMEM_CACHE_ALLOC_STACK(sp);
++    if (sp != NULL)
+     {
+-        nv_printf(NV_DBG_ERRORS, "NVRM: failed to allocate stack!\n");
+-        return;
++        rm_execute_work_item(sp, work->data);
++        NV_KMEM_CACHE_FREE_STACK(sp);
+     }
+-
+-    rm_execute_work_item(sp, work->data);
++    else
++    {
++        nv_printf(NV_DBG_ERRORS, "NVRM: failed to allocate stack!\n");
++    }
+ 
+     os_free_mem((void *)work);
+-
+-    NV_KMEM_CACHE_FREE_STACK(sp);
++    nv_workqueue_complete();
+ }
+@@ -1052,6 +1163,11 @@
+     NV_TASKQUEUE_INIT(&work->task, os_execute_work_item,
+                       (void *)work);
+-    NV_TASKQUEUE_SCHEDULE(&work->task);
++
++    if (!NV_TASKQUEUE_SCHEDULE(&work->task))
++    {
++        os_free_mem((void *)work);
++        return RM_ERR_NOT_READY;
++    }
+ 
+     return RM_OK;
+ }
+--- /dev/null
++++ b/nv-workqueue.c
+@@ -0,0 +1,63 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Dedicated workqueue for the NVIDIA 340xx kernel module.
++ *
++ * This helper is GPL-licensed because workqueue allocation and destruction
++ * are GPL-only kernel APIs. The proprietary nvidia.ko module uses only the
++ * non-GPL exported queue and flush wrappers below.
++ */
++
++#include <linux/errno.h>
++#include <linux/export.h>
++#include <linux/init.h>
++#include <linux/module.h>
++#include <linux/version.h>
++#include <linux/workqueue.h>
++
++static struct workqueue_struct *nvidia_340xx_wq;
++
++int nvidia_340xx_wq_queue(struct work_struct *work);
++void nvidia_340xx_wq_flush(void);
++
++int nvidia_340xx_wq_queue(struct work_struct *work)
++{
++    return queue_work(nvidia_340xx_wq, work);
++}
++EXPORT_SYMBOL(nvidia_340xx_wq_queue);
++
++void nvidia_340xx_wq_flush(void)
++{
++    __flush_workqueue(nvidia_340xx_wq);
++}
++EXPORT_SYMBOL(nvidia_340xx_wq_flush);
++
++static int __init nvidia_340xx_wq_module_init(void)
++{
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 18, 0)
++    nvidia_340xx_wq = alloc_workqueue("nvidia-340xx", WQ_PERCPU, 0);
++#else
++    nvidia_340xx_wq = alloc_workqueue("nvidia-340xx", 0, 0);
++#endif
++
++    if (nvidia_340xx_wq == NULL)
++        return -ENOMEM;
++
++    return 0;
++}
++
++static void __exit nvidia_340xx_wq_module_exit(void)
++{
++    if (nvidia_340xx_wq != NULL)
++    {
++        drain_workqueue(nvidia_340xx_wq);
++        destroy_workqueue(nvidia_340xx_wq);
++        nvidia_340xx_wq = NULL;
++    }
++}
++
++module_init(nvidia_340xx_wq_module_init);
++module_exit(nvidia_340xx_wq_module_exit);
++
++MODULE_DESCRIPTION("Dedicated workqueue for NVIDIA 340xx");
++MODULE_LICENSE("GPL");
++
+--- a/nv-gvi.c
++++ b/nv-gvi.c
+@@ -29,7 +29,8 @@
+     BOOL ret = TRUE;
+ 
+     ret = rm_gvi_isr(nvl->isr_sp, nv, &need_to_run_bottom_half);
+-    if (need_to_run_bottom_half && !(nv->flags & NV_FLAG_GVI_IN_SUSPEND))
++    if (need_to_run_bottom_half &&
++        !(nv->flags & (NV_FLAG_GVI_IN_SUSPEND | NV_FLAG_GVI_STOPPING)))
+     {
+         NV_TASKQUEUE_SCHEDULE(&nvl->work.task);
+     }
+@@ -47,6 +48,8 @@
+     nv_work_t *work = NV_TASKQUEUE_UNPACK_DATA(data);
+     nv_linux_state_t *nvl = (nv_linux_state_t *)work->data;
+     nv  = NV_STATE_PTR(nvl);
+ 
+-    rm_gvi_bh(nvl->isr_bh_sp, nv);
++    if (!(nv->flags & NV_FLAG_GVI_STOPPING))
++        rm_gvi_bh(nvl->isr_bh_sp, nv);
++    nv_workqueue_complete();
+ }
+@@ -80,14 +83,17 @@
+     nv = NV_STATE_PTR(lnv);
+ 
+-    status = rm_shutdown_gvi_device(sp, nv);
++    nv->flags |= NV_FLAG_GVI_IN_SUSPEND;
++
++    synchronize_irq(nv->interrupt_line);
++    NV_TASKQUEUE_FLUSH();
++
++    status = rm_shutdown_gvi_device(sp, nv);
+     if (status != 0)
+     {
++        nv->flags &= ~NV_FLAG_GVI_IN_SUSPEND;
+         nv_printf(NV_DBG_ERRORS, "NVGVI: failed to stop gvi!\n");
+         goto failed;
+     }
+-        
+-    nv->flags |= NV_FLAG_GVI_IN_SUSPEND;
+-
+-    NV_TASKQUEUE_FLUSH();
+-
++    synchronize_irq(nv->interrupt_line);
++
+     status = rm_gvi_suspend(sp, nv);
+@@ -132,9 +138,11 @@
+     }
+ 
+     nv = NV_STATE_PTR(lnv);
++    /* rm_gvi_resume may re-enable GVI interrupts before it returns. */
++    nv->flags &= ~NV_FLAG_GVI_IN_SUSPEND;
+     status = rm_gvi_resume(sp, nv);
+-    if (status == RM_OK)
+-        nv->flags &= ~NV_FLAG_GVI_IN_SUSPEND;
++    if (status != RM_OK)
++        nv->flags |= NV_FLAG_GVI_IN_SUSPEND;
+     NV_KMEM_CACHE_FREE_STACK(sp);
+     return status;
+ }
+--- a/nv.c
++++ b/nv.c
+@@ -772,7 +772,18 @@
+         goto failed4;
+     }
+ 
++    rc = nv_workqueue_init();
++    if (rc != 0)
++    {
++        nv_printf(NV_DBG_ERRORS,
++                  "NVRM: failed to initialize work tracking: %d\n", rc);
++        NV_KMEM_CACHE_FREE_STACK(sp);
++        NV_KMEM_CACHE_DESTROY(nv_stack_t_cache);
++        goto failed4;
++    }
++
+     if (!rm_init_rm(sp))
+     {
++        nv_workqueue_shutdown();
+         NV_KMEM_CACHE_FREE_STACK(sp);
+         NV_KMEM_CACHE_DESTROY(nv_stack_t_cache);
+@@ -816,5 +827,6 @@
+     {
+         rc = -ENODEV;
+         nv_printf(NV_DBG_ERRORS, "NVRM: No NVIDIA graphics adapter found!\n");
++        nv_workqueue_shutdown();
+         goto failed4;
+     }
+@@ -1050,4 +1062,5 @@
+ failed5:
++    nv_workqueue_shutdown();
+     rm_shutdown_rm(sp);
+ 
+     NV_KMEM_CACHE_FREE_STACK(sp);
+@@ -1107,4 +1120,5 @@
+     // Shutdown the resource manager
++    nv_workqueue_shutdown();
+     rm_shutdown_rm(sp);
+ 
+ #if defined(NVCPU_X86_64) && defined(CONFIG_IA32_EMULATION) && \
+@@ -1407,11 +1421,12 @@
+         if (NV_IS_GVI_DEVICE(nv))
+         {
++            nvl->work.data = (void *)nvl;
++            NV_TASKQUEUE_INIT(&nvl->work.task, nv_gvi_kern_bh,
++                              (void *)&nvl->work);
++            nv->flags &= ~NV_FLAG_GVI_STOPPING;
+             rc = request_irq(nv->interrupt_line, nv_gvi_kern_isr,
+                              IRQF_SHARED, NV_DEV_NAME, (void *)nvl);
+             if (rc == 0)
+             {
+-                nvl->work.data = (void *)nvl;
+-                NV_TASKQUEUE_INIT(&nvl->work.task, nv_gvi_kern_bh,
+-                                  (void *)&nvl->work);
+                 rm_init_gvi_device(sp, nv);
+                 goto done;
+@@ -1567,6 +1582,9 @@
+         if (NV_IS_GVI_DEVICE(nv))
+         {
+-            rm_shutdown_gvi_device(sp, nv);
++            nv->flags |= NV_FLAG_GVI_STOPPING;
++            synchronize_irq(nv->interrupt_line);
+             NV_TASKQUEUE_FLUSH();
++            rm_shutdown_gvi_device(sp, nv);
++            synchronize_irq(nv->interrupt_line);
+             free_irq(nv->interrupt_line, (void *)nvl);
+         }
+@@ -3010,5 +3028,17 @@
+         {
+             rm_disable_gpu_state_persistence(sp, nv);
+         }
+-        NV_SHUTDOWN_ADAPTER(sp, nv, nvl);
++        if (NV_IS_GVI_DEVICE(nv))
++        {
++            nv->flags |= NV_FLAG_GVI_STOPPING;
++            synchronize_irq(nv->interrupt_line);
++            NV_TASKQUEUE_FLUSH();
++            rm_shutdown_gvi_device(sp, nv);
++            synchronize_irq(nv->interrupt_line);
++            free_irq(nv->interrupt_line, (void *)nvl);
++        }
++        else
++        {
++            NV_SHUTDOWN_ADAPTER(sp, nv, nvl);
++        }
+         NV_KMEM_CACHE_FREE_STACK(nvl->timer_sp);

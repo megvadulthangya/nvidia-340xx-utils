@@ -1,0 +1,2019 @@
+debug: parse_git_mode_changes: found 0 mode change(s)
+
+Found 9 patch operation(s) to perform.
+Fuzzy matching enabled with threshold: 0.70
+debug: apply_patches_to_dir: applying 9 patch(es) to '.' (dry_run=true, fuzz=0.70)
+debug:   [1/9] Applying patch for 'nv-linux.h' (1 hunk(s))
+Applying patch to: nv-linux.h
+debug:   apply_patch_to_file: target_dir='.', hunks=1, dry_run=true, fuzz=0.70
+trace:   Checking path safety for base '.' and relative path 'nv-linux.h'
+trace:   ensure_path_is_safe: canonicalized base directory '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel'
+trace:   ensure_path_is_safe: processing component 'Normal("nv-linux.h")' on virtual path '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel'
+trace:   Path safety verified: 'nv-linux.h' safely resolves to '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel/nv-linux.h'
+debug:   Resolved safe target path: '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel/nv-linux.h'
+debug:   Target file exists: '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel/nv-linux.h'. Reading content...
+trace:     Read 90154 bytes (2382 lines) from target file.
+debug:   Applying patch logic to content in-memory...
+debug: apply_patch_to_content: patch for 'nv-linux.h' (1 hunks), original content: 90154 bytes
+debug:   apply_patch_to_lines called with 2382 lines of original content.
+debug: resolve_hunk_line_hints: evaluating 1 hunk(s) across 2382 target lines
+trace: Hunk::get_match_block: extracted 11 match line(s)
+trace:   Hunk 1: already has explicit line hint 1702
+trace: resolve_hunk_line_hints: beginning relaxation pass 1
+debug: resolve_hunk_line_hints: completed hint resolution. 1/1 hunk(s) have anchors.
+debug: HunkApplier: initialized with 1 hunk(s) across 2382 line(s) of target content (fuzz_factor=0.70, dry_run=true)
+trace: HunkApplier::set_original_newline_status: original_ends_with_newline=true
+debug: apply_hunk_to_lines: applying hunk with 22 line(s) against target with 2382 line(s)
+trace: Hunk::get_match_block: extracted 11 match line(s)
+trace:   Match block: ["typedef struct nv_work_s {", "    nv_task_t task;", "    void *data;", "} nv_work_t;", "", "#define NV_TASKQUEUE_SCHEDULE(work) schedule_work(work)", "#define NV_TASKQUEUE_FLUSH()                           \\", "    flush_scheduled_work();", "#if (NV_INIT_WORK_ARGUMENT_COUNT == 2)", "#define NV_TASKQUEUE_INIT(tq,handler,data)             \\", "    {                                                  \\"]
+trace: Hunk::get_replace_block: extracted 19 replacement line(s)
+trace:   Replace block: ["typedef struct nv_work_s {", "    nv_task_t task;", "    void *data;", "} nv_work_t;", "", "int NV_API_CALL nv_workqueue_init(void);", "void NV_API_CALL nv_workqueue_shutdown(void);", "int NV_API_CALL nv_workqueue_schedule(nv_task_t *work);", "void NV_API_CALL nv_workqueue_complete(void);", "void NV_API_CALL nv_workqueue_flush(void);", "", "int nvidia_340xx_wq_queue(nv_task_t *work);", "void nvidia_340xx_wq_flush(void);", "", "#define NV_TASKQUEUE_SCHEDULE(work) nv_workqueue_schedule(work)", "#define NV_TASKQUEUE_FLUSH() nv_workqueue_flush()", "#if (NV_INIT_WORK_ARGUMENT_COUNT == 2)", "#define NV_TASKQUEUE_INIT(tq,handler,data)             \\", "    {                                                  \\"]
+trace: Hunk::has_changes: true
+trace: Hunk::get_match_block: extracted 11 match line(s)
+trace: Hunk::required_match_span: calculated required match span as 3 line(s) (first_match_idx=Some(5), last_match_idx=Some(7))
+trace: DefaultHunkFinder::find_candidate_locations: match block len=11, required_match_span=3, target lines=2382
+trace:   find_hunk_location_internal: match_block has 11 lines (entropy=true), target has 2382 lines
+trace:   find_hunk_location_internal called for a hunk with 11 lines to match against 2382 target lines.
+trace:     Attempting exact match for hunk (match block has 11 line(s))...
+trace: tie_break_with_line_number: strategy='exact', hint=Some(1702), entropy=true
+trace:       Found 1 exact match candidate at index: 1701
+trace:     tie_break: Only one match found for 'exact' match at index 1701. No tie-break needed.
+debug:     Strategy 1 (Exact): found unique exact match at index 1701.
+trace:   Pruned candidates by min_span 3: 1 -> 1 candidate(s)
+trace: DefaultHunkFinder::find_candidate_locations: returning 1 candidate(s)
+debug:   Found 1 candidate location(s) for hunk. Testing sequentially...
+trace:   Evaluating candidate 1/1 at location HunkLocation { start_index: 1701, length: 11 } (match_type: Exact)
+debug:   Found location HunkLocation { start_index: 1701, length: 11 } with match type Exact. Applying changes.
+debug:   try_apply_hunk_at_location: target line 1702 (length 11), match_type=Exact, total target lines=2382.
+trace: Hunk::get_match_block: extracted 11 match line(s)
+trace:     Match block lines: 11 | Total hunk lines: 22
+trace:     Target slice to replace: ["typedef struct nv_work_s {", "    nv_task_t task;", "    void *data;", "} nv_work_t;", "", "#define NV_TASKQUEUE_SCHEDULE(work) schedule_work(work)", "#define NV_TASKQUEUE_FLUSH()                           \\", "    flush_scheduled_work();", "#if (NV_INIT_WORK_ARGUMENT_COUNT == 2)", "#define NV_TASKQUEUE_INIT(tq,handler,data)             \\", "    {                                                  \\"]
+trace:     Ellipsis flags: has_ellipsis=false, is_literal_match=false, is_wildcard_gap_match=false
+trace:     Applying hunk via exact logic.
+debug:     Exact match replacement generated 19 line(s) to replace 11 line(s).
+trace:     Replacement block content: ["typedef struct nv_work_s {", "    nv_task_t task;", "    void *data;", "} nv_work_t;", "", "int NV_API_CALL nv_workqueue_init(void);", "void NV_API_CALL nv_workqueue_shutdown(void);", "int NV_API_CALL nv_workqueue_schedule(nv_task_t *work);", "void NV_API_CALL nv_workqueue_complete(void);", "void NV_API_CALL nv_workqueue_flush(void);", "", "int nvidia_340xx_wq_queue(nv_task_t *work);", "void nvidia_340xx_wq_flush(void);", "", "#define NV_TASKQUEUE_SCHEDULE(work) nv_workqueue_schedule(work)", "#define NV_TASKQUEUE_FLUSH() nv_workqueue_flush()", "#if (NV_INIT_WORK_ARGUMENT_COUNT == 2)", "#define NV_TASKQUEUE_INIT(tq,handler,data)             \\", "    {                                                  \\"]
+trace:   Splicing final replacement block into target lines: range [1701..1712], replacement line count=19
+  try_apply_hunk_at_location: successfully spliced hunk at line 1702 (replaced 11 line(s), resulting target lines=2390)
+trace:     Replaced lines: ["typedef struct nv_work_s {", "    nv_task_t task;", "    void *data;", "} nv_work_t;", "", "#define NV_TASKQUEUE_SCHEDULE(work) schedule_work(work)", "#define NV_TASKQUEUE_FLUSH()                           \\", "    flush_scheduled_work();", "#if (NV_INIT_WORK_ARGUMENT_COUNT == 2)", "#define NV_TASKQUEUE_INIT(tq,handler,data)             \\", "    {                                                  \\"]
+debug:   Candidate 1/1 at HunkLocation { start_index: 1701, length: 11 } succeeded! Hunk applied cleanly.
+debug:   HunkApplier: hunk 1 application outcome: Applied { location: HunkLocation { start_index: 1701, length: 11 }, match_type: Exact, replaced_lines: ["typedef struct nv_work_s {", "    nv_task_t task;", "    void *data;", "} nv_work_t;", "", "#define NV_TASKQUEUE_SCHEDULE(work) schedule_work(work)", "#define NV_TASKQUEUE_FLUSH()                           \\", "    flush_scheduled_work();", "#if (NV_INIT_WORK_ARGUMENT_COUNT == 2)", "#define NV_TASKQUEUE_INIT(tq,handler,data)             \\", "    {                                                  \\"] }
+trace:   HunkApplier: hunk 1 applied at line 1702 (len=11), delta=8, target lines now=2390
+  Applying Hunk 1/1...
+debug:     Successfully applied Hunk 1 at line 1702 via Exact
+trace:     Replaced lines:
+trace:       - typedef struct nv_work_s {
+trace:       -     nv_task_t task;
+trace:       -     void *data;
+trace:       - } nv_work_t;
+trace:       - 
+trace:       - #define NV_TASKQUEUE_SCHEDULE(work) schedule_work(work)
+trace:       - #define NV_TASKQUEUE_FLUSH()                           \
+trace:       -     flush_scheduled_work();
+trace:       - #if (NV_INIT_WORK_ARGUMENT_COUNT == 2)
+trace:       - #define NV_TASKQUEUE_INIT(tq,handler,data)             \
+trace:       -     {                                                  \
+debug: HunkApplier::into_content: assembling final content from 2390 line(s) (eof_newline=None, patch_ends_with_newline=true, original_ends_with_newline=true)
+trace: HunkApplier::into_content: resulting content has 90439 bytes (2390 lines, ends_with_newline=true)
+  DRY RUN: Evaluated changes for 'nv-linux.h' (1 hunks, clean=true)
+trace:   Generating diff for dry run...
+debug:   [2/9] Applying patch for 'nv.h' (1 hunk(s))
+Applying patch to: nv.h
+debug:   apply_patch_to_file: target_dir='.', hunks=1, dry_run=true, fuzz=0.70
+trace:   Checking path safety for base '.' and relative path 'nv.h'
+trace:   ensure_path_is_safe: canonicalized base directory '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel'
+trace:   ensure_path_is_safe: processing component 'Normal("nv.h")' on virtual path '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel'
+trace:   Path safety verified: 'nv.h' safely resolves to '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel/nv.h'
+debug:   Resolved safe target path: '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel/nv.h'
+debug:   Target file exists: '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel/nv.h'. Reading content...
+trace:     Read 30401 bytes (747 lines) from target file.
+debug:   Applying patch logic to content in-memory...
+debug: apply_patch_to_content: patch for 'nv.h' (1 hunks), original content: 30401 bytes
+debug:   apply_patch_to_lines called with 747 lines of original content.
+debug: resolve_hunk_line_hints: evaluating 1 hunk(s) across 747 target lines
+trace: Hunk::get_match_block: extracted 5 match line(s)
+trace:   Hunk 1: already has explicit line hint 388
+trace: resolve_hunk_line_hints: beginning relaxation pass 1
+debug: resolve_hunk_line_hints: completed hint resolution. 1/1 hunk(s) have anchors.
+debug: HunkApplier: initialized with 1 hunk(s) across 747 line(s) of target content (fuzz_factor=0.70, dry_run=true)
+trace: HunkApplier::set_original_newline_status: original_ends_with_newline=true
+debug: apply_hunk_to_lines: applying hunk with 6 line(s) against target with 747 line(s)
+trace: Hunk::get_match_block: extracted 5 match line(s)
+trace:   Match block: ["#define NV_FLAG_SKIP_CFG_CHECK         0x2000", "#define NV_FLAG_UNBIND_LOCK            0x4000", "", "#define NV_PM_ACPI_HIBERNATE    0x0001", "#define NV_PM_ACPI_STANDBY      0x0002"]
+trace: Hunk::get_replace_block: extracted 6 replacement line(s)
+trace:   Replace block: ["#define NV_FLAG_SKIP_CFG_CHECK         0x2000", "#define NV_FLAG_UNBIND_LOCK            0x4000", "#define NV_FLAG_GVI_STOPPING           0x8000", "", "#define NV_PM_ACPI_HIBERNATE    0x0001", "#define NV_PM_ACPI_STANDBY      0x0002"]
+trace: Hunk::has_changes: true
+trace: Hunk::get_match_block: extracted 5 match line(s)
+trace: Hunk::required_match_span: calculated required match span as 1 line(s) (first_match_idx=Some(1), last_match_idx=Some(1))
+trace: DefaultHunkFinder::find_candidate_locations: match block len=5, required_match_span=1, target lines=747
+trace:   find_hunk_location_internal: match_block has 5 lines (entropy=true), target has 747 lines
+trace:   find_hunk_location_internal called for a hunk with 5 lines to match against 747 target lines.
+trace:     Attempting exact match for hunk (match block has 5 line(s))...
+trace: tie_break_with_line_number: strategy='exact', hint=Some(388), entropy=true
+trace:       Found 1 exact match candidate at index: 389
+trace:     tie_break: Only one match found for 'exact' match at index 389. No tie-break needed.
+debug:     Strategy 1 (Exact): found unique exact match at index 389.
+trace:   Pruned candidates by min_span 1: 1 -> 1 candidate(s)
+trace: DefaultHunkFinder::find_candidate_locations: returning 1 candidate(s)
+debug:   Found 1 candidate location(s) for hunk. Testing sequentially...
+trace:   Evaluating candidate 1/1 at location HunkLocation { start_index: 389, length: 5 } (match_type: Exact)
+debug:   Found location HunkLocation { start_index: 389, length: 5 } with match type Exact. Applying changes.
+debug:   try_apply_hunk_at_location: target line 390 (length 5), match_type=Exact, total target lines=747.
+trace: Hunk::get_match_block: extracted 5 match line(s)
+trace:     Match block lines: 5 | Total hunk lines: 6
+trace:     Target slice to replace: ["#define NV_FLAG_SKIP_CFG_CHECK         0x2000", "#define NV_FLAG_UNBIND_LOCK            0x4000", "", "#define NV_PM_ACPI_HIBERNATE    0x0001", "#define NV_PM_ACPI_STANDBY      0x0002"]
+trace:     Ellipsis flags: has_ellipsis=false, is_literal_match=false, is_wildcard_gap_match=false
+trace:     Applying hunk via exact logic.
+debug:     Exact match replacement generated 6 line(s) to replace 5 line(s).
+trace:     Replacement block content: ["#define NV_FLAG_SKIP_CFG_CHECK         0x2000", "#define NV_FLAG_UNBIND_LOCK            0x4000", "#define NV_FLAG_GVI_STOPPING           0x8000", "", "#define NV_PM_ACPI_HIBERNATE    0x0001", "#define NV_PM_ACPI_STANDBY      0x0002"]
+trace:   Splicing final replacement block into target lines: range [389..394], replacement line count=6
+  try_apply_hunk_at_location: successfully spliced hunk at line 390 (replaced 5 line(s), resulting target lines=748)
+trace:     Replaced lines: ["#define NV_FLAG_SKIP_CFG_CHECK         0x2000", "#define NV_FLAG_UNBIND_LOCK            0x4000", "", "#define NV_PM_ACPI_HIBERNATE    0x0001", "#define NV_PM_ACPI_STANDBY      0x0002"]
+debug:   Candidate 1/1 at HunkLocation { start_index: 389, length: 5 } succeeded! Hunk applied cleanly.
+debug:   HunkApplier: hunk 1 application outcome: Applied { location: HunkLocation { start_index: 389, length: 5 }, match_type: Exact, replaced_lines: ["#define NV_FLAG_SKIP_CFG_CHECK         0x2000", "#define NV_FLAG_UNBIND_LOCK            0x4000", "", "#define NV_PM_ACPI_HIBERNATE    0x0001", "#define NV_PM_ACPI_STANDBY      0x0002"] }
+trace:   HunkApplier: hunk 1 applied at line 390 (len=5), delta=1, target lines now=748
+  Applying Hunk 1/1...
+debug:     Successfully applied Hunk 1 at line 390 via Exact
+trace:     Replaced lines:
+trace:       - #define NV_FLAG_SKIP_CFG_CHECK         0x2000
+trace:       - #define NV_FLAG_UNBIND_LOCK            0x4000
+trace:       - 
+trace:       - #define NV_PM_ACPI_HIBERNATE    0x0001
+trace:       - #define NV_PM_ACPI_STANDBY      0x0002
+debug: HunkApplier::into_content: assembling final content from 748 line(s) (eof_newline=None, patch_ends_with_newline=true, original_ends_with_newline=true)
+trace: HunkApplier::into_content: resulting content has 30447 bytes (748 lines, ends_with_newline=true)
+  DRY RUN: Evaluated changes for 'nv.h' (1 hunks, clean=true)
+trace:   Generating diff for dry run...
+debug:   [3/9] Applying patch for 'Makefile' (1 hunk(s))
+Applying patch to: Makefile
+debug:   apply_patch_to_file: target_dir='.', hunks=1, dry_run=true, fuzz=0.70
+trace:   Checking path safety for base '.' and relative path 'Makefile'
+trace:   ensure_path_is_safe: canonicalized base directory '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel'
+trace:   ensure_path_is_safe: processing component 'Normal("Makefile")' on virtual path '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel'
+trace:   Path safety verified: 'Makefile' safely resolves to '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel/Makefile'
+debug:   Resolved safe target path: '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel/Makefile'
+debug:   Target file exists: '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel/Makefile'. Reading content...
+trace:     Read 7421 bytes (236 lines) from target file.
+debug:   Applying patch logic to content in-memory...
+debug: apply_patch_to_content: patch for 'Makefile' (1 hunks), original content: 7421 bytes
+debug:   apply_patch_to_lines called with 236 lines of original content.
+debug: resolve_hunk_line_hints: evaluating 1 hunk(s) across 236 target lines
+trace: Hunk::get_match_block: extracted 5 match line(s)
+trace:   Hunk 1: already has explicit line hint 205
+trace: resolve_hunk_line_hints: beginning relaxation pass 1
+debug: resolve_hunk_line_hints: completed hint resolution. 1/1 hunk(s) have anchors.
+debug: HunkApplier: initialized with 1 hunk(s) across 236 line(s) of target content (fuzz_factor=0.70, dry_run=true)
+trace: HunkApplier::set_original_newline_status: original_ends_with_newline=true
+debug: apply_hunk_to_lines: applying hunk with 15 line(s) against target with 236 line(s)
+trace: Hunk::get_match_block: extracted 5 match line(s)
+trace:   Match block: ["src ?= .", "include $(src)/nvidia-modules-common.mk", "", "#", "# Generate multiple targets at runtime depending on the items present in"]
+trace: Hunk::get_replace_block: extracted 15 replacement line(s)
+trace:   Replace block: ["src ?= .", "include $(src)/nvidia-modules-common.mk", "", "# Build the helper once for a normal module, or alongside the frontend in", "# multiple-instance mode. Do not rebuild it concurrently for every instance.", "ifeq ($(NV_MODULE_SUFFIX),)", "obj-m += nvidia-340xx-wq.o", "nvidia-340xx-wq-y := nv-workqueue.o", "else ifeq ($(NV_MODULE_SUFFIX),frontend)", "obj-m += nvidia-340xx-wq.o", "nvidia-340xx-wq-y := nv-workqueue.o", "endif", "", "#", "# Generate multiple targets at runtime depending on the items present in"]
+trace: Hunk::has_changes: true
+trace: Hunk::get_match_block: extracted 5 match line(s)
+trace: Hunk::required_match_span: calculated required match span as 1 line(s) (first_match_idx=Some(1), last_match_idx=Some(1))
+trace: DefaultHunkFinder::find_candidate_locations: match block len=5, required_match_span=1, target lines=236
+trace:   find_hunk_location_internal: match_block has 5 lines (entropy=true), target has 236 lines
+trace:   find_hunk_location_internal called for a hunk with 5 lines to match against 236 target lines.
+trace:     Attempting exact match for hunk (match block has 5 line(s))...
+trace: tie_break_with_line_number: strategy='exact', hint=Some(205), entropy=true
+trace:       Found 1 exact match candidate at index: 201
+trace:     tie_break: Only one match found for 'exact' match at index 201. No tie-break needed.
+debug:     Strategy 1 (Exact): found unique exact match at index 201.
+trace:   Pruned candidates by min_span 1: 1 -> 1 candidate(s)
+trace: DefaultHunkFinder::find_candidate_locations: returning 1 candidate(s)
+debug:   Found 1 candidate location(s) for hunk. Testing sequentially...
+trace:   Evaluating candidate 1/1 at location HunkLocation { start_index: 201, length: 5 } (match_type: Exact)
+debug:   Found location HunkLocation { start_index: 201, length: 5 } with match type Exact. Applying changes.
+debug:   try_apply_hunk_at_location: target line 202 (length 5), match_type=Exact, total target lines=236.
+trace: Hunk::get_match_block: extracted 5 match line(s)
+trace:     Match block lines: 5 | Total hunk lines: 15
+trace:     Target slice to replace: ["src ?= .", "include $(src)/nvidia-modules-common.mk", "", "#", "# Generate multiple targets at runtime depending on the items present in"]
+trace:     Ellipsis flags: has_ellipsis=false, is_literal_match=false, is_wildcard_gap_match=false
+trace:     Applying hunk via exact logic.
+debug:     Exact match replacement generated 15 line(s) to replace 5 line(s).
+trace:     Replacement block content: ["src ?= .", "include $(src)/nvidia-modules-common.mk", "", "# Build the helper once for a normal module, or alongside the frontend in", "# multiple-instance mode. Do not rebuild it concurrently for every instance.", "ifeq ($(NV_MODULE_SUFFIX),)", "obj-m += nvidia-340xx-wq.o", "nvidia-340xx-wq-y := nv-workqueue.o", "else ifeq ($(NV_MODULE_SUFFIX),frontend)", "obj-m += nvidia-340xx-wq.o", "nvidia-340xx-wq-y := nv-workqueue.o", "endif", "", "#", "# Generate multiple targets at runtime depending on the items present in"]
+trace:   Splicing final replacement block into target lines: range [201..206], replacement line count=15
+  try_apply_hunk_at_location: successfully spliced hunk at line 202 (replaced 5 line(s), resulting target lines=246)
+trace:     Replaced lines: ["src ?= .", "include $(src)/nvidia-modules-common.mk", "", "#", "# Generate multiple targets at runtime depending on the items present in"]
+debug:   Candidate 1/1 at HunkLocation { start_index: 201, length: 5 } succeeded! Hunk applied cleanly.
+debug:   HunkApplier: hunk 1 application outcome: Applied { location: HunkLocation { start_index: 201, length: 5 }, match_type: Exact, replaced_lines: ["src ?= .", "include $(src)/nvidia-modules-common.mk", "", "#", "# Generate multiple targets at runtime depending on the items present in"] }
+trace:   HunkApplier: hunk 1 applied at line 202 (len=5), delta=10, target lines now=246
+  Applying Hunk 1/1...
+debug:     Successfully applied Hunk 1 at line 202 via Exact
+trace:     Replaced lines:
+trace:       - src ?= .
+trace:       - include $(src)/nvidia-modules-common.mk
+trace:       - 
+trace:       - #
+trace:       - # Generate multiple targets at runtime depending on the items present in
+debug: HunkApplier::into_content: assembling final content from 246 line(s) (eof_newline=None, patch_ends_with_newline=true, original_ends_with_newline=true)
+trace: HunkApplier::into_content: resulting content has 7774 bytes (246 lines, ends_with_newline=true)
+  DRY RUN: Evaluated changes for 'Makefile' (1 hunks, clean=true)
+trace:   Generating diff for dry run...
+debug:   [4/9] Applying patch for 'nvidia-modules-common.mk' (5 hunk(s))
+Applying patch to: nvidia-modules-common.mk
+debug:   apply_patch_to_file: target_dir='.', hunks=5, dry_run=true, fuzz=0.70
+trace:   Checking path safety for base '.' and relative path 'nvidia-modules-common.mk'
+trace:   ensure_path_is_safe: canonicalized base directory '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel'
+trace:   ensure_path_is_safe: processing component 'Normal("nvidia-modules-common.mk")' on virtual path '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel'
+trace:   Path safety verified: 'nvidia-modules-common.mk' safely resolves to '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel/nvidia-modules-common.mk'
+debug:   Resolved safe target path: '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel/nvidia-modules-common.mk'
+debug:   Target file exists: '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel/nvidia-modules-common.mk'. Reading content...
+trace:     Read 11493 bytes (412 lines) from target file.
+debug:   Applying patch logic to content in-memory...
+debug: apply_patch_to_content: patch for 'nvidia-modules-common.mk' (5 hunks), original content: 11493 bytes
+debug:   apply_patch_to_lines called with 412 lines of original content.
+debug: resolve_hunk_line_hints: evaluating 5 hunk(s) across 412 target lines
+trace: Hunk::get_match_block: extracted 4 match line(s)
+trace:   Hunk 1: already has explicit line hint 127
+trace: Hunk::get_match_block: extracted 9 match line(s)
+trace:   Hunk 2: already has explicit line hint 316
+trace: Hunk::get_match_block: extracted 12 match line(s)
+trace:   Hunk 3: already has explicit line hint 334
+trace: Hunk::get_match_block: extracted 4 match line(s)
+trace:   Hunk 4: already has explicit line hint 350
+trace: Hunk::get_match_block: extracted 3 match line(s)
+trace:   Hunk 5: already has explicit line hint 394
+trace: resolve_hunk_line_hints: beginning relaxation pass 1
+debug: resolve_hunk_line_hints: completed hint resolution. 5/5 hunk(s) have anchors.
+debug: HunkApplier: initialized with 5 hunk(s) across 412 line(s) of target content (fuzz_factor=0.70, dry_run=true)
+trace: HunkApplier::set_original_newline_status: original_ends_with_newline=true
+debug: apply_hunk_to_lines: applying hunk with 8 line(s) against target with 412 line(s)
+trace: Hunk::get_match_block: extracted 4 match line(s)
+trace:   Match block: ["MODULE_OBJECT := $(MODULE_NAME).ko", "", "ifneq ($(KERNELRELEASE),)", "# Begin of Kbuild section"]
+trace: Hunk::get_replace_block: extracted 8 replacement line(s)
+trace:   Replace block: ["MODULE_OBJECT := $(MODULE_NAME).ko", "NVIDIA_MODULE_OBJECTS := $(MODULE_OBJECT)", "ifeq ($(MODULE_BASENAME),nvidia)", "NVIDIA_MODULE_OBJECTS += nvidia-340xx-wq.ko", "endif", "", "ifneq ($(KERNELRELEASE),)", "# Begin of Kbuild section"]
+trace: Hunk::has_changes: true
+trace: Hunk::get_match_block: extracted 4 match line(s)
+trace: Hunk::required_match_span: calculated required match span as 1 line(s) (first_match_idx=Some(0), last_match_idx=Some(0))
+trace: DefaultHunkFinder::find_candidate_locations: match block len=4, required_match_span=1, target lines=412
+trace:   find_hunk_location_internal: match_block has 4 lines (entropy=true), target has 412 lines
+trace:   find_hunk_location_internal called for a hunk with 4 lines to match against 412 target lines.
+trace:     Attempting exact match for hunk (match block has 4 line(s))...
+trace: tie_break_with_line_number: strategy='exact', hint=Some(127), entropy=true
+trace:       Found 1 exact match candidate at index: 129
+trace:     tie_break: Only one match found for 'exact' match at index 129. No tie-break needed.
+debug:     Strategy 1 (Exact): found unique exact match at index 129.
+trace:   Pruned candidates by min_span 1: 1 -> 1 candidate(s)
+trace: DefaultHunkFinder::find_candidate_locations: returning 1 candidate(s)
+debug:   Found 1 candidate location(s) for hunk. Testing sequentially...
+trace:   Evaluating candidate 1/1 at location HunkLocation { start_index: 129, length: 4 } (match_type: Exact)
+debug:   Found location HunkLocation { start_index: 129, length: 4 } with match type Exact. Applying changes.
+debug:   try_apply_hunk_at_location: target line 130 (length 4), match_type=Exact, total target lines=412.
+trace: Hunk::get_match_block: extracted 4 match line(s)
+trace:     Match block lines: 4 | Total hunk lines: 8
+trace:     Target slice to replace: ["MODULE_OBJECT := $(MODULE_NAME).ko", "", "ifneq ($(KERNELRELEASE),)", "# Begin of Kbuild section"]
+trace:     Ellipsis flags: has_ellipsis=false, is_literal_match=false, is_wildcard_gap_match=false
+trace:     Applying hunk via exact logic.
+debug:     Exact match replacement generated 8 line(s) to replace 4 line(s).
+trace:     Replacement block content: ["MODULE_OBJECT := $(MODULE_NAME).ko", "NVIDIA_MODULE_OBJECTS := $(MODULE_OBJECT)", "ifeq ($(MODULE_BASENAME),nvidia)", "NVIDIA_MODULE_OBJECTS += nvidia-340xx-wq.ko", "endif", "", "ifneq ($(KERNELRELEASE),)", "# Begin of Kbuild section"]
+trace:   Splicing final replacement block into target lines: range [129..133], replacement line count=8
+  try_apply_hunk_at_location: successfully spliced hunk at line 130 (replaced 4 line(s), resulting target lines=416)
+trace:     Replaced lines: ["MODULE_OBJECT := $(MODULE_NAME).ko", "", "ifneq ($(KERNELRELEASE),)", "# Begin of Kbuild section"]
+debug:   Candidate 1/1 at HunkLocation { start_index: 129, length: 4 } succeeded! Hunk applied cleanly.
+debug:   HunkApplier: hunk 1 application outcome: Applied { location: HunkLocation { start_index: 129, length: 4 }, match_type: Exact, replaced_lines: ["MODULE_OBJECT := $(MODULE_NAME).ko", "", "ifneq ($(KERNELRELEASE),)", "# Begin of Kbuild section"] }
+trace:   HunkApplier: hunk 1 applied at line 130 (len=4), delta=4, target lines now=416
+  Applying Hunk 1/5...
+debug:     Successfully applied Hunk 1 at line 130 via Exact
+trace:     Replaced lines:
+trace:       - MODULE_OBJECT := $(MODULE_NAME).ko
+trace:       - 
+trace:       - ifneq ($(KERNELRELEASE),)
+trace:       - # Begin of Kbuild section
+trace:   HunkApplier: shifting hunk 2 line hint from 316 to 320 (cumulative delta=4)
+debug: apply_hunk_to_lines: applying hunk with 11 line(s) against target with 416 line(s)
+trace: Hunk::get_match_block: extracted 9 match line(s)
+trace:   Match block: ["# Sign the NVIDIA kernel module with the provided key. In the multiple NVIDIA", "# kernel module case only the specified module is built and signed.", "#", "", "module-sign: $(MODULE_OBJECT)", "\t$(NVQ)if [ -z \"$(MODSECKEY)\" ] || [ -z \"$(MODPUBKEY)\" ]; then \\", "\t echo \"ERROR: MODSECKEY and MODPUBKEY must be set to sign modules!\"; \\", "\t exit 1; \\", "\telif ! [ -f \"$(MODSECKEY)\" ]; then \\"]
+trace: Hunk::get_replace_block: extracted 9 replacement line(s)
+trace:   Replace block: ["# Sign the NVIDIA kernel module with the provided key. In the multiple NVIDIA", "# kernel module case only the specified module is built and signed.", "#", "", "module-sign: module", "\t$(NVQ)if [ -z \"$(MODSECKEY)\" ] || [ -z \"$(MODPUBKEY)\" ]; then \\", "\t echo \"ERROR: MODSECKEY and MODPUBKEY must be set to sign modules!\"; \\", "\t exit 1; \\", "\telif ! [ -f \"$(MODSECKEY)\" ]; then \\"]
+trace: Hunk::has_changes: true
+trace: Hunk::get_match_block: extracted 9 match line(s)
+trace: Hunk::required_match_span: calculated required match span as 2 line(s) (first_match_idx=Some(4), last_match_idx=Some(5))
+trace: DefaultHunkFinder::find_candidate_locations: match block len=9, required_match_span=2, target lines=416
+trace:   find_hunk_location_internal: match_block has 9 lines (entropy=true), target has 416 lines
+trace:   find_hunk_location_internal called for a hunk with 9 lines to match against 416 target lines.
+trace:     Attempting exact match for hunk (match block has 9 line(s))...
+trace: tie_break_with_line_number: strategy='exact', hint=Some(320), entropy=true
+trace:       Found 1 exact match candidate at index: 318
+trace:     tie_break: Only one match found for 'exact' match at index 318. No tie-break needed.
+debug:     Strategy 1 (Exact): found unique exact match at index 318.
+trace:   Pruned candidates by min_span 2: 1 -> 1 candidate(s)
+trace: DefaultHunkFinder::find_candidate_locations: returning 1 candidate(s)
+debug:   Found 1 candidate location(s) for hunk. Testing sequentially...
+trace:   Evaluating candidate 1/1 at location HunkLocation { start_index: 318, length: 9 } (match_type: Exact)
+debug:   Found location HunkLocation { start_index: 318, length: 9 } with match type Exact. Applying changes.
+debug:   try_apply_hunk_at_location: target line 319 (length 9), match_type=Exact, total target lines=416.
+trace: Hunk::get_match_block: extracted 9 match line(s)
+trace:     Match block lines: 9 | Total hunk lines: 11
+trace:     Target slice to replace: ["# Sign the NVIDIA kernel module with the provided key. In the multiple NVIDIA", "# kernel module case only the specified module is built and signed.", "#", "", "module-sign: $(MODULE_OBJECT)", "\t$(NVQ)if [ -z \"$(MODSECKEY)\" ] || [ -z \"$(MODPUBKEY)\" ]; then \\", "\t echo \"ERROR: MODSECKEY and MODPUBKEY must be set to sign modules!\"; \\", "\t exit 1; \\", "\telif ! [ -f \"$(MODSECKEY)\" ]; then \\"]
+trace:     Ellipsis flags: has_ellipsis=false, is_literal_match=false, is_wildcard_gap_match=false
+trace:     Applying hunk via exact logic.
+debug:     Exact match replacement generated 9 line(s) to replace 9 line(s).
+trace:     Replacement block content: ["# Sign the NVIDIA kernel module with the provided key. In the multiple NVIDIA", "# kernel module case only the specified module is built and signed.", "#", "", "module-sign: module", "\t$(NVQ)if [ -z \"$(MODSECKEY)\" ] || [ -z \"$(MODPUBKEY)\" ]; then \\", "\t echo \"ERROR: MODSECKEY and MODPUBKEY must be set to sign modules!\"; \\", "\t exit 1; \\", "\telif ! [ -f \"$(MODSECKEY)\" ]; then \\"]
+trace:   Splicing final replacement block into target lines: range [318..327], replacement line count=9
+  try_apply_hunk_at_location: successfully spliced hunk at line 319 (replaced 9 line(s), resulting target lines=416)
+trace:     Replaced lines: ["# Sign the NVIDIA kernel module with the provided key. In the multiple NVIDIA", "# kernel module case only the specified module is built and signed.", "#", "", "module-sign: $(MODULE_OBJECT)", "\t$(NVQ)if [ -z \"$(MODSECKEY)\" ] || [ -z \"$(MODPUBKEY)\" ]; then \\", "\t echo \"ERROR: MODSECKEY and MODPUBKEY must be set to sign modules!\"; \\", "\t exit 1; \\", "\telif ! [ -f \"$(MODSECKEY)\" ]; then \\"]
+debug:   Candidate 1/1 at HunkLocation { start_index: 318, length: 9 } succeeded! Hunk applied cleanly.
+debug:   HunkApplier: hunk 2 application outcome: Applied { location: HunkLocation { start_index: 318, length: 9 }, match_type: Exact, replaced_lines: ["# Sign the NVIDIA kernel module with the provided key. In the multiple NVIDIA", "# kernel module case only the specified module is built and signed.", "#", "", "module-sign: $(MODULE_OBJECT)", "\t$(NVQ)if [ -z \"$(MODSECKEY)\" ] || [ -z \"$(MODPUBKEY)\" ]; then \\", "\t echo \"ERROR: MODSECKEY and MODPUBKEY must be set to sign modules!\"; \\", "\t exit 1; \\", "\telif ! [ -f \"$(MODSECKEY)\" ]; then \\"] }
+trace:   HunkApplier: hunk 2 applied at line 319 (len=9), delta=0, target lines now=416
+  Applying Hunk 2/5...
+debug:     Successfully applied Hunk 2 at line 319 via Exact
+trace:     Replaced lines:
+trace:       - # Sign the NVIDIA kernel module with the provided key. In the multiple NVIDIA
+trace:       - # kernel module case only the specified module is built and signed.
+trace:       - #
+trace:       - 
+trace:       - module-sign: $(MODULE_OBJECT)
+trace:       - 	$(NVQ)if [ -z "$(MODSECKEY)" ] || [ -z "$(MODPUBKEY)" ]; then \
+trace:       - 	 echo "ERROR: MODSECKEY and MODPUBKEY must be set to sign modules!"; \
+trace:       - 	 exit 1; \
+trace:       - 	elif ! [ -f "$(MODSECKEY)" ]; then \
+trace:   HunkApplier: shifting hunk 3 line hint from 334 to 338 (cumulative delta=4)
+debug: apply_hunk_to_lines: applying hunk with 22 line(s) against target with 416 line(s)
+trace: Hunk::get_match_block: extracted 12 match line(s)
+trace:   Match block: ["\tHASH=$(CONFIG_MODULE_SIG_HASH); \\", " if [ -z \"$$HASH\" ]; then \\", "\t HASH=$$($(CONFTEST) guess_module_signing_hash | sed s/\\\"//g); \\", "\tfi; \\", "\tif [ $$? -eq 0 ] && [ -n $$HASH ]; then \\", "\t \"$(MOD_SIGN_CMD)\" $$HASH \"$(MODSECKEY)\" \"$(MODPUBKEY)\" \\", " \"$(MODULE_OBJECT)\"; \\", "\t if [ $$? -eq 0 ]; then \\", "\t exit 0; \\", "\t fi; \\", "\tfi; \\", "\t\"$(MOD_SIGN_CMD)\" \"$(MODSECKEY)\" \"$(MODPUBKEY)\" $(MODULE_OBJECT)"]
+trace: Hunk::get_replace_block: extracted 14 replacement line(s)
+trace:   Replace block: ["\tHASH=$(CONFIG_MODULE_SIG_HASH); \\", "\tHASH_RC=0; \\", " if [ -z \"$$HASH\" ]; then \\", "\t HASH=$$($(CONFTEST) guess_module_signing_hash | sed s/\\\"//g); \\", "\t HASH_RC=$$?; \\", "\tfi; \\", "\tfor MODULE in $(NVIDIA_MODULE_OBJECTS); do \\", "\t if [ $$HASH_RC -eq 0 ] && [ -n \"$$HASH\" ]; then \\", "\t  if \"$(MOD_SIGN_CMD)\" \"$$HASH\" \"$(MODSECKEY)\" \"$(MODPUBKEY)\" \"$$MODULE\"; then \\", "\t   continue; \\", "\t  fi; \\", "\t fi; \\", "\t \"$(MOD_SIGN_CMD)\" \"$(MODSECKEY)\" \"$(MODPUBKEY)\" \"$$MODULE\" || exit $$?; \\", "\tdone"]
+trace: Hunk::has_changes: true
+trace: Hunk::get_match_block: extracted 12 match line(s)
+trace: Hunk::required_match_span: calculated required match span as 12 line(s) (first_match_idx=Some(0), last_match_idx=Some(11))
+trace: DefaultHunkFinder::find_candidate_locations: match block len=12, required_match_span=12, target lines=416
+trace:   find_hunk_location_internal: match_block has 12 lines (entropy=true), target has 416 lines
+trace:   find_hunk_location_internal called for a hunk with 12 lines to match against 416 target lines.
+trace:     Attempting exact match for hunk (match block has 12 line(s))...
+trace: tie_break_with_line_number: strategy='exact', hint=Some(338), entropy=true
+trace:       Found 1 exact match candidate at index: 336
+trace:     tie_break: Only one match found for 'exact' match at index 336. No tie-break needed.
+debug:     Strategy 1 (Exact): found unique exact match at index 336.
+trace:   Pruned candidates by min_span 12: 1 -> 1 candidate(s)
+trace: DefaultHunkFinder::find_candidate_locations: returning 1 candidate(s)
+debug:   Found 1 candidate location(s) for hunk. Testing sequentially...
+trace:   Evaluating candidate 1/1 at location HunkLocation { start_index: 336, length: 12 } (match_type: Exact)
+debug:   Found location HunkLocation { start_index: 336, length: 12 } with match type Exact. Applying changes.
+debug:   try_apply_hunk_at_location: target line 337 (length 12), match_type=Exact, total target lines=416.
+trace: Hunk::get_match_block: extracted 12 match line(s)
+trace:     Match block lines: 12 | Total hunk lines: 22
+trace:     Target slice to replace: ["\tHASH=$(CONFIG_MODULE_SIG_HASH); \\", " if [ -z \"$$HASH\" ]; then \\", "\t HASH=$$($(CONFTEST) guess_module_signing_hash | sed s/\\\"//g); \\", "\tfi; \\", "\tif [ $$? -eq 0 ] && [ -n $$HASH ]; then \\", "\t \"$(MOD_SIGN_CMD)\" $$HASH \"$(MODSECKEY)\" \"$(MODPUBKEY)\" \\", " \"$(MODULE_OBJECT)\"; \\", "\t if [ $$? -eq 0 ]; then \\", "\t exit 0; \\", "\t fi; \\", "\tfi; \\", "\t\"$(MOD_SIGN_CMD)\" \"$(MODSECKEY)\" \"$(MODPUBKEY)\" $(MODULE_OBJECT)"]
+trace:     Ellipsis flags: has_ellipsis=false, is_literal_match=false, is_wildcard_gap_match=false
+trace:     Applying hunk via exact logic.
+debug:     Exact match replacement generated 14 line(s) to replace 12 line(s).
+trace:     Replacement block content: ["\tHASH=$(CONFIG_MODULE_SIG_HASH); \\", "\tHASH_RC=0; \\", " if [ -z \"$$HASH\" ]; then \\", "\t HASH=$$($(CONFTEST) guess_module_signing_hash | sed s/\\\"//g); \\", "\t HASH_RC=$$?; \\", "\tfi; \\", "\tfor MODULE in $(NVIDIA_MODULE_OBJECTS); do \\", "\t if [ $$HASH_RC -eq 0 ] && [ -n \"$$HASH\" ]; then \\", "\t  if \"$(MOD_SIGN_CMD)\" \"$$HASH\" \"$(MODSECKEY)\" \"$(MODPUBKEY)\" \"$$MODULE\"; then \\", "\t   continue; \\", "\t  fi; \\", "\t fi; \\", "\t \"$(MOD_SIGN_CMD)\" \"$(MODSECKEY)\" \"$(MODPUBKEY)\" \"$$MODULE\" || exit $$?; \\", "\tdone"]
+trace:   Splicing final replacement block into target lines: range [336..348], replacement line count=14
+  try_apply_hunk_at_location: successfully spliced hunk at line 337 (replaced 12 line(s), resulting target lines=418)
+trace:     Replaced lines: ["\tHASH=$(CONFIG_MODULE_SIG_HASH); \\", " if [ -z \"$$HASH\" ]; then \\", "\t HASH=$$($(CONFTEST) guess_module_signing_hash | sed s/\\\"//g); \\", "\tfi; \\", "\tif [ $$? -eq 0 ] && [ -n $$HASH ]; then \\", "\t \"$(MOD_SIGN_CMD)\" $$HASH \"$(MODSECKEY)\" \"$(MODPUBKEY)\" \\", " \"$(MODULE_OBJECT)\"; \\", "\t if [ $$? -eq 0 ]; then \\", "\t exit 0; \\", "\t fi; \\", "\tfi; \\", "\t\"$(MOD_SIGN_CMD)\" \"$(MODSECKEY)\" \"$(MODPUBKEY)\" $(MODULE_OBJECT)"]
+debug:   Candidate 1/1 at HunkLocation { start_index: 336, length: 12 } succeeded! Hunk applied cleanly.
+debug:   HunkApplier: hunk 3 application outcome: Applied { location: HunkLocation { start_index: 336, length: 12 }, match_type: Exact, replaced_lines: ["\tHASH=$(CONFIG_MODULE_SIG_HASH); \\", " if [ -z \"$$HASH\" ]; then \\", "\t HASH=$$($(CONFTEST) guess_module_signing_hash | sed s/\\\"//g); \\", "\tfi; \\", "\tif [ $$? -eq 0 ] && [ -n $$HASH ]; then \\", "\t \"$(MOD_SIGN_CMD)\" $$HASH \"$(MODSECKEY)\" \"$(MODPUBKEY)\" \\", " \"$(MODULE_OBJECT)\"; \\", "\t if [ $$? -eq 0 ]; then \\", "\t exit 0; \\", "\t fi; \\", "\tfi; \\", "\t\"$(MOD_SIGN_CMD)\" \"$(MODSECKEY)\" \"$(MODPUBKEY)\" $(MODULE_OBJECT)"] }
+trace:   HunkApplier: hunk 3 applied at line 337 (len=12), delta=2, target lines now=418
+  Applying Hunk 3/5...
+debug:     Successfully applied Hunk 3 at line 337 via Exact
+trace:     Replaced lines:
+trace:       - 	HASH=$(CONFIG_MODULE_SIG_HASH); \
+trace:       -  if [ -z "$$HASH" ]; then \
+trace:       - 	 HASH=$$($(CONFTEST) guess_module_signing_hash | sed s/\"//g); \
+trace:       - 	fi; \
+trace:       - 	if [ $$? -eq 0 ] && [ -n $$HASH ]; then \
+trace:       - 	 "$(MOD_SIGN_CMD)" $$HASH "$(MODSECKEY)" "$(MODPUBKEY)" \
+trace:       -  "$(MODULE_OBJECT)"; \
+trace:       - 	 if [ $$? -eq 0 ]; then \
+trace:       - 	 exit 0; \
+trace:       - 	 fi; \
+trace:       - 	fi; \
+trace:       - 	"$(MOD_SIGN_CMD)" "$(MODSECKEY)" "$(MODPUBKEY)" $(MODULE_OBJECT)
+trace:   HunkApplier: shifting hunk 4 line hint from 350 to 356 (cumulative delta=6)
+debug: apply_hunk_to_lines: applying hunk with 5 line(s) against target with 418 line(s)
+trace: Hunk::get_match_block: extracted 4 match line(s)
+trace:   Match block: ["module-install: suser-sanity-check module", "\t$(NVQ)mkdir -p $(MODULE_ROOT)/video; \\", "\tinstall -m 0664 -o root -g root $(MODULE_OBJECT) $(MODULE_ROOT)/video; \\", "\tPATH=\"$(PATH):/bin:/sbin\" depmod -a"]
+trace: Hunk::get_replace_block: extracted 4 replacement line(s)
+trace:   Replace block: ["module-install: suser-sanity-check module", "\t$(NVQ)mkdir -p $(MODULE_ROOT)/video; \\", "\tinstall -m 0664 -o root -g root $(NVIDIA_MODULE_OBJECTS) $(MODULE_ROOT)/video; \\", "\tPATH=\"$(PATH):/bin:/sbin\" depmod -a"]
+trace: Hunk::has_changes: true
+trace: Hunk::get_match_block: extracted 4 match line(s)
+trace: Hunk::required_match_span: calculated required match span as 1 line(s) (first_match_idx=Some(2), last_match_idx=Some(2))
+trace: DefaultHunkFinder::find_candidate_locations: match block len=4, required_match_span=1, target lines=418
+trace:   find_hunk_location_internal: match_block has 4 lines (entropy=true), target has 418 lines
+trace:   find_hunk_location_internal called for a hunk with 4 lines to match against 418 target lines.
+trace:     Attempting exact match for hunk (match block has 4 line(s))...
+trace: tie_break_with_line_number: strategy='exact', hint=Some(356), entropy=true
+trace:       Found 1 exact match candidate at index: 356
+trace:     tie_break: Only one match found for 'exact' match at index 356. No tie-break needed.
+debug:     Strategy 1 (Exact): found unique exact match at index 356.
+trace:   Pruned candidates by min_span 1: 1 -> 1 candidate(s)
+trace: DefaultHunkFinder::find_candidate_locations: returning 1 candidate(s)
+debug:   Found 1 candidate location(s) for hunk. Testing sequentially...
+trace:   Evaluating candidate 1/1 at location HunkLocation { start_index: 356, length: 4 } (match_type: Exact)
+debug:   Found location HunkLocation { start_index: 356, length: 4 } with match type Exact. Applying changes.
+debug:   try_apply_hunk_at_location: target line 357 (length 4), match_type=Exact, total target lines=418.
+trace: Hunk::get_match_block: extracted 4 match line(s)
+trace:     Match block lines: 4 | Total hunk lines: 5
+trace:     Target slice to replace: ["module-install: suser-sanity-check module", "\t$(NVQ)mkdir -p $(MODULE_ROOT)/video; \\", "\tinstall -m 0664 -o root -g root $(MODULE_OBJECT) $(MODULE_ROOT)/video; \\", "\tPATH=\"$(PATH):/bin:/sbin\" depmod -a"]
+trace:     Ellipsis flags: has_ellipsis=false, is_literal_match=false, is_wildcard_gap_match=false
+trace:     Applying hunk via exact logic.
+debug:     Exact match replacement generated 4 line(s) to replace 4 line(s).
+trace:     Replacement block content: ["module-install: suser-sanity-check module", "\t$(NVQ)mkdir -p $(MODULE_ROOT)/video; \\", "\tinstall -m 0664 -o root -g root $(NVIDIA_MODULE_OBJECTS) $(MODULE_ROOT)/video; \\", "\tPATH=\"$(PATH):/bin:/sbin\" depmod -a"]
+trace:   Splicing final replacement block into target lines: range [356..360], replacement line count=4
+  try_apply_hunk_at_location: successfully spliced hunk at line 357 (replaced 4 line(s), resulting target lines=418)
+trace:     Replaced lines: ["module-install: suser-sanity-check module", "\t$(NVQ)mkdir -p $(MODULE_ROOT)/video; \\", "\tinstall -m 0664 -o root -g root $(MODULE_OBJECT) $(MODULE_ROOT)/video; \\", "\tPATH=\"$(PATH):/bin:/sbin\" depmod -a"]
+debug:   Candidate 1/1 at HunkLocation { start_index: 356, length: 4 } succeeded! Hunk applied cleanly.
+debug:   HunkApplier: hunk 4 application outcome: Applied { location: HunkLocation { start_index: 356, length: 4 }, match_type: Exact, replaced_lines: ["module-install: suser-sanity-check module", "\t$(NVQ)mkdir -p $(MODULE_ROOT)/video; \\", "\tinstall -m 0664 -o root -g root $(MODULE_OBJECT) $(MODULE_ROOT)/video; \\", "\tPATH=\"$(PATH):/bin:/sbin\" depmod -a"] }
+trace:   HunkApplier: hunk 4 applied at line 357 (len=4), delta=0, target lines now=418
+  Applying Hunk 4/5...
+debug:     Successfully applied Hunk 4 at line 357 via Exact
+trace:     Replaced lines:
+trace:       - module-install: suser-sanity-check module
+trace:       - 	$(NVQ)mkdir -p $(MODULE_ROOT)/video; \
+trace:       - 	install -m 0664 -o root -g root $(MODULE_OBJECT) $(MODULE_ROOT)/video; \
+trace:       - 	PATH="$(PATH):/bin:/sbin" depmod -a
+trace:   HunkApplier: shifting hunk 5 line hint from 394 to 400 (cumulative delta=6)
+debug: apply_hunk_to_lines: applying hunk with 4 line(s) against target with 418 line(s)
+trace: Hunk::get_match_block: extracted 3 match line(s)
+trace:   Match block: ["\t$(NVQ)$(RM) -f $(MODULE_GLUE_OBJS) $(KERNEL_GLUE_OBJS)", "\t$(NVQ)$(RM) -f build-in.o nv-linux*.o *.d .*.cmd .*.flags", "\t$(NVQ)$(RM) -f $(MODULE_NAME)*.o $(MODULE_NAME)*.ko*"]
+trace: Hunk::get_replace_block: extracted 4 replacement line(s)
+trace:   Replace block: ["\t$(NVQ)$(RM) -f $(MODULE_GLUE_OBJS) $(KERNEL_GLUE_OBJS)", "\t$(NVQ)$(RM) -f build-in.o nv-linux*.o *.d .*.cmd .*.flags", "\t$(NVQ)$(RM) -f nv-workqueue.o", "\t$(NVQ)$(RM) -f $(MODULE_NAME)*.o $(MODULE_NAME)*.ko*"]
+trace: Hunk::has_changes: true
+trace: Hunk::get_match_block: extracted 3 match line(s)
+trace: Hunk::required_match_span: calculated required match span as 1 line(s) (first_match_idx=Some(1), last_match_idx=Some(1))
+trace: DefaultHunkFinder::find_candidate_locations: match block len=3, required_match_span=1, target lines=418
+trace:   find_hunk_location_internal: match_block has 3 lines (entropy=true), target has 418 lines
+trace:   find_hunk_location_internal called for a hunk with 3 lines to match against 418 target lines.
+trace:     Attempting exact match for hunk (match block has 3 line(s))...
+trace: tie_break_with_line_number: strategy='exact', hint=Some(400), entropy=true
+trace:       Found 1 exact match candidate at index: 399
+trace:     tie_break: Only one match found for 'exact' match at index 399. No tie-break needed.
+debug:     Strategy 1 (Exact): found unique exact match at index 399.
+trace:   Pruned candidates by min_span 1: 1 -> 1 candidate(s)
+trace: DefaultHunkFinder::find_candidate_locations: returning 1 candidate(s)
+debug:   Found 1 candidate location(s) for hunk. Testing sequentially...
+trace:   Evaluating candidate 1/1 at location HunkLocation { start_index: 399, length: 3 } (match_type: Exact)
+debug:   Found location HunkLocation { start_index: 399, length: 3 } with match type Exact. Applying changes.
+debug:   try_apply_hunk_at_location: target line 400 (length 3), match_type=Exact, total target lines=418.
+trace: Hunk::get_match_block: extracted 3 match line(s)
+trace:     Match block lines: 3 | Total hunk lines: 4
+trace:     Target slice to replace: ["\t$(NVQ)$(RM) -f $(MODULE_GLUE_OBJS) $(KERNEL_GLUE_OBJS)", "\t$(NVQ)$(RM) -f build-in.o nv-linux*.o *.d .*.cmd .*.flags", "\t$(NVQ)$(RM) -f $(MODULE_NAME)*.o $(MODULE_NAME)*.ko*"]
+trace:     Ellipsis flags: has_ellipsis=false, is_literal_match=false, is_wildcard_gap_match=false
+trace:     Applying hunk via exact logic.
+debug:     Exact match replacement generated 4 line(s) to replace 3 line(s).
+trace:     Replacement block content: ["\t$(NVQ)$(RM) -f $(MODULE_GLUE_OBJS) $(KERNEL_GLUE_OBJS)", "\t$(NVQ)$(RM) -f build-in.o nv-linux*.o *.d .*.cmd .*.flags", "\t$(NVQ)$(RM) -f nv-workqueue.o", "\t$(NVQ)$(RM) -f $(MODULE_NAME)*.o $(MODULE_NAME)*.ko*"]
+trace:   Splicing final replacement block into target lines: range [399..402], replacement line count=4
+  try_apply_hunk_at_location: successfully spliced hunk at line 400 (replaced 3 line(s), resulting target lines=419)
+trace:     Replaced lines: ["\t$(NVQ)$(RM) -f $(MODULE_GLUE_OBJS) $(KERNEL_GLUE_OBJS)", "\t$(NVQ)$(RM) -f build-in.o nv-linux*.o *.d .*.cmd .*.flags", "\t$(NVQ)$(RM) -f $(MODULE_NAME)*.o $(MODULE_NAME)*.ko*"]
+debug:   Candidate 1/1 at HunkLocation { start_index: 399, length: 3 } succeeded! Hunk applied cleanly.
+debug:   HunkApplier: hunk 5 application outcome: Applied { location: HunkLocation { start_index: 399, length: 3 }, match_type: Exact, replaced_lines: ["\t$(NVQ)$(RM) -f $(MODULE_GLUE_OBJS) $(KERNEL_GLUE_OBJS)", "\t$(NVQ)$(RM) -f build-in.o nv-linux*.o *.d .*.cmd .*.flags", "\t$(NVQ)$(RM) -f $(MODULE_NAME)*.o $(MODULE_NAME)*.ko*"] }
+trace:   HunkApplier: hunk 5 applied at line 400 (len=3), delta=1, target lines now=419
+  Applying Hunk 5/5...
+debug:     Successfully applied Hunk 5 at line 400 via Exact
+trace:     Replaced lines:
+trace:       - 	$(NVQ)$(RM) -f $(MODULE_GLUE_OBJS) $(KERNEL_GLUE_OBJS)
+trace:       - 	$(NVQ)$(RM) -f build-in.o nv-linux*.o *.d .*.cmd .*.flags
+trace:       - 	$(NVQ)$(RM) -f $(MODULE_NAME)*.o $(MODULE_NAME)*.ko*
+debug: HunkApplier::into_content: assembling final content from 419 line(s) (eof_newline=None, patch_ends_with_newline=true, original_ends_with_newline=true)
+trace: HunkApplier::into_content: resulting content has 11728 bytes (419 lines, ends_with_newline=true)
+  DRY RUN: Evaluated changes for 'nvidia-modules-common.mk' (5 hunks, clean=true)
+trace:   Generating diff for dry run...
+debug:   [5/9] Applying patch for 'dkms.conf' (1 hunk(s))
+Applying patch to: dkms.conf
+debug:   apply_patch_to_file: target_dir='.', hunks=1, dry_run=true, fuzz=0.70
+trace:   Checking path safety for base '.' and relative path 'dkms.conf'
+trace:   ensure_path_is_safe: canonicalized base directory '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel'
+trace:   ensure_path_is_safe: processing component 'Normal("dkms.conf")' on virtual path '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel'
+trace:   Path safety verified: 'dkms.conf' safely resolves to '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel/dkms.conf'
+debug:   Resolved safe target path: '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel/dkms.conf'
+debug:   Target file exists: '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel/dkms.conf'. Reading content...
+trace:     Read 218 bytes (7 lines) from target file.
+debug:   Applying patch logic to content in-memory...
+debug: apply_patch_to_content: patch for 'dkms.conf' (1 hunks), original content: 218 bytes
+debug:   apply_patch_to_lines called with 7 lines of original content.
+debug: resolve_hunk_line_hints: evaluating 1 hunk(s) across 7 target lines
+trace: Hunk::get_match_block: extracted 3 match line(s)
+trace:   Hunk 1: already has explicit line hint 10
+trace: resolve_hunk_line_hints: beginning relaxation pass 1
+debug: resolve_hunk_line_hints: completed hint resolution. 1/1 hunk(s) have anchors.
+debug: HunkApplier: initialized with 1 hunk(s) across 7 line(s) of target content (fuzz_factor=0.70, dry_run=true)
+trace: HunkApplier::set_original_newline_status: original_ends_with_newline=true
+debug: apply_hunk_to_lines: applying hunk with 6 line(s) against target with 7 line(s)
+trace: Hunk::get_match_block: extracted 3 match line(s)
+trace:   Match block: ["DEST_MODULE_LOCATION[1]=\"/kernel/drivers/video\"", "MAKE[0]+=\"; IGNORE_PREEMPT_RT_PRESENCE=1 make -C uvm module KERNEL_UNAME=${kernelver} KBUILD_EXTMOD=${dkms_tree}/${PACKAGE_NAME}/${PACKAGE_VERSION}/build/uvm\"", "clean+=\"; IGNORE_PREEMPT_RT_PRESENCE=1 make -C uvm clean\""]
+trace: Hunk::get_replace_block: extracted 6 replacement line(s)
+trace:   Replace block: ["DEST_MODULE_LOCATION[1]=\"/kernel/drivers/video\"", "MAKE[0]+=\"; IGNORE_PREEMPT_RT_PRESENCE=1 make -C uvm module KERNEL_UNAME=${kernelver} KBUILD_EXTMOD=${dkms_tree}/${PACKAGE_NAME}/${PACKAGE_VERSION}/build/uvm\"", "clean+=\"; IGNORE_PREEMPT_RT_PRESENCE=1 make -C uvm clean\"", "BUILT_MODULE_NAME[2]=\"nvidia-340xx-wq\"", "BUILT_MODULE_LOCATION[2]=\".\"", "DEST_MODULE_LOCATION[2]=\"/kernel/drivers/video\""]
+trace: Hunk::has_changes: true
+trace: Hunk::get_match_block: extracted 3 match line(s)
+trace: Hunk::required_match_span: calculated required match span as 1 line(s) (first_match_idx=Some(2), last_match_idx=Some(2))
+trace: DefaultHunkFinder::find_candidate_locations: match block len=3, required_match_span=1, target lines=7
+trace:   find_hunk_location_internal: match_block has 3 lines (entropy=true), target has 7 lines
+trace:   find_hunk_location_internal called for a hunk with 3 lines to match against 7 target lines.
+trace:     Attempting exact match for hunk (match block has 3 line(s))...
+trace: tie_break_with_line_number: strategy='exact', hint=Some(10), entropy=true
+trace:       No exact matches found.
+trace:     Strategy 1 (Exact): no exact match found.
+trace:     Attempting exact match (ignoring trailing whitespace) for hunk (match block has 3 line(s))...
+trace: tie_break_with_line_number: strategy='exact (ignoring whitespace)', hint=Some(10), entropy=true
+trace:       No exact (ignoring whitespace) matches found.
+trace:     Strategy 2 (Whitespace-insensitive): no match found.
+debug:     Strategy 3 (Fuzzy): beginning flexible window fuzzy search (threshold=0.70, match block len=0.7)
+trace:       Hunk match block (3 lines): ["DEST_MODULE_LOCATION[1]=\"/kernel/drivers/video\"", "MAKE[0]+=\"; IGNORE_PREEMPT_RT_PRESENCE=1 make -C uvm module KERNEL_UNAME=${kernelver} KBUILD_EXTMOD=${dkms_tree}/${PACKAGE_NAME}/${PACKAGE_VERSION}/build/uvm\"", "clean+=\"; IGNORE_PREEMPT_RT_PRESENCE=1 make -C uvm clean\""]
+trace:       Searching with window sizes from 1 to 10 (hunk size: 3, fuzz distance: 7)
+debug:       find_search_ranges: analyzing 3 match line(s) against 7 target line(s).
+trace:         Identified 3 high-entropy candidate anchor line(s) (search_radius=15, max candidates to test=100)
+debug:       No suitable anchor line found with <= 5 occurrences. Falling back to full file scan (0..7).
+trace:         Full file scan range: [0..7]
+trace:     Using search ranges: [(0, 7)]
+debug:       compute_scored_windows (parallel): evaluating 28 candidate window(s) across 1 range(s) (window lengths 1..=10)
+trace:         Match block length: 3, Target line count: 7, Search ranges: [(0, 7)]
+trace:         Seeded fuzzy search incumbent score -1.000 from 0 candidate(s)
+trace:         score_window: window_len=5, match_len=3, line_score=0.000, ratio_lines=0.000, final_score=0.133
+trace:         score_window: window_len=5, match_len=3, line_score=0.000, ratio_lines=0.000, final_score=0.223
+trace:         score_window: window_len=6, match_len=3, line_score=0.000, ratio_lines=0.000, final_score=0.213
+trace:         score_window: window_len=6, match_len=3, line_score=0.000, ratio_lines=0.000, final_score=0.213
+trace:         score_window: window_len=7, match_len=3, line_score=0.000, ratio_lines=0.000, final_score=0.204
+trace:         score_window: window_len=5, match_len=3, line_score=0.000, ratio_lines=0.000, final_score=0.223
+debug:       compute_scored_windows (parallel) complete: scored 28 window(s). Best candidate score=0.692 at line 4 (len=4).
+trace:       Top fuzzy match candidates:
+trace:         - Index 3, Len 4: Score 0.692 (Ratio 0.692) | Content: ["DEST_MODULE_LOCATION[0]=\"/kernel/drivers/video\"", "MAKE[0]=\"make module KERNEL_UNAME=${kernelver}\"", "CLEAN=\"make clean\"", "AUTOINSTALL=\"yes\""]
+trace:         - Index 1, Len 4: Score 0.683 (Ratio 0.683) | Content: ["PACKAGE_VERSION=\"340.108\"", "BUILT_MODULE_NAME[0]=\"$PACKAGE_NAME\"", "DEST_MODULE_LOCATION[0]=\"/kernel/drivers/video\"", "MAKE[0]=\"make module KERNEL_UNAME=${kernelver}\""]
+trace:         - Index 2, Len 4: Score 0.661 (Ratio 0.661) | Content: ["BUILT_MODULE_NAME[0]=\"$PACKAGE_NAME\"", "DEST_MODULE_LOCATION[0]=\"/kernel/drivers/video\"", "MAKE[0]=\"make module KERNEL_UNAME=${kernelver}\"", "CLEAN=\"make clean\""]
+trace:         - Index 0, Len 4: Score 0.613 (Ratio 0.613) | Content: ["PACKAGE_NAME=\"nvidia\"", "PACKAGE_VERSION=\"340.108\"", "BUILT_MODULE_NAME[0]=\"$PACKAGE_NAME\"", "DEST_MODULE_LOCATION[0]=\"/kernel/drivers/video\""]
+trace:         - Index 2, Len 3: Score 0.610 (Ratio 0.610) | Content: ["BUILT_MODULE_NAME[0]=\"$PACKAGE_NAME\"", "DEST_MODULE_LOCATION[0]=\"/kernel/drivers/video\"", "MAKE[0]=\"make module KERNEL_UNAME=${kernelver}\""]
+trace:         New best score: 0.445 (ratio 0.445 [l:0.000,w:0.000]) at index 0 (window len 3)
+trace:         New best score: 0.613 (ratio 0.613 [l:0.000,w:0.000]) at index 0 (window len 4)
+trace:         New best score: 0.683 (ratio 0.683 [l:0.000,w:0.000]) at index 1 (window len 4)
+trace:         New best score: 0.692 (ratio 0.692 [l:0.000,w:0.000]) at index 3 (window len 4)
+debug:     Strategy 3 (Fuzzy): 0 window(s) met threshold 0.70
+trace:       Top 3 passing candidates: []
+warning:     Fuzzy match failed: best score was below threshold
+debug:     Fuzzy match failed: Best location (index 3, len 4) had similarity 0.692, which is below the threshold of 0.700.
+warning:   Hunk location search failed: Best fuzzy match at line 4 (score: 0.692) was below threshold (0.700)
+debug:   HunkApplier: hunk 1 application outcome: Failed(FuzzyMatchBelowThreshold { best_score: 0.6919946808510639, threshold: 0.7, location: HunkLocation { start_index: 3, length: 4 } })
+  Applying Hunk 1/1...
+warning:   Failed to apply Hunk 1. Best fuzzy match at line 4 (score: 0.692) was below threshold (0.700)
+debug: HunkApplier::into_content: assembling final content from 7 line(s) (eof_newline=None, patch_ends_with_newline=true, original_ends_with_newline=true)
+trace: HunkApplier::into_content: resulting content has 218 bytes (7 lines, ends_with_newline=true)
+  DRY RUN: Evaluated changes for 'dkms.conf' (1 hunks, clean=false)
+trace:   Generating diff for dry run...
+debug:   [6/9] Applying patch for 'os-interface.c' (5 hunk(s))
+Applying patch to: os-interface.c
+debug:   apply_patch_to_file: target_dir='.', hunks=5, dry_run=true, fuzz=0.70
+trace:   Checking path safety for base '.' and relative path 'os-interface.c'
+trace:   ensure_path_is_safe: canonicalized base directory '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel'
+trace:   ensure_path_is_safe: processing component 'Normal("os-interface.c")' on virtual path '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel'
+trace:   Path safety verified: 'os-interface.c' safely resolves to '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel/os-interface.c'
+debug:   Resolved safe target path: '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel/os-interface.c'
+debug:   Target file exists: '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel/os-interface.c'. Reading content...
+trace:     Read 29613 bytes (1320 lines) from target file.
+debug:   Applying patch logic to content in-memory...
+debug: apply_patch_to_content: patch for 'os-interface.c' (5 hunks), original content: 29613 bytes
+debug:   apply_patch_to_lines called with 1320 lines of original content.
+debug: resolve_hunk_line_hints: evaluating 5 hunk(s) across 1320 target lines
+trace: Hunk::get_match_block: extracted 6 match line(s)
+trace:   Hunk 1: already has explicit line hint 9
+trace: Hunk::get_match_block: extracted 4 match line(s)
+trace:   Hunk 2: already has explicit line hint 664
+trace: Hunk::get_match_block: extracted 6 match line(s)
+trace:   Hunk 3: already has explicit line hint 1018
+trace: Hunk::get_match_block: extracted 16 match line(s)
+trace:   Hunk 4: already has explicit line hint 1029
+trace: Hunk::get_match_block: extracted 6 match line(s)
+trace:   Hunk 5: already has explicit line hint 1052
+trace: resolve_hunk_line_hints: beginning relaxation pass 1
+debug: resolve_hunk_line_hints: completed hint resolution. 5/5 hunk(s) have anchors.
+debug: HunkApplier: initialized with 5 hunk(s) across 1320 line(s) of target content (fuzz_factor=0.70, dry_run=true)
+trace: HunkApplier::set_original_newline_status: original_ends_with_newline=true
+debug: apply_hunk_to_lines: applying hunk with 13 line(s) against target with 1320 line(s)
+trace: Hunk::get_match_block: extracted 6 match line(s)
+trace:   Match block: [" */", "", "#define  __NO_VERSION__", "#include \"nv-misc.h\"", "", "#include \"os-interface.h\""]
+trace: Hunk::get_replace_block: extracted 13 replacement line(s)
+trace:   Replace block: [" */", "", "#define  __NO_VERSION__", "#include <linux/atomic.h>", "#include <linux/errno.h>", "#include <linux/spinlock.h>", "#include <linux/version.h>", "#include <linux/wait.h>", "#include <linux/workqueue.h>", "", "#include \"nv-misc.h\"", "", "#include \"os-interface.h\""]
+trace: Hunk::has_changes: true
+trace: Hunk::get_match_block: extracted 6 match line(s)
+trace: Hunk::required_match_span: calculated required match span as 1 line(s) (first_match_idx=Some(2), last_match_idx=Some(2))
+trace: DefaultHunkFinder::find_candidate_locations: match block len=6, required_match_span=1, target lines=1320
+trace:   find_hunk_location_internal: match_block has 6 lines (entropy=true), target has 1320 lines
+trace:   find_hunk_location_internal called for a hunk with 6 lines to match against 1320 target lines.
+trace:     Attempting exact match for hunk (match block has 6 line(s))...
+trace: tie_break_with_line_number: strategy='exact', hint=Some(9), entropy=true
+trace:       Found 1 exact match candidate at index: 8
+trace:     tie_break: Only one match found for 'exact' match at index 8. No tie-break needed.
+debug:     Strategy 1 (Exact): found unique exact match at index 8.
+trace:   Pruned candidates by min_span 1: 1 -> 1 candidate(s)
+trace: DefaultHunkFinder::find_candidate_locations: returning 1 candidate(s)
+debug:   Found 1 candidate location(s) for hunk. Testing sequentially...
+trace:   Evaluating candidate 1/1 at location HunkLocation { start_index: 8, length: 6 } (match_type: Exact)
+debug:   Found location HunkLocation { start_index: 8, length: 6 } with match type Exact. Applying changes.
+debug:   try_apply_hunk_at_location: target line 9 (length 6), match_type=Exact, total target lines=1320.
+trace: Hunk::get_match_block: extracted 6 match line(s)
+trace:     Match block lines: 6 | Total hunk lines: 13
+trace:     Target slice to replace: [" */", "", "#define  __NO_VERSION__", "#include \"nv-misc.h\"", "", "#include \"os-interface.h\""]
+trace:     Ellipsis flags: has_ellipsis=false, is_literal_match=false, is_wildcard_gap_match=false
+trace:     Applying hunk via exact logic.
+debug:     Exact match replacement generated 13 line(s) to replace 6 line(s).
+trace:     Replacement block content: [" */", "", "#define  __NO_VERSION__", "#include <linux/atomic.h>", "#include <linux/errno.h>", "#include <linux/spinlock.h>", "#include <linux/version.h>", "#include <linux/wait.h>", "#include <linux/workqueue.h>", "", "#include \"nv-misc.h\"", "", "#include \"os-interface.h\""]
+trace:   Splicing final replacement block into target lines: range [8..14], replacement line count=13
+  try_apply_hunk_at_location: successfully spliced hunk at line 9 (replaced 6 line(s), resulting target lines=1327)
+trace:     Replaced lines: [" */", "", "#define  __NO_VERSION__", "#include \"nv-misc.h\"", "", "#include \"os-interface.h\""]
+debug:   Candidate 1/1 at HunkLocation { start_index: 8, length: 6 } succeeded! Hunk applied cleanly.
+debug:   HunkApplier: hunk 1 application outcome: Applied { location: HunkLocation { start_index: 8, length: 6 }, match_type: Exact, replaced_lines: [" */", "", "#define  __NO_VERSION__", "#include \"nv-misc.h\"", "", "#include \"os-interface.h\""] }
+trace:   HunkApplier: hunk 1 applied at line 9 (len=6), delta=7, target lines now=1327
+  Applying Hunk 1/5...
+debug:     Successfully applied Hunk 1 at line 9 via Exact
+trace:     Replaced lines:
+trace:       -  */
+trace:       - 
+trace:       - #define  __NO_VERSION__
+trace:       - #include "nv-misc.h"
+trace:       - 
+trace:       - #include "os-interface.h"
+trace:   HunkApplier: shifting hunk 2 line hint from 664 to 671 (cumulative delta=7)
+debug: apply_hunk_to_lines: applying hunk with 9 line(s) against target with 1327 line(s)
+trace: Hunk::get_match_block: extracted 4 match line(s)
+trace:   Match block: ["", "", "", "#define MAX_ERROR_STRING 512"]
+trace: Hunk::get_replace_block: extracted 9 replacement line(s)
+trace:   Replace block: ["", "", "", "static DEFINE_SPINLOCK(nv_workqueue_state_lock);", "static DECLARE_WAIT_QUEUE_HEAD(nv_workqueue_wait_queue);", "static atomic_t nv_workqueue_pending = ATOMIC_INIT(0);", "static NvBool nv_workqueue_accepting = NV_FALSE;", "", "#define MAX_ERROR_STRING 512"]
+trace: Hunk::has_changes: true
+trace: Hunk::get_match_block: extracted 4 match line(s)
+trace: Hunk::required_match_span: calculated required match span as 1 line(s) (first_match_idx=Some(2), last_match_idx=Some(2))
+trace: DefaultHunkFinder::find_candidate_locations: match block len=4, required_match_span=1, target lines=1327
+trace:   find_hunk_location_internal: match_block has 4 lines (entropy=true), target has 1327 lines
+trace:   find_hunk_location_internal called for a hunk with 4 lines to match against 1327 target lines.
+trace:     Attempting exact match for hunk (match block has 4 line(s))...
+trace: tie_break_with_line_number: strategy='exact', hint=Some(671), entropy=true
+trace:       Found 1 exact match candidate at index: 670
+trace:     tie_break: Only one match found for 'exact' match at index 670. No tie-break needed.
+debug:     Strategy 1 (Exact): found unique exact match at index 670.
+trace:   Pruned candidates by min_span 1: 1 -> 1 candidate(s)
+trace: DefaultHunkFinder::find_candidate_locations: returning 1 candidate(s)
+debug:   Found 1 candidate location(s) for hunk. Testing sequentially...
+trace:   Evaluating candidate 1/1 at location HunkLocation { start_index: 670, length: 4 } (match_type: Exact)
+debug:   Found location HunkLocation { start_index: 670, length: 4 } with match type Exact. Applying changes.
+debug:   try_apply_hunk_at_location: target line 671 (length 4), match_type=Exact, total target lines=1327.
+trace: Hunk::get_match_block: extracted 4 match line(s)
+trace:     Match block lines: 4 | Total hunk lines: 9
+trace:     Target slice to replace: ["", "", "", "#define MAX_ERROR_STRING 512"]
+trace:     Ellipsis flags: has_ellipsis=false, is_literal_match=false, is_wildcard_gap_match=false
+trace:     Applying hunk via exact logic.
+debug:     Exact match replacement generated 9 line(s) to replace 4 line(s).
+trace:     Replacement block content: ["", "", "", "static DEFINE_SPINLOCK(nv_workqueue_state_lock);", "static DECLARE_WAIT_QUEUE_HEAD(nv_workqueue_wait_queue);", "static atomic_t nv_workqueue_pending = ATOMIC_INIT(0);", "static NvBool nv_workqueue_accepting = NV_FALSE;", "", "#define MAX_ERROR_STRING 512"]
+trace:   Splicing final replacement block into target lines: range [670..674], replacement line count=9
+  try_apply_hunk_at_location: successfully spliced hunk at line 671 (replaced 4 line(s), resulting target lines=1332)
+trace:     Replaced lines: ["", "", "", "#define MAX_ERROR_STRING 512"]
+debug:   Candidate 1/1 at HunkLocation { start_index: 670, length: 4 } succeeded! Hunk applied cleanly.
+debug:   HunkApplier: hunk 2 application outcome: Applied { location: HunkLocation { start_index: 670, length: 4 }, match_type: Exact, replaced_lines: ["", "", "", "#define MAX_ERROR_STRING 512"] }
+trace:   HunkApplier: hunk 2 applied at line 671 (len=4), delta=5, target lines now=1332
+  Applying Hunk 2/5...
+debug:     Successfully applied Hunk 2 at line 671 via Exact
+trace:     Replaced lines:
+trace:       - 
+trace:       - 
+trace:       - 
+trace:       - #define MAX_ERROR_STRING 512
+trace:   HunkApplier: shifting hunk 3 line hint from 1018 to 1030 (cumulative delta=12)
+debug: apply_hunk_to_lines: applying hunk with 104 line(s) against target with 1332 line(s)
+trace: Hunk::get_match_block: extracted 6 match line(s)
+trace:   Match block: ["    }", "}", "", "static void os_execute_work_item(", "    NV_TASKQUEUE_DATA_T *data", ")"]
+trace: Hunk::get_replace_block: extracted 104 replacement line(s)
+trace:   Replace block: ["    }", "}", "", "/*", " * Keep NVIDIA work on a private queue. Flushing a system-wide workqueue can", " * wait for unrelated kernel work and can introduce lock-ordering problems.", " */", "static void nv_workqueue_flush_private_queue(void)", "{", "    nvidia_340xx_wq_flush();", "}", "", "int NV_API_CALL nv_workqueue_init(void)", "{", "    unsigned long flags;", "    int status = 0;", "", "    spin_lock_irqsave(&nv_workqueue_state_lock, flags);", "", "    if (nv_workqueue_accepting ||", "        atomic_read(&nv_workqueue_pending) != 0)", "    {", "        status = -EBUSY;", "    }", "    else", "    {", "        nv_workqueue_accepting = NV_TRUE;", "    }", "", "    spin_unlock_irqrestore(&nv_workqueue_state_lock, flags);", "", "    return status;", "}", "", "void NV_API_CALL nv_workqueue_shutdown(void)", "{", "    unsigned long flags;", "", "    for (;;)", "    {", "        wait_event(nv_workqueue_wait_queue,", "                   atomic_read(&nv_workqueue_pending) == 0);", "", "        spin_lock_irqsave(&nv_workqueue_state_lock, flags);", "", "        if (atomic_read(&nv_workqueue_pending) == 0)", "        {", "            nv_workqueue_accepting = NV_FALSE;", "            spin_unlock_irqrestore(&nv_workqueue_state_lock, flags);", "            break;", "        }", "", "        spin_unlock_irqrestore(&nv_workqueue_state_lock, flags);", "    }", "", "    nv_workqueue_flush_private_queue();", "}", "", "int NV_API_CALL nv_workqueue_schedule(nv_task_t *work)", "{", "    unsigned long flags;", "    int queued;", "    int wake = 0;", "", "    spin_lock_irqsave(&nv_workqueue_state_lock, flags);", "", "    if (!nv_workqueue_accepting)", "    {", "        spin_unlock_irqrestore(&nv_workqueue_state_lock, flags);", "        return 0;", "    }", "", "    atomic_inc(&nv_workqueue_pending);", "", "    /* Queue before releasing the lock so shutdown cannot miss this item. */", "    queued = nvidia_340xx_wq_queue(work);", "    if (!queued)", "        wake = atomic_dec_and_test(&nv_workqueue_pending);", "", "    spin_unlock_irqrestore(&nv_workqueue_state_lock, flags);", "", "    if (wake)", "        wake_up(&nv_workqueue_wait_queue);", "", "    return queued;", "}", "", "void NV_API_CALL nv_workqueue_complete(void)", "{", "    if (atomic_dec_and_test(&nv_workqueue_pending))", "        wake_up(&nv_workqueue_wait_queue);", "}", "", "void NV_API_CALL nv_workqueue_flush(void)", "{", "    wait_event(nv_workqueue_wait_queue,", "               atomic_read(&nv_workqueue_pending) == 0);", "", "    nv_workqueue_flush_private_queue();", "}", "", "static void os_execute_work_item(", "    NV_TASKQUEUE_DATA_T *data", ")"]
+trace: Hunk::has_changes: true
+trace: Hunk::get_match_block: extracted 6 match line(s)
+trace: Hunk::required_match_span: calculated required match span as 1 line(s) (first_match_idx=Some(2), last_match_idx=Some(2))
+trace: DefaultHunkFinder::find_candidate_locations: match block len=6, required_match_span=1, target lines=1332
+trace:   find_hunk_location_internal: match_block has 6 lines (entropy=true), target has 1332 lines
+trace:   find_hunk_location_internal called for a hunk with 6 lines to match against 1332 target lines.
+trace:     Attempting exact match for hunk (match block has 6 line(s))...
+trace: tie_break_with_line_number: strategy='exact', hint=Some(1030), entropy=true
+trace:       Found 1 exact match candidate at index: 1029
+trace:     tie_break: Only one match found for 'exact' match at index 1029. No tie-break needed.
+debug:     Strategy 1 (Exact): found unique exact match at index 1029.
+trace:   Pruned candidates by min_span 1: 1 -> 1 candidate(s)
+trace: DefaultHunkFinder::find_candidate_locations: returning 1 candidate(s)
+debug:   Found 1 candidate location(s) for hunk. Testing sequentially...
+trace:   Evaluating candidate 1/1 at location HunkLocation { start_index: 1029, length: 6 } (match_type: Exact)
+debug:   Found location HunkLocation { start_index: 1029, length: 6 } with match type Exact. Applying changes.
+debug:   try_apply_hunk_at_location: target line 1030 (length 6), match_type=Exact, total target lines=1332.
+trace: Hunk::get_match_block: extracted 6 match line(s)
+trace:     Match block lines: 6 | Total hunk lines: 104
+trace:     Target slice to replace: ["    }", "}", "", "static void os_execute_work_item(", "    NV_TASKQUEUE_DATA_T *data", ")"]
+trace:     Ellipsis flags: has_ellipsis=false, is_literal_match=false, is_wildcard_gap_match=false
+trace:     Applying hunk via exact logic.
+debug:     Exact match replacement generated 104 line(s) to replace 6 line(s).
+trace:     Replacement block content: ["    }", "}", "", "/*", " * Keep NVIDIA work on a private queue. Flushing a system-wide workqueue can", " * wait for unrelated kernel work and can introduce lock-ordering problems.", " */", "static void nv_workqueue_flush_private_queue(void)", "{", "    nvidia_340xx_wq_flush();", "}", "", "int NV_API_CALL nv_workqueue_init(void)", "{", "    unsigned long flags;", "    int status = 0;", "", "    spin_lock_irqsave(&nv_workqueue_state_lock, flags);", "", "    if (nv_workqueue_accepting ||", "        atomic_read(&nv_workqueue_pending) != 0)", "    {", "        status = -EBUSY;", "    }", "    else", "    {", "        nv_workqueue_accepting = NV_TRUE;", "    }", "", "    spin_unlock_irqrestore(&nv_workqueue_state_lock, flags);", "", "    return status;", "}", "", "void NV_API_CALL nv_workqueue_shutdown(void)", "{", "    unsigned long flags;", "", "    for (;;)", "    {", "        wait_event(nv_workqueue_wait_queue,", "                   atomic_read(&nv_workqueue_pending) == 0);", "", "        spin_lock_irqsave(&nv_workqueue_state_lock, flags);", "", "        if (atomic_read(&nv_workqueue_pending) == 0)", "        {", "            nv_workqueue_accepting = NV_FALSE;", "            spin_unlock_irqrestore(&nv_workqueue_state_lock, flags);", "            break;", "        }", "", "        spin_unlock_irqrestore(&nv_workqueue_state_lock, flags);", "    }", "", "    nv_workqueue_flush_private_queue();", "}", "", "int NV_API_CALL nv_workqueue_schedule(nv_task_t *work)", "{", "    unsigned long flags;", "    int queued;", "    int wake = 0;", "", "    spin_lock_irqsave(&nv_workqueue_state_lock, flags);", "", "    if (!nv_workqueue_accepting)", "    {", "        spin_unlock_irqrestore(&nv_workqueue_state_lock, flags);", "        return 0;", "    }", "", "    atomic_inc(&nv_workqueue_pending);", "", "    /* Queue before releasing the lock so shutdown cannot miss this item. */", "    queued = nvidia_340xx_wq_queue(work);", "    if (!queued)", "        wake = atomic_dec_and_test(&nv_workqueue_pending);", "", "    spin_unlock_irqrestore(&nv_workqueue_state_lock, flags);", "", "    if (wake)", "        wake_up(&nv_workqueue_wait_queue);", "", "    return queued;", "}", "", "void NV_API_CALL nv_workqueue_complete(void)", "{", "    if (atomic_dec_and_test(&nv_workqueue_pending))", "        wake_up(&nv_workqueue_wait_queue);", "}", "", "void NV_API_CALL nv_workqueue_flush(void)", "{", "    wait_event(nv_workqueue_wait_queue,", "               atomic_read(&nv_workqueue_pending) == 0);", "", "    nv_workqueue_flush_private_queue();", "}", "", "static void os_execute_work_item(", "    NV_TASKQUEUE_DATA_T *data", ")"]
+trace:   Splicing final replacement block into target lines: range [1029..1035], replacement line count=104
+  try_apply_hunk_at_location: successfully spliced hunk at line 1030 (replaced 6 line(s), resulting target lines=1430)
+trace:     Replaced lines: ["    }", "}", "", "static void os_execute_work_item(", "    NV_TASKQUEUE_DATA_T *data", ")"]
+debug:   Candidate 1/1 at HunkLocation { start_index: 1029, length: 6 } succeeded! Hunk applied cleanly.
+debug:   HunkApplier: hunk 3 application outcome: Applied { location: HunkLocation { start_index: 1029, length: 6 }, match_type: Exact, replaced_lines: ["    }", "}", "", "static void os_execute_work_item(", "    NV_TASKQUEUE_DATA_T *data", ")"] }
+trace:   HunkApplier: hunk 3 applied at line 1030 (len=6), delta=98, target lines now=1430
+  Applying Hunk 3/5...
+debug:     Successfully applied Hunk 3 at line 1030 via Exact
+trace:     Replaced lines:
+trace:       -     }
+trace:       - }
+trace:       - 
+trace:       - static void os_execute_work_item(
+trace:       -     NV_TASKQUEUE_DATA_T *data
+trace:       - )
+trace:   HunkApplier: shifting hunk 4 line hint from 1029 to 1139 (cumulative delta=110)
+debug: apply_hunk_to_lines: applying hunk with 25 line(s) against target with 1430 line(s)
+trace: Hunk::get_match_block: extracted 16 match line(s)
+trace:   Match block: ["    nv_work_t *work = NV_TASKQUEUE_UNPACK_DATA(data);", "    nv_stack_t *sp = NULL;", "", "    NV_KMEM_CACHE_ALLOC_STACK(sp);", "    if (sp == NULL)", "    {", "        nv_printf(NV_DBG_ERRORS, \"NVRM: failed to allocate stack!\\n\");", "        return;", "    }", "", "    rm_execute_work_item(sp, work->data);", "", "    os_free_mem((void *)work);", "", "    NV_KMEM_CACHE_FREE_STACK(sp);", "}"]
+trace: Hunk::get_replace_block: extracted 17 replacement line(s)
+trace:   Replace block: ["    nv_work_t *work = NV_TASKQUEUE_UNPACK_DATA(data);", "    nv_stack_t *sp = NULL;", "", "    NV_KMEM_CACHE_ALLOC_STACK(sp);", "    if (sp != NULL)", "    {", "        rm_execute_work_item(sp, work->data);", "        NV_KMEM_CACHE_FREE_STACK(sp);", "    }", "    else", "    {", "        nv_printf(NV_DBG_ERRORS, \"NVRM: failed to allocate stack!\\n\");", "    }", "", "    os_free_mem((void *)work);", "    nv_workqueue_complete();", "}"]
+trace: Hunk::has_changes: true
+trace: Hunk::get_match_block: extracted 16 match line(s)
+trace: Hunk::required_match_span: calculated required match span as 12 line(s) (first_match_idx=Some(3), last_match_idx=Some(14))
+trace: DefaultHunkFinder::find_candidate_locations: match block len=16, required_match_span=12, target lines=1430
+trace:   find_hunk_location_internal: match_block has 16 lines (entropy=true), target has 1430 lines
+trace:   find_hunk_location_internal called for a hunk with 16 lines to match against 1430 target lines.
+trace:     Attempting exact match for hunk (match block has 16 line(s))...
+trace: tie_break_with_line_number: strategy='exact', hint=Some(1139), entropy=true
+trace:       Found 1 exact match candidate at index: 1134
+trace:     tie_break: Only one match found for 'exact' match at index 1134. No tie-break needed.
+debug:     Strategy 1 (Exact): found unique exact match at index 1134.
+trace:   Pruned candidates by min_span 12: 1 -> 1 candidate(s)
+trace: DefaultHunkFinder::find_candidate_locations: returning 1 candidate(s)
+debug:   Found 1 candidate location(s) for hunk. Testing sequentially...
+trace:   Evaluating candidate 1/1 at location HunkLocation { start_index: 1134, length: 16 } (match_type: Exact)
+debug:   Found location HunkLocation { start_index: 1134, length: 16 } with match type Exact. Applying changes.
+debug:   try_apply_hunk_at_location: target line 1135 (length 16), match_type=Exact, total target lines=1430.
+trace: Hunk::get_match_block: extracted 16 match line(s)
+trace:     Match block lines: 16 | Total hunk lines: 25
+trace:     Target slice to replace: ["    nv_work_t *work = NV_TASKQUEUE_UNPACK_DATA(data);", "    nv_stack_t *sp = NULL;", "", "    NV_KMEM_CACHE_ALLOC_STACK(sp);", "    if (sp == NULL)", "    {", "        nv_printf(NV_DBG_ERRORS, \"NVRM: failed to allocate stack!\\n\");", "        return;", "    }", "", "    rm_execute_work_item(sp, work->data);", "", "    os_free_mem((void *)work);", "", "    NV_KMEM_CACHE_FREE_STACK(sp);", "}"]
+trace:     Ellipsis flags: has_ellipsis=false, is_literal_match=false, is_wildcard_gap_match=false
+trace:     Applying hunk via exact logic.
+debug:     Exact match replacement generated 17 line(s) to replace 16 line(s).
+trace:     Replacement block content: ["    nv_work_t *work = NV_TASKQUEUE_UNPACK_DATA(data);", "    nv_stack_t *sp = NULL;", "", "    NV_KMEM_CACHE_ALLOC_STACK(sp);", "    if (sp != NULL)", "    {", "        rm_execute_work_item(sp, work->data);", "        NV_KMEM_CACHE_FREE_STACK(sp);", "    }", "    else", "    {", "        nv_printf(NV_DBG_ERRORS, \"NVRM: failed to allocate stack!\\n\");", "    }", "", "    os_free_mem((void *)work);", "    nv_workqueue_complete();", "}"]
+trace:   Splicing final replacement block into target lines: range [1134..1150], replacement line count=17
+  try_apply_hunk_at_location: successfully spliced hunk at line 1135 (replaced 16 line(s), resulting target lines=1431)
+trace:     Replaced lines: ["    nv_work_t *work = NV_TASKQUEUE_UNPACK_DATA(data);", "    nv_stack_t *sp = NULL;", "", "    NV_KMEM_CACHE_ALLOC_STACK(sp);", "    if (sp == NULL)", "    {", "        nv_printf(NV_DBG_ERRORS, \"NVRM: failed to allocate stack!\\n\");", "        return;", "    }", "", "    rm_execute_work_item(sp, work->data);", "", "    os_free_mem((void *)work);", "", "    NV_KMEM_CACHE_FREE_STACK(sp);", "}"]
+debug:   Candidate 1/1 at HunkLocation { start_index: 1134, length: 16 } succeeded! Hunk applied cleanly.
+debug:   HunkApplier: hunk 4 application outcome: Applied { location: HunkLocation { start_index: 1134, length: 16 }, match_type: Exact, replaced_lines: ["    nv_work_t *work = NV_TASKQUEUE_UNPACK_DATA(data);", "    nv_stack_t *sp = NULL;", "", "    NV_KMEM_CACHE_ALLOC_STACK(sp);", "    if (sp == NULL)", "    {", "        nv_printf(NV_DBG_ERRORS, \"NVRM: failed to allocate stack!\\n\");", "        return;", "    }", "", "    rm_execute_work_item(sp, work->data);", "", "    os_free_mem((void *)work);", "", "    NV_KMEM_CACHE_FREE_STACK(sp);", "}"] }
+trace:   HunkApplier: hunk 4 applied at line 1135 (len=16), delta=1, target lines now=1431
+  Applying Hunk 4/5...
+debug:     Successfully applied Hunk 4 at line 1135 via Exact
+trace:     Replaced lines:
+trace:       -     nv_work_t *work = NV_TASKQUEUE_UNPACK_DATA(data);
+trace:       -     nv_stack_t *sp = NULL;
+trace:       - 
+trace:       -     NV_KMEM_CACHE_ALLOC_STACK(sp);
+trace:       -     if (sp == NULL)
+trace:       -     {
+trace:       -         nv_printf(NV_DBG_ERRORS, "NVRM: failed to allocate stack!\n");
+trace:       -         return;
+trace:       -     }
+trace:       - 
+trace:       -     rm_execute_work_item(sp, work->data);
+trace:       - 
+trace:       -     os_free_mem((void *)work);
+trace:       - 
+trace:       -     NV_KMEM_CACHE_FREE_STACK(sp);
+trace:       - }
+trace:   HunkApplier: shifting hunk 5 line hint from 1052 to 1163 (cumulative delta=111)
+debug: apply_hunk_to_lines: applying hunk with 12 line(s) against target with 1431 line(s)
+trace: Hunk::get_match_block: extracted 6 match line(s)
+trace:   Match block: ["    NV_TASKQUEUE_INIT(&work->task, os_execute_work_item,", "                      (void *)work);", "    NV_TASKQUEUE_SCHEDULE(&work->task);", "", "    return RM_OK;", "}"]
+trace: Hunk::get_replace_block: extracted 11 replacement line(s)
+trace:   Replace block: ["    NV_TASKQUEUE_INIT(&work->task, os_execute_work_item,", "                      (void *)work);", "", "    if (!NV_TASKQUEUE_SCHEDULE(&work->task))", "    {", "        os_free_mem((void *)work);", "        return RM_ERR_NOT_READY;", "    }", "", "    return RM_OK;", "}"]
+trace: Hunk::has_changes: true
+trace: Hunk::get_match_block: extracted 6 match line(s)
+trace: Hunk::required_match_span: calculated required match span as 1 line(s) (first_match_idx=Some(2), last_match_idx=Some(2))
+trace: DefaultHunkFinder::find_candidate_locations: match block len=6, required_match_span=1, target lines=1431
+trace:   find_hunk_location_internal: match_block has 6 lines (entropy=true), target has 1431 lines
+trace:   find_hunk_location_internal called for a hunk with 6 lines to match against 1431 target lines.
+trace:     Attempting exact match for hunk (match block has 6 line(s))...
+trace: tie_break_with_line_number: strategy='exact', hint=Some(1163), entropy=true
+trace:       Found 1 exact match candidate at index: 1166
+trace:     tie_break: Only one match found for 'exact' match at index 1166. No tie-break needed.
+debug:     Strategy 1 (Exact): found unique exact match at index 1166.
+trace:   Pruned candidates by min_span 1: 1 -> 1 candidate(s)
+trace: DefaultHunkFinder::find_candidate_locations: returning 1 candidate(s)
+debug:   Found 1 candidate location(s) for hunk. Testing sequentially...
+trace:   Evaluating candidate 1/1 at location HunkLocation { start_index: 1166, length: 6 } (match_type: Exact)
+debug:   Found location HunkLocation { start_index: 1166, length: 6 } with match type Exact. Applying changes.
+debug:   try_apply_hunk_at_location: target line 1167 (length 6), match_type=Exact, total target lines=1431.
+trace: Hunk::get_match_block: extracted 6 match line(s)
+trace:     Match block lines: 6 | Total hunk lines: 12
+trace:     Target slice to replace: ["    NV_TASKQUEUE_INIT(&work->task, os_execute_work_item,", "                      (void *)work);", "    NV_TASKQUEUE_SCHEDULE(&work->task);", "", "    return RM_OK;", "}"]
+trace:     Ellipsis flags: has_ellipsis=false, is_literal_match=false, is_wildcard_gap_match=false
+trace:     Applying hunk via exact logic.
+debug:     Exact match replacement generated 11 line(s) to replace 6 line(s).
+trace:     Replacement block content: ["    NV_TASKQUEUE_INIT(&work->task, os_execute_work_item,", "                      (void *)work);", "", "    if (!NV_TASKQUEUE_SCHEDULE(&work->task))", "    {", "        os_free_mem((void *)work);", "        return RM_ERR_NOT_READY;", "    }", "", "    return RM_OK;", "}"]
+trace:   Splicing final replacement block into target lines: range [1166..1172], replacement line count=11
+  try_apply_hunk_at_location: successfully spliced hunk at line 1167 (replaced 6 line(s), resulting target lines=1436)
+trace:     Replaced lines: ["    NV_TASKQUEUE_INIT(&work->task, os_execute_work_item,", "                      (void *)work);", "    NV_TASKQUEUE_SCHEDULE(&work->task);", "", "    return RM_OK;", "}"]
+debug:   Candidate 1/1 at HunkLocation { start_index: 1166, length: 6 } succeeded! Hunk applied cleanly.
+debug:   HunkApplier: hunk 5 application outcome: Applied { location: HunkLocation { start_index: 1166, length: 6 }, match_type: Exact, replaced_lines: ["    NV_TASKQUEUE_INIT(&work->task, os_execute_work_item,", "                      (void *)work);", "    NV_TASKQUEUE_SCHEDULE(&work->task);", "", "    return RM_OK;", "}"] }
+trace:   HunkApplier: hunk 5 applied at line 1167 (len=6), delta=5, target lines now=1436
+  Applying Hunk 5/5...
+debug:     Successfully applied Hunk 5 at line 1167 via Exact
+trace:     Replaced lines:
+trace:       -     NV_TASKQUEUE_INIT(&work->task, os_execute_work_item,
+trace:       -                       (void *)work);
+trace:       -     NV_TASKQUEUE_SCHEDULE(&work->task);
+trace:       - 
+trace:       -     return RM_OK;
+trace:       - }
+debug: HunkApplier::into_content: assembling final content from 1436 line(s) (eof_newline=None, patch_ends_with_newline=true, original_ends_with_newline=true)
+trace: HunkApplier::into_content: resulting content has 32362 bytes (1436 lines, ends_with_newline=true)
+  DRY RUN: Evaluated changes for 'os-interface.c' (5 hunks, clean=true)
+trace:   Generating diff for dry run...
+debug:   [7/9] Applying patch for 'nv-workqueue.c' (1 hunk(s))
+trace: Patch::is_creation for 'nv-workqueue.c': true (first hunk old_start_line=Some(0))
+trace: Patch::is_creation for 'nv-workqueue.c': true (first hunk old_start_line=Some(0))
+Applying patch to: nv-workqueue.c
+debug:   apply_patch_to_file: target_dir='.', hunks=1, dry_run=true, fuzz=0.70
+trace:   Checking path safety for base '.' and relative path 'nv-workqueue.c'
+trace:   ensure_path_is_safe: canonicalized base directory '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel'
+trace:   ensure_path_is_safe: processing component 'Normal("nv-workqueue.c")' on virtual path '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel'
+trace:   Path safety verified: 'nv-workqueue.c' safely resolves to '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel/nv-workqueue.c'
+debug:   Resolved safe target path: '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel/nv-workqueue.c'
+trace: Patch::is_creation for 'nv-workqueue.c': true (first hunk old_start_line=Some(0))
+debug:   Target file '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel/nv-workqueue.c' does not exist. Assuming file creation.
+debug:   Applying patch logic to content in-memory...
+debug: apply_patch_to_content: patch for 'nv-workqueue.c' (1 hunks), original content: 0 bytes
+debug:   apply_patch_to_lines called with 0 lines of original content.
+debug: HunkApplier: initialized with 1 hunk(s) across 0 line(s) of target content (fuzz_factor=0.70, dry_run=true)
+trace: HunkApplier::set_original_newline_status: original_ends_with_newline=true
+debug: apply_hunk_to_lines: applying hunk with 63 line(s) against target with 0 line(s)
+trace: Hunk::get_match_block: extracted 0 match line(s)
+trace:   Match block: []
+trace: Hunk::get_replace_block: extracted 63 replacement line(s)
+trace:   Replace block: ["// SPDX-License-Identifier: GPL-2.0-only", "/*", " * Dedicated workqueue for the NVIDIA 340xx kernel module.", " *", " * This helper is GPL-licensed because workqueue allocation and destruction", " * are GPL-only kernel APIs. The proprietary nvidia.ko module uses only the", " * non-GPL exported queue and flush wrappers below.", " */", "", "#include <linux/errno.h>", "#include <linux/export.h>", "#include <linux/init.h>", "#include <linux/module.h>", "#include <linux/version.h>", "#include <linux/workqueue.h>", "", "static struct workqueue_struct *nvidia_340xx_wq;", "", "int nvidia_340xx_wq_queue(struct work_struct *work);", "void nvidia_340xx_wq_flush(void);", "", "int nvidia_340xx_wq_queue(struct work_struct *work)", "{", "    return queue_work(nvidia_340xx_wq, work);", "}", "EXPORT_SYMBOL(nvidia_340xx_wq_queue);", "", "void nvidia_340xx_wq_flush(void)", "{", "    __flush_workqueue(nvidia_340xx_wq);", "}", "EXPORT_SYMBOL(nvidia_340xx_wq_flush);", "", "static int __init nvidia_340xx_wq_module_init(void)", "{", "#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 18, 0)", "    nvidia_340xx_wq = alloc_workqueue(\"nvidia-340xx\", WQ_PERCPU, 0);", "#else", "    nvidia_340xx_wq = alloc_workqueue(\"nvidia-340xx\", 0, 0);", "#endif", "", "    if (nvidia_340xx_wq == NULL)", "        return -ENOMEM;", "", "    return 0;", "}", "", "static void __exit nvidia_340xx_wq_module_exit(void)", "{", "    if (nvidia_340xx_wq != NULL)", "    {", "        drain_workqueue(nvidia_340xx_wq);", "        destroy_workqueue(nvidia_340xx_wq);", "        nvidia_340xx_wq = NULL;", "    }", "}", "", "module_init(nvidia_340xx_wq_module_init);", "module_exit(nvidia_340xx_wq_module_exit);", "", "MODULE_DESCRIPTION(\"Dedicated workqueue for NVIDIA 340xx\");", "MODULE_LICENSE(\"GPL\");", ""]
+trace: Hunk::has_changes: true
+trace: Hunk::get_match_block: extracted 0 match line(s)
+trace: DefaultHunkFinder::find_candidate_locations: match block len=0, required_match_span=0, target lines=0
+trace:   find_hunk_location_internal: match_block has 0 lines (entropy=false), target has 0 lines
+trace:   find_hunk_location_internal called for a hunk with 0 lines to match against 0 target lines.
+trace:     Match block is empty (pure addition).
+debug:     Pure addition into empty target file: match at (0, 0).
+trace: DefaultHunkFinder::find_candidate_locations: returning 1 candidate(s)
+debug:   Found 1 candidate location(s) for hunk. Testing sequentially...
+trace:   Evaluating candidate 1/1 at location HunkLocation { start_index: 0, length: 0 } (match_type: Exact)
+debug:   Found location HunkLocation { start_index: 0, length: 0 } with match type Exact. Applying changes.
+debug:   try_apply_hunk_at_location: target line 1 (length 0), match_type=Exact, total target lines=0.
+trace: Hunk::get_match_block: extracted 0 match line(s)
+trace:     Match block lines: 0 | Total hunk lines: 63
+trace:     Target slice to replace: []
+trace:     Ellipsis flags: has_ellipsis=false, is_literal_match=false, is_wildcard_gap_match=false
+trace:     Applying hunk via exact logic.
+debug:     Exact match replacement generated 63 line(s) to replace 0 line(s).
+trace:     Replacement block content: ["// SPDX-License-Identifier: GPL-2.0-only", "/*", " * Dedicated workqueue for the NVIDIA 340xx kernel module.", " *", " * This helper is GPL-licensed because workqueue allocation and destruction", " * are GPL-only kernel APIs. The proprietary nvidia.ko module uses only the", " * non-GPL exported queue and flush wrappers below.", " */", "", "#include <linux/errno.h>", "#include <linux/export.h>", "#include <linux/init.h>", "#include <linux/module.h>", "#include <linux/version.h>", "#include <linux/workqueue.h>", "", "static struct workqueue_struct *nvidia_340xx_wq;", "", "int nvidia_340xx_wq_queue(struct work_struct *work);", "void nvidia_340xx_wq_flush(void);", "", "int nvidia_340xx_wq_queue(struct work_struct *work)", "{", "    return queue_work(nvidia_340xx_wq, work);", "}", "EXPORT_SYMBOL(nvidia_340xx_wq_queue);", "", "void nvidia_340xx_wq_flush(void)", "{", "    __flush_workqueue(nvidia_340xx_wq);", "}", "EXPORT_SYMBOL(nvidia_340xx_wq_flush);", "", "static int __init nvidia_340xx_wq_module_init(void)", "{", "#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 18, 0)", "    nvidia_340xx_wq = alloc_workqueue(\"nvidia-340xx\", WQ_PERCPU, 0);", "#else", "    nvidia_340xx_wq = alloc_workqueue(\"nvidia-340xx\", 0, 0);", "#endif", "", "    if (nvidia_340xx_wq == NULL)", "        return -ENOMEM;", "", "    return 0;", "}", "", "static void __exit nvidia_340xx_wq_module_exit(void)", "{", "    if (nvidia_340xx_wq != NULL)", "    {", "        drain_workqueue(nvidia_340xx_wq);", "        destroy_workqueue(nvidia_340xx_wq);", "        nvidia_340xx_wq = NULL;", "    }", "}", "", "module_init(nvidia_340xx_wq_module_init);", "module_exit(nvidia_340xx_wq_module_exit);", "", "MODULE_DESCRIPTION(\"Dedicated workqueue for NVIDIA 340xx\");", "MODULE_LICENSE(\"GPL\");", ""]
+trace:   Splicing final replacement block into target lines: range [0..0], replacement line count=63
+  try_apply_hunk_at_location: successfully spliced hunk at line 1 (replaced 0 line(s), resulting target lines=63)
+trace:     Replaced lines: []
+debug:   Candidate 1/1 at HunkLocation { start_index: 0, length: 0 } succeeded! Hunk applied cleanly.
+debug:   HunkApplier: hunk 1 application outcome: Applied { location: HunkLocation { start_index: 0, length: 0 }, match_type: Exact, replaced_lines: [] }
+trace:   HunkApplier: hunk 1 applied at line 1 (len=0), delta=63, target lines now=63
+trace:   HunkApplier: hunk touched EOF (start=0, inserted=63, total=63, eof_newline=true)
+  Applying Hunk 1/1...
+debug:     Successfully applied Hunk 1 at line 1 via Exact
+trace:     Replaced lines:
+debug: HunkApplier::into_content: assembling final content from 63 line(s) (eof_newline=Some(true), patch_ends_with_newline=true, original_ends_with_newline=true)
+trace: HunkApplier::into_content: resulting content has 1582 bytes (63 lines, ends_with_newline=true)
+  DRY RUN: Evaluated changes for 'nv-workqueue.c' (1 hunks, clean=true)
+trace:   Generating diff for dry run...
+debug:   [8/9] Applying patch for 'nv-gvi.c' (4 hunk(s))
+Applying patch to: nv-gvi.c
+debug:   apply_patch_to_file: target_dir='.', hunks=4, dry_run=true, fuzz=0.70
+trace:   Checking path safety for base '.' and relative path 'nv-gvi.c'
+trace:   ensure_path_is_safe: canonicalized base directory '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel'
+trace:   ensure_path_is_safe: processing component 'Normal("nv-gvi.c")' on virtual path '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel'
+trace:   Path safety verified: 'nv-gvi.c' safely resolves to '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel/nv-gvi.c'
+debug:   Resolved safe target path: '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel/nv-gvi.c'
+debug:   Target file exists: '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel/nv-gvi.c'. Reading content...
+trace:     Read 3240 bytes (141 lines) from target file.
+debug:   Applying patch logic to content in-memory...
+debug: apply_patch_to_content: patch for 'nv-gvi.c' (4 hunks), original content: 3240 bytes
+debug:   apply_patch_to_lines called with 141 lines of original content.
+debug: resolve_hunk_line_hints: evaluating 4 hunk(s) across 141 target lines
+trace: Hunk::get_match_block: extracted 7 match line(s)
+trace:   Hunk 1: already has explicit line hint 29
+trace: Hunk::get_match_block: extracted 6 match line(s)
+trace:   Hunk 2: already has explicit line hint 47
+trace: Hunk::get_match_block: extracted 14 match line(s)
+trace:   Hunk 3: already has explicit line hint 80
+trace: Hunk::get_match_block: extracted 9 match line(s)
+trace:   Hunk 4: already has explicit line hint 132
+trace: resolve_hunk_line_hints: beginning relaxation pass 1
+debug: resolve_hunk_line_hints: completed hint resolution. 4/4 hunk(s) have anchors.
+debug: HunkApplier: initialized with 4 hunk(s) across 141 line(s) of target content (fuzz_factor=0.70, dry_run=true)
+trace: HunkApplier::set_original_newline_status: original_ends_with_newline=true
+debug: apply_hunk_to_lines: applying hunk with 9 line(s) against target with 141 line(s)
+trace: Hunk::get_match_block: extracted 7 match line(s)
+trace:   Match block: ["    BOOL ret = TRUE;", "", "    ret = rm_gvi_isr(nvl->isr_sp, nv, &need_to_run_bottom_half);", "    if (need_to_run_bottom_half && !(nv->flags & NV_FLAG_GVI_IN_SUSPEND))", "    {", "        NV_TASKQUEUE_SCHEDULE(&nvl->work.task);", "    }"]
+trace: Hunk::get_replace_block: extracted 8 replacement line(s)
+trace:   Replace block: ["    BOOL ret = TRUE;", "", "    ret = rm_gvi_isr(nvl->isr_sp, nv, &need_to_run_bottom_half);", "    if (need_to_run_bottom_half &&", "        !(nv->flags & (NV_FLAG_GVI_IN_SUSPEND | NV_FLAG_GVI_STOPPING)))", "    {", "        NV_TASKQUEUE_SCHEDULE(&nvl->work.task);", "    }"]
+trace: Hunk::has_changes: true
+trace: Hunk::get_match_block: extracted 7 match line(s)
+trace: Hunk::required_match_span: calculated required match span as 1 line(s) (first_match_idx=Some(3), last_match_idx=Some(3))
+trace: DefaultHunkFinder::find_candidate_locations: match block len=7, required_match_span=1, target lines=141
+trace:   find_hunk_location_internal: match_block has 7 lines (entropy=true), target has 141 lines
+trace:   find_hunk_location_internal called for a hunk with 7 lines to match against 141 target lines.
+trace:     Attempting exact match for hunk (match block has 7 line(s))...
+trace: tie_break_with_line_number: strategy='exact', hint=Some(29), entropy=true
+trace:       Found 1 exact match candidate at index: 29
+trace:     tie_break: Only one match found for 'exact' match at index 29. No tie-break needed.
+debug:     Strategy 1 (Exact): found unique exact match at index 29.
+trace:   Pruned candidates by min_span 1: 1 -> 1 candidate(s)
+trace: DefaultHunkFinder::find_candidate_locations: returning 1 candidate(s)
+debug:   Found 1 candidate location(s) for hunk. Testing sequentially...
+trace:   Evaluating candidate 1/1 at location HunkLocation { start_index: 29, length: 7 } (match_type: Exact)
+debug:   Found location HunkLocation { start_index: 29, length: 7 } with match type Exact. Applying changes.
+debug:   try_apply_hunk_at_location: target line 30 (length 7), match_type=Exact, total target lines=141.
+trace: Hunk::get_match_block: extracted 7 match line(s)
+trace:     Match block lines: 7 | Total hunk lines: 9
+trace:     Target slice to replace: ["    BOOL ret = TRUE;", "", "    ret = rm_gvi_isr(nvl->isr_sp, nv, &need_to_run_bottom_half);", "    if (need_to_run_bottom_half && !(nv->flags & NV_FLAG_GVI_IN_SUSPEND))", "    {", "        NV_TASKQUEUE_SCHEDULE(&nvl->work.task);", "    }"]
+trace:     Ellipsis flags: has_ellipsis=false, is_literal_match=false, is_wildcard_gap_match=false
+trace:     Applying hunk via exact logic.
+debug:     Exact match replacement generated 8 line(s) to replace 7 line(s).
+trace:     Replacement block content: ["    BOOL ret = TRUE;", "", "    ret = rm_gvi_isr(nvl->isr_sp, nv, &need_to_run_bottom_half);", "    if (need_to_run_bottom_half &&", "        !(nv->flags & (NV_FLAG_GVI_IN_SUSPEND | NV_FLAG_GVI_STOPPING)))", "    {", "        NV_TASKQUEUE_SCHEDULE(&nvl->work.task);", "    }"]
+trace:   Splicing final replacement block into target lines: range [29..36], replacement line count=8
+  try_apply_hunk_at_location: successfully spliced hunk at line 30 (replaced 7 line(s), resulting target lines=142)
+trace:     Replaced lines: ["    BOOL ret = TRUE;", "", "    ret = rm_gvi_isr(nvl->isr_sp, nv, &need_to_run_bottom_half);", "    if (need_to_run_bottom_half && !(nv->flags & NV_FLAG_GVI_IN_SUSPEND))", "    {", "        NV_TASKQUEUE_SCHEDULE(&nvl->work.task);", "    }"]
+debug:   Candidate 1/1 at HunkLocation { start_index: 29, length: 7 } succeeded! Hunk applied cleanly.
+debug:   HunkApplier: hunk 1 application outcome: Applied { location: HunkLocation { start_index: 29, length: 7 }, match_type: Exact, replaced_lines: ["    BOOL ret = TRUE;", "", "    ret = rm_gvi_isr(nvl->isr_sp, nv, &need_to_run_bottom_half);", "    if (need_to_run_bottom_half && !(nv->flags & NV_FLAG_GVI_IN_SUSPEND))", "    {", "        NV_TASKQUEUE_SCHEDULE(&nvl->work.task);", "    }"] }
+trace:   HunkApplier: hunk 1 applied at line 30 (len=7), delta=1, target lines now=142
+  Applying Hunk 1/4...
+debug:     Successfully applied Hunk 1 at line 30 via Exact
+trace:     Replaced lines:
+trace:       -     BOOL ret = TRUE;
+trace:       - 
+trace:       -     ret = rm_gvi_isr(nvl->isr_sp, nv, &need_to_run_bottom_half);
+trace:       -     if (need_to_run_bottom_half && !(nv->flags & NV_FLAG_GVI_IN_SUSPEND))
+trace:       -     {
+trace:       -         NV_TASKQUEUE_SCHEDULE(&nvl->work.task);
+trace:       -     }
+trace:   HunkApplier: shifting hunk 2 line hint from 47 to 48 (cumulative delta=1)
+debug: apply_hunk_to_lines: applying hunk with 9 line(s) against target with 142 line(s)
+trace: Hunk::get_match_block: extracted 6 match line(s)
+trace:   Match block: ["    nv_work_t *work = NV_TASKQUEUE_UNPACK_DATA(data);", "    nv_linux_state_t *nvl = (nv_linux_state_t *)work->data;", "    nv  = NV_STATE_PTR(nvl);", "", "    rm_gvi_bh(nvl->isr_bh_sp, nv);", "}"]
+trace: Hunk::get_replace_block: extracted 8 replacement line(s)
+trace:   Replace block: ["    nv_work_t *work = NV_TASKQUEUE_UNPACK_DATA(data);", "    nv_linux_state_t *nvl = (nv_linux_state_t *)work->data;", "    nv  = NV_STATE_PTR(nvl);", "", "    if (!(nv->flags & NV_FLAG_GVI_STOPPING))", "        rm_gvi_bh(nvl->isr_bh_sp, nv);", "    nv_workqueue_complete();", "}"]
+trace: Hunk::has_changes: true
+trace: Hunk::get_match_block: extracted 6 match line(s)
+trace: Hunk::required_match_span: calculated required match span as 1 line(s) (first_match_idx=Some(4), last_match_idx=Some(4))
+trace: DefaultHunkFinder::find_candidate_locations: match block len=6, required_match_span=1, target lines=142
+trace:   find_hunk_location_internal: match_block has 6 lines (entropy=true), target has 142 lines
+trace:   find_hunk_location_internal called for a hunk with 6 lines to match against 142 target lines.
+trace:     Attempting exact match for hunk (match block has 6 line(s))...
+trace: tie_break_with_line_number: strategy='exact', hint=Some(48), entropy=true
+trace:       Found 1 exact match candidate at index: 46
+trace:     tie_break: Only one match found for 'exact' match at index 46. No tie-break needed.
+debug:     Strategy 1 (Exact): found unique exact match at index 46.
+trace:   Pruned candidates by min_span 1: 1 -> 1 candidate(s)
+trace: DefaultHunkFinder::find_candidate_locations: returning 1 candidate(s)
+debug:   Found 1 candidate location(s) for hunk. Testing sequentially...
+trace:   Evaluating candidate 1/1 at location HunkLocation { start_index: 46, length: 6 } (match_type: Exact)
+debug:   Found location HunkLocation { start_index: 46, length: 6 } with match type Exact. Applying changes.
+debug:   try_apply_hunk_at_location: target line 47 (length 6), match_type=Exact, total target lines=142.
+trace: Hunk::get_match_block: extracted 6 match line(s)
+trace:     Match block lines: 6 | Total hunk lines: 9
+trace:     Target slice to replace: ["    nv_work_t *work = NV_TASKQUEUE_UNPACK_DATA(data);", "    nv_linux_state_t *nvl = (nv_linux_state_t *)work->data;", "    nv  = NV_STATE_PTR(nvl);", "", "    rm_gvi_bh(nvl->isr_bh_sp, nv);", "}"]
+trace:     Ellipsis flags: has_ellipsis=false, is_literal_match=false, is_wildcard_gap_match=false
+trace:     Applying hunk via exact logic.
+debug:     Exact match replacement generated 8 line(s) to replace 6 line(s).
+trace:     Replacement block content: ["    nv_work_t *work = NV_TASKQUEUE_UNPACK_DATA(data);", "    nv_linux_state_t *nvl = (nv_linux_state_t *)work->data;", "    nv  = NV_STATE_PTR(nvl);", "", "    if (!(nv->flags & NV_FLAG_GVI_STOPPING))", "        rm_gvi_bh(nvl->isr_bh_sp, nv);", "    nv_workqueue_complete();", "}"]
+trace:   Splicing final replacement block into target lines: range [46..52], replacement line count=8
+  try_apply_hunk_at_location: successfully spliced hunk at line 47 (replaced 6 line(s), resulting target lines=144)
+trace:     Replaced lines: ["    nv_work_t *work = NV_TASKQUEUE_UNPACK_DATA(data);", "    nv_linux_state_t *nvl = (nv_linux_state_t *)work->data;", "    nv  = NV_STATE_PTR(nvl);", "", "    rm_gvi_bh(nvl->isr_bh_sp, nv);", "}"]
+debug:   Candidate 1/1 at HunkLocation { start_index: 46, length: 6 } succeeded! Hunk applied cleanly.
+debug:   HunkApplier: hunk 2 application outcome: Applied { location: HunkLocation { start_index: 46, length: 6 }, match_type: Exact, replaced_lines: ["    nv_work_t *work = NV_TASKQUEUE_UNPACK_DATA(data);", "    nv_linux_state_t *nvl = (nv_linux_state_t *)work->data;", "    nv  = NV_STATE_PTR(nvl);", "", "    rm_gvi_bh(nvl->isr_bh_sp, nv);", "}"] }
+trace:   HunkApplier: hunk 2 applied at line 47 (len=6), delta=2, target lines now=144
+  Applying Hunk 2/4...
+debug:     Successfully applied Hunk 2 at line 47 via Exact
+trace:     Replaced lines:
+trace:       -     nv_work_t *work = NV_TASKQUEUE_UNPACK_DATA(data);
+trace:       -     nv_linux_state_t *nvl = (nv_linux_state_t *)work->data;
+trace:       -     nv  = NV_STATE_PTR(nvl);
+trace:       - 
+trace:       -     rm_gvi_bh(nvl->isr_bh_sp, nv);
+trace:       - }
+trace:   HunkApplier: shifting hunk 3 line hint from 80 to 83 (cumulative delta=3)
+debug: apply_hunk_to_lines: applying hunk with 23 line(s) against target with 144 line(s)
+trace: Hunk::get_match_block: extracted 14 match line(s)
+trace:   Match block: ["    nv = NV_STATE_PTR(lnv);", "", "    status = rm_shutdown_gvi_device(sp, nv);", "    if (status != 0)", "    {", "        nv_printf(NV_DBG_ERRORS, \"NVGVI: failed to stop gvi!\\n\");", "        goto failed;", "    }", "        ", "    nv->flags |= NV_FLAG_GVI_IN_SUSPEND;", "", "    NV_TASKQUEUE_FLUSH();", "", "    status = rm_gvi_suspend(sp, nv);"]
+trace: Hunk::get_replace_block: extracted 17 replacement line(s)
+trace:   Replace block: ["    nv = NV_STATE_PTR(lnv);", "", "    nv->flags |= NV_FLAG_GVI_IN_SUSPEND;", "", "    synchronize_irq(nv->interrupt_line);", "    NV_TASKQUEUE_FLUSH();", "", "    status = rm_shutdown_gvi_device(sp, nv);", "    if (status != 0)", "    {", "        nv->flags &= ~NV_FLAG_GVI_IN_SUSPEND;", "        nv_printf(NV_DBG_ERRORS, \"NVGVI: failed to stop gvi!\\n\");", "        goto failed;", "    }", "    synchronize_irq(nv->interrupt_line);", "", "    status = rm_gvi_suspend(sp, nv);"]
+trace: Hunk::has_changes: true
+trace: Hunk::get_match_block: extracted 14 match line(s)
+trace: Hunk::required_match_span: calculated required match span as 11 line(s) (first_match_idx=Some(2), last_match_idx=Some(12))
+trace: DefaultHunkFinder::find_candidate_locations: match block len=14, required_match_span=11, target lines=144
+trace:   find_hunk_location_internal: match_block has 14 lines (entropy=true), target has 144 lines
+trace:   find_hunk_location_internal called for a hunk with 14 lines to match against 144 target lines.
+trace:     Attempting exact match for hunk (match block has 14 line(s))...
+trace: tie_break_with_line_number: strategy='exact', hint=Some(83), entropy=true
+trace:       Found 1 exact match candidate at index: 83
+trace:     tie_break: Only one match found for 'exact' match at index 83. No tie-break needed.
+debug:     Strategy 1 (Exact): found unique exact match at index 83.
+trace:   Pruned candidates by min_span 11: 1 -> 1 candidate(s)
+trace: DefaultHunkFinder::find_candidate_locations: returning 1 candidate(s)
+debug:   Found 1 candidate location(s) for hunk. Testing sequentially...
+trace:   Evaluating candidate 1/1 at location HunkLocation { start_index: 83, length: 14 } (match_type: Exact)
+debug:   Found location HunkLocation { start_index: 83, length: 14 } with match type Exact. Applying changes.
+debug:   try_apply_hunk_at_location: target line 84 (length 14), match_type=Exact, total target lines=144.
+trace: Hunk::get_match_block: extracted 14 match line(s)
+trace:     Match block lines: 14 | Total hunk lines: 23
+trace:     Target slice to replace: ["    nv = NV_STATE_PTR(lnv);", "", "    status = rm_shutdown_gvi_device(sp, nv);", "    if (status != 0)", "    {", "        nv_printf(NV_DBG_ERRORS, \"NVGVI: failed to stop gvi!\\n\");", "        goto failed;", "    }", "        ", "    nv->flags |= NV_FLAG_GVI_IN_SUSPEND;", "", "    NV_TASKQUEUE_FLUSH();", "", "    status = rm_gvi_suspend(sp, nv);"]
+trace:     Ellipsis flags: has_ellipsis=false, is_literal_match=false, is_wildcard_gap_match=false
+trace:     Applying hunk via exact logic.
+debug:     Exact match replacement generated 17 line(s) to replace 14 line(s).
+trace:     Replacement block content: ["    nv = NV_STATE_PTR(lnv);", "", "    nv->flags |= NV_FLAG_GVI_IN_SUSPEND;", "", "    synchronize_irq(nv->interrupt_line);", "    NV_TASKQUEUE_FLUSH();", "", "    status = rm_shutdown_gvi_device(sp, nv);", "    if (status != 0)", "    {", "        nv->flags &= ~NV_FLAG_GVI_IN_SUSPEND;", "        nv_printf(NV_DBG_ERRORS, \"NVGVI: failed to stop gvi!\\n\");", "        goto failed;", "    }", "    synchronize_irq(nv->interrupt_line);", "", "    status = rm_gvi_suspend(sp, nv);"]
+trace:   Splicing final replacement block into target lines: range [83..97], replacement line count=17
+  try_apply_hunk_at_location: successfully spliced hunk at line 84 (replaced 14 line(s), resulting target lines=147)
+trace:     Replaced lines: ["    nv = NV_STATE_PTR(lnv);", "", "    status = rm_shutdown_gvi_device(sp, nv);", "    if (status != 0)", "    {", "        nv_printf(NV_DBG_ERRORS, \"NVGVI: failed to stop gvi!\\n\");", "        goto failed;", "    }", "        ", "    nv->flags |= NV_FLAG_GVI_IN_SUSPEND;", "", "    NV_TASKQUEUE_FLUSH();", "", "    status = rm_gvi_suspend(sp, nv);"]
+debug:   Candidate 1/1 at HunkLocation { start_index: 83, length: 14 } succeeded! Hunk applied cleanly.
+debug:   HunkApplier: hunk 3 application outcome: Applied { location: HunkLocation { start_index: 83, length: 14 }, match_type: Exact, replaced_lines: ["    nv = NV_STATE_PTR(lnv);", "", "    status = rm_shutdown_gvi_device(sp, nv);", "    if (status != 0)", "    {", "        nv_printf(NV_DBG_ERRORS, \"NVGVI: failed to stop gvi!\\n\");", "        goto failed;", "    }", "        ", "    nv->flags |= NV_FLAG_GVI_IN_SUSPEND;", "", "    NV_TASKQUEUE_FLUSH();", "", "    status = rm_gvi_suspend(sp, nv);"] }
+trace:   HunkApplier: hunk 3 applied at line 84 (len=14), delta=3, target lines now=147
+  Applying Hunk 3/4...
+debug:     Successfully applied Hunk 3 at line 84 via Exact
+trace:     Replaced lines:
+trace:       -     nv = NV_STATE_PTR(lnv);
+trace:       - 
+trace:       -     status = rm_shutdown_gvi_device(sp, nv);
+trace:       -     if (status != 0)
+trace:       -     {
+trace:       -         nv_printf(NV_DBG_ERRORS, "NVGVI: failed to stop gvi!\n");
+trace:       -         goto failed;
+trace:       -     }
+trace:       -         
+trace:       -     nv->flags |= NV_FLAG_GVI_IN_SUSPEND;
+trace:       - 
+trace:       -     NV_TASKQUEUE_FLUSH();
+trace:       - 
+trace:       -     status = rm_gvi_suspend(sp, nv);
+trace:   HunkApplier: shifting hunk 4 line hint from 132 to 138 (cumulative delta=6)
+debug: apply_hunk_to_lines: applying hunk with 13 line(s) against target with 147 line(s)
+trace: Hunk::get_match_block: extracted 9 match line(s)
+trace:   Match block: ["    }", "", "    nv = NV_STATE_PTR(lnv);", "    status = rm_gvi_resume(sp, nv);", "    if (status == RM_OK)", "        nv->flags &= ~NV_FLAG_GVI_IN_SUSPEND;", "    NV_KMEM_CACHE_FREE_STACK(sp);", "    return status;", "}"]
+trace: Hunk::get_replace_block: extracted 11 replacement line(s)
+trace:   Replace block: ["    }", "", "    nv = NV_STATE_PTR(lnv);", "    /* rm_gvi_resume may re-enable GVI interrupts before it returns. */", "    nv->flags &= ~NV_FLAG_GVI_IN_SUSPEND;", "    status = rm_gvi_resume(sp, nv);", "    if (status != RM_OK)", "        nv->flags |= NV_FLAG_GVI_IN_SUSPEND;", "    NV_KMEM_CACHE_FREE_STACK(sp);", "    return status;", "}"]
+trace: Hunk::has_changes: true
+trace: Hunk::get_match_block: extracted 9 match line(s)
+trace: Hunk::required_match_span: calculated required match span as 4 line(s) (first_match_idx=Some(2), last_match_idx=Some(5))
+trace: DefaultHunkFinder::find_candidate_locations: match block len=9, required_match_span=4, target lines=147
+trace:   find_hunk_location_internal: match_block has 9 lines (entropy=true), target has 147 lines
+trace:   find_hunk_location_internal called for a hunk with 9 lines to match against 147 target lines.
+trace:     Attempting exact match for hunk (match block has 9 line(s))...
+trace: tie_break_with_line_number: strategy='exact', hint=Some(138), entropy=true
+trace:       Found 1 exact match candidate at index: 136
+trace:     tie_break: Only one match found for 'exact' match at index 136. No tie-break needed.
+debug:     Strategy 1 (Exact): found unique exact match at index 136.
+trace:   Pruned candidates by min_span 4: 1 -> 1 candidate(s)
+trace: DefaultHunkFinder::find_candidate_locations: returning 1 candidate(s)
+debug:   Found 1 candidate location(s) for hunk. Testing sequentially...
+trace:   Evaluating candidate 1/1 at location HunkLocation { start_index: 136, length: 9 } (match_type: Exact)
+debug:   Found location HunkLocation { start_index: 136, length: 9 } with match type Exact. Applying changes.
+debug:   try_apply_hunk_at_location: target line 137 (length 9), match_type=Exact, total target lines=147.
+trace: Hunk::get_match_block: extracted 9 match line(s)
+trace:     Match block lines: 9 | Total hunk lines: 13
+trace:     Target slice to replace: ["    }", "", "    nv = NV_STATE_PTR(lnv);", "    status = rm_gvi_resume(sp, nv);", "    if (status == RM_OK)", "        nv->flags &= ~NV_FLAG_GVI_IN_SUSPEND;", "    NV_KMEM_CACHE_FREE_STACK(sp);", "    return status;", "}"]
+trace:     Ellipsis flags: has_ellipsis=false, is_literal_match=false, is_wildcard_gap_match=false
+trace:     Applying hunk via exact logic.
+debug:     Exact match replacement generated 11 line(s) to replace 9 line(s).
+trace:     Replacement block content: ["    }", "", "    nv = NV_STATE_PTR(lnv);", "    /* rm_gvi_resume may re-enable GVI interrupts before it returns. */", "    nv->flags &= ~NV_FLAG_GVI_IN_SUSPEND;", "    status = rm_gvi_resume(sp, nv);", "    if (status != RM_OK)", "        nv->flags |= NV_FLAG_GVI_IN_SUSPEND;", "    NV_KMEM_CACHE_FREE_STACK(sp);", "    return status;", "}"]
+trace:   Splicing final replacement block into target lines: range [136..145], replacement line count=11
+  try_apply_hunk_at_location: successfully spliced hunk at line 137 (replaced 9 line(s), resulting target lines=149)
+trace:     Replaced lines: ["    }", "", "    nv = NV_STATE_PTR(lnv);", "    status = rm_gvi_resume(sp, nv);", "    if (status == RM_OK)", "        nv->flags &= ~NV_FLAG_GVI_IN_SUSPEND;", "    NV_KMEM_CACHE_FREE_STACK(sp);", "    return status;", "}"]
+debug:   Candidate 1/1 at HunkLocation { start_index: 136, length: 9 } succeeded! Hunk applied cleanly.
+debug:   HunkApplier: hunk 4 application outcome: Applied { location: HunkLocation { start_index: 136, length: 9 }, match_type: Exact, replaced_lines: ["    }", "", "    nv = NV_STATE_PTR(lnv);", "    status = rm_gvi_resume(sp, nv);", "    if (status == RM_OK)", "        nv->flags &= ~NV_FLAG_GVI_IN_SUSPEND;", "    NV_KMEM_CACHE_FREE_STACK(sp);", "    return status;", "}"] }
+trace:   HunkApplier: hunk 4 applied at line 137 (len=9), delta=2, target lines now=149
+  Applying Hunk 4/4...
+debug:     Successfully applied Hunk 4 at line 137 via Exact
+trace:     Replaced lines:
+trace:       -     }
+trace:       - 
+trace:       -     nv = NV_STATE_PTR(lnv);
+trace:       -     status = rm_gvi_resume(sp, nv);
+trace:       -     if (status == RM_OK)
+trace:       -         nv->flags &= ~NV_FLAG_GVI_IN_SUSPEND;
+trace:       -     NV_KMEM_CACHE_FREE_STACK(sp);
+trace:       -     return status;
+trace:       - }
+debug: HunkApplier::into_content: assembling final content from 149 line(s) (eof_newline=None, patch_ends_with_newline=true, original_ends_with_newline=true)
+trace: HunkApplier::into_content: resulting content has 3584 bytes (149 lines, ends_with_newline=true)
+  DRY RUN: Evaluated changes for 'nv-gvi.c' (4 hunks, clean=true)
+trace:   Generating diff for dry run...
+debug:   [9/9] Applying patch for 'nv.c' (7 hunk(s))
+Applying patch to: nv.c
+debug:   apply_patch_to_file: target_dir='.', hunks=7, dry_run=true, fuzz=0.70
+trace:   Checking path safety for base '.' and relative path 'nv.c'
+trace:   ensure_path_is_safe: canonicalized base directory '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel'
+trace:   ensure_path_is_safe: processing component 'Normal("nv.c")' on virtual path '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel'
+trace:   Path safety verified: 'nv.c' safely resolves to '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel/nv.c'
+debug:   Resolved safe target path: '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel/nv.c'
+debug:   Target file exists: '/home/gabi/NVIDIA-340XX-UTILS/build/nvidia-340xx-utils/src/NVIDIA-Linux-x86_64-340.108-no-compat32/kernel/nv.c'. Reading content...
+trace:     Read 103697 bytes (3654 lines) from target file.
+debug:   Applying patch logic to content in-memory...
+debug: apply_patch_to_content: patch for 'nv.c' (7 hunks), original content: 103697 bytes
+debug:   apply_patch_to_lines called with 3654 lines of original content.
+debug: resolve_hunk_line_hints: evaluating 7 hunk(s) across 3654 target lines
+trace: Hunk::get_match_block: extracted 7 match line(s)
+trace:   Hunk 1: already has explicit line hint 772
+trace: Hunk::get_match_block: extracted 5 match line(s)
+trace:   Hunk 2: already has explicit line hint 816
+trace: Hunk::get_match_block: extracted 4 match line(s)
+trace:   Hunk 3: already has explicit line hint 1050
+trace: Hunk::get_match_block: extracted 4 match line(s)
+trace:   Hunk 4: already has explicit line hint 1107
+trace: Hunk::get_match_block: extracted 11 match line(s)
+trace:   Hunk 5: already has explicit line hint 1407
+trace: Hunk::get_match_block: extracted 6 match line(s)
+trace:   Hunk 6: already has explicit line hint 1567
+trace: Hunk::get_match_block: extracted 5 match line(s)
+trace:   Hunk 7: already has explicit line hint 3010
+trace: resolve_hunk_line_hints: beginning relaxation pass 1
+debug: resolve_hunk_line_hints: completed hint resolution. 7/7 hunk(s) have anchors.
+debug: HunkApplier: initialized with 7 hunk(s) across 3654 line(s) of target content (fuzz_factor=0.70, dry_run=true)
+trace: HunkApplier::set_original_newline_status: original_ends_with_newline=true
+debug: apply_hunk_to_lines: applying hunk with 18 line(s) against target with 3654 line(s)
+trace: Hunk::get_match_block: extracted 7 match line(s)
+trace:   Match block: ["        goto failed4;", "    }", "", "    if (!rm_init_rm(sp))", "    {", "        NV_KMEM_CACHE_FREE_STACK(sp);", "        NV_KMEM_CACHE_DESTROY(nv_stack_t_cache);"]
+trace: Hunk::get_replace_block: extracted 18 replacement line(s)
+trace:   Replace block: ["        goto failed4;", "    }", "", "    rc = nv_workqueue_init();", "    if (rc != 0)", "    {", "        nv_printf(NV_DBG_ERRORS,", "                  \"NVRM: failed to initialize work tracking: %d\\n\", rc);", "        NV_KMEM_CACHE_FREE_STACK(sp);", "        NV_KMEM_CACHE_DESTROY(nv_stack_t_cache);", "        goto failed4;", "    }", "", "    if (!rm_init_rm(sp))", "    {", "        nv_workqueue_shutdown();", "        NV_KMEM_CACHE_FREE_STACK(sp);", "        NV_KMEM_CACHE_DESTROY(nv_stack_t_cache);"]
+trace: Hunk::has_changes: true
+trace: Hunk::get_match_block: extracted 7 match line(s)
+trace: Hunk::required_match_span: calculated required match span as 3 line(s) (first_match_idx=Some(2), last_match_idx=Some(4))
+trace: DefaultHunkFinder::find_candidate_locations: match block len=7, required_match_span=3, target lines=3654
+trace:   find_hunk_location_internal: match_block has 7 lines (entropy=true), target has 3654 lines
+trace:   find_hunk_location_internal called for a hunk with 7 lines to match against 3654 target lines.
+trace:     Attempting exact match for hunk (match block has 7 line(s))...
+trace: tie_break_with_line_number: strategy='exact', hint=Some(772), entropy=true
+trace:       Found 1 exact match candidate at index: 776
+trace:     tie_break: Only one match found for 'exact' match at index 776. No tie-break needed.
+debug:     Strategy 1 (Exact): found unique exact match at index 776.
+trace:   Pruned candidates by min_span 3: 1 -> 1 candidate(s)
+trace: DefaultHunkFinder::find_candidate_locations: returning 1 candidate(s)
+debug:   Found 1 candidate location(s) for hunk. Testing sequentially...
+trace:   Evaluating candidate 1/1 at location HunkLocation { start_index: 776, length: 7 } (match_type: Exact)
+debug:   Found location HunkLocation { start_index: 776, length: 7 } with match type Exact. Applying changes.
+debug:   try_apply_hunk_at_location: target line 777 (length 7), match_type=Exact, total target lines=3654.
+trace: Hunk::get_match_block: extracted 7 match line(s)
+trace:     Match block lines: 7 | Total hunk lines: 18
+trace:     Target slice to replace: ["        goto failed4;", "    }", "", "    if (!rm_init_rm(sp))", "    {", "        NV_KMEM_CACHE_FREE_STACK(sp);", "        NV_KMEM_CACHE_DESTROY(nv_stack_t_cache);"]
+trace:     Ellipsis flags: has_ellipsis=false, is_literal_match=false, is_wildcard_gap_match=false
+trace:     Applying hunk via exact logic.
+debug:     Exact match replacement generated 18 line(s) to replace 7 line(s).
+trace:     Replacement block content: ["        goto failed4;", "    }", "", "    rc = nv_workqueue_init();", "    if (rc != 0)", "    {", "        nv_printf(NV_DBG_ERRORS,", "                  \"NVRM: failed to initialize work tracking: %d\\n\", rc);", "        NV_KMEM_CACHE_FREE_STACK(sp);", "        NV_KMEM_CACHE_DESTROY(nv_stack_t_cache);", "        goto failed4;", "    }", "", "    if (!rm_init_rm(sp))", "    {", "        nv_workqueue_shutdown();", "        NV_KMEM_CACHE_FREE_STACK(sp);", "        NV_KMEM_CACHE_DESTROY(nv_stack_t_cache);"]
+trace:   Splicing final replacement block into target lines: range [776..783], replacement line count=18
+  try_apply_hunk_at_location: successfully spliced hunk at line 777 (replaced 7 line(s), resulting target lines=3665)
+trace:     Replaced lines: ["        goto failed4;", "    }", "", "    if (!rm_init_rm(sp))", "    {", "        NV_KMEM_CACHE_FREE_STACK(sp);", "        NV_KMEM_CACHE_DESTROY(nv_stack_t_cache);"]
+debug:   Candidate 1/1 at HunkLocation { start_index: 776, length: 7 } succeeded! Hunk applied cleanly.
+debug:   HunkApplier: hunk 1 application outcome: Applied { location: HunkLocation { start_index: 776, length: 7 }, match_type: Exact, replaced_lines: ["        goto failed4;", "    }", "", "    if (!rm_init_rm(sp))", "    {", "        NV_KMEM_CACHE_FREE_STACK(sp);", "        NV_KMEM_CACHE_DESTROY(nv_stack_t_cache);"] }
+trace:   HunkApplier: hunk 1 applied at line 777 (len=7), delta=11, target lines now=3665
+  Applying Hunk 1/7...
+debug:     Successfully applied Hunk 1 at line 777 via Exact
+trace:     Replaced lines:
+trace:       -         goto failed4;
+trace:       -     }
+trace:       - 
+trace:       -     if (!rm_init_rm(sp))
+trace:       -     {
+trace:       -         NV_KMEM_CACHE_FREE_STACK(sp);
+trace:       -         NV_KMEM_CACHE_DESTROY(nv_stack_t_cache);
+trace:   HunkApplier: shifting hunk 2 line hint from 816 to 827 (cumulative delta=11)
+debug: apply_hunk_to_lines: applying hunk with 6 line(s) against target with 3665 line(s)
+trace: Hunk::get_match_block: extracted 5 match line(s)
+trace:   Match block: ["    {", "        rc = -ENODEV;", "        nv_printf(NV_DBG_ERRORS, \"NVRM: No NVIDIA graphics adapter found!\\n\");", "        goto failed4;", "    }"]
+trace: Hunk::get_replace_block: extracted 6 replacement line(s)
+trace:   Replace block: ["    {", "        rc = -ENODEV;", "        nv_printf(NV_DBG_ERRORS, \"NVRM: No NVIDIA graphics adapter found!\\n\");", "        nv_workqueue_shutdown();", "        goto failed4;", "    }"]
+trace: Hunk::has_changes: true
+trace: Hunk::get_match_block: extracted 5 match line(s)
+trace: Hunk::required_match_span: calculated required match span as 1 line(s) (first_match_idx=Some(2), last_match_idx=Some(2))
+trace: DefaultHunkFinder::find_candidate_locations: match block len=5, required_match_span=1, target lines=3665
+trace:   find_hunk_location_internal: match_block has 5 lines (entropy=true), target has 3665 lines
+trace:   find_hunk_location_internal called for a hunk with 5 lines to match against 3665 target lines.
+trace:     Attempting exact match for hunk (match block has 5 line(s))...
+trace: tie_break_with_line_number: strategy='exact', hint=Some(827), entropy=true
+trace:       Found 1 exact match candidate at index: 833
+trace:     tie_break: Only one match found for 'exact' match at index 833. No tie-break needed.
+debug:     Strategy 1 (Exact): found unique exact match at index 833.
+trace:   Pruned candidates by min_span 1: 1 -> 1 candidate(s)
+trace: DefaultHunkFinder::find_candidate_locations: returning 1 candidate(s)
+debug:   Found 1 candidate location(s) for hunk. Testing sequentially...
+trace:   Evaluating candidate 1/1 at location HunkLocation { start_index: 833, length: 5 } (match_type: Exact)
+debug:   Found location HunkLocation { start_index: 833, length: 5 } with match type Exact. Applying changes.
+debug:   try_apply_hunk_at_location: target line 834 (length 5), match_type=Exact, total target lines=3665.
+trace: Hunk::get_match_block: extracted 5 match line(s)
+trace:     Match block lines: 5 | Total hunk lines: 6
+trace:     Target slice to replace: ["    {", "        rc = -ENODEV;", "        nv_printf(NV_DBG_ERRORS, \"NVRM: No NVIDIA graphics adapter found!\\n\");", "        goto failed4;", "    }"]
+trace:     Ellipsis flags: has_ellipsis=false, is_literal_match=false, is_wildcard_gap_match=false
+trace:     Applying hunk via exact logic.
+debug:     Exact match replacement generated 6 line(s) to replace 5 line(s).
+trace:     Replacement block content: ["    {", "        rc = -ENODEV;", "        nv_printf(NV_DBG_ERRORS, \"NVRM: No NVIDIA graphics adapter found!\\n\");", "        nv_workqueue_shutdown();", "        goto failed4;", "    }"]
+trace:   Splicing final replacement block into target lines: range [833..838], replacement line count=6
+  try_apply_hunk_at_location: successfully spliced hunk at line 834 (replaced 5 line(s), resulting target lines=3666)
+trace:     Replaced lines: ["    {", "        rc = -ENODEV;", "        nv_printf(NV_DBG_ERRORS, \"NVRM: No NVIDIA graphics adapter found!\\n\");", "        goto failed4;", "    }"]
+debug:   Candidate 1/1 at HunkLocation { start_index: 833, length: 5 } succeeded! Hunk applied cleanly.
+debug:   HunkApplier: hunk 2 application outcome: Applied { location: HunkLocation { start_index: 833, length: 5 }, match_type: Exact, replaced_lines: ["    {", "        rc = -ENODEV;", "        nv_printf(NV_DBG_ERRORS, \"NVRM: No NVIDIA graphics adapter found!\\n\");", "        goto failed4;", "    }"] }
+trace:   HunkApplier: hunk 2 applied at line 834 (len=5), delta=1, target lines now=3666
+  Applying Hunk 2/7...
+debug:     Successfully applied Hunk 2 at line 834 via Exact
+trace:     Replaced lines:
+trace:       -     {
+trace:       -         rc = -ENODEV;
+trace:       -         nv_printf(NV_DBG_ERRORS, "NVRM: No NVIDIA graphics adapter found!\n");
+trace:       -         goto failed4;
+trace:       -     }
+trace:   HunkApplier: shifting hunk 3 line hint from 1050 to 1062 (cumulative delta=12)
+debug: apply_hunk_to_lines: applying hunk with 5 line(s) against target with 3666 line(s)
+trace: Hunk::get_match_block: extracted 4 match line(s)
+trace:   Match block: ["failed5:", "    rm_shutdown_rm(sp);", "", "    NV_KMEM_CACHE_FREE_STACK(sp);"]
+trace: Hunk::get_replace_block: extracted 5 replacement line(s)
+trace:   Replace block: ["failed5:", "    nv_workqueue_shutdown();", "    rm_shutdown_rm(sp);", "", "    NV_KMEM_CACHE_FREE_STACK(sp);"]
+trace: Hunk::has_changes: true
+trace: Hunk::get_match_block: extracted 4 match line(s)
+trace: Hunk::required_match_span: calculated required match span as 1 line(s) (first_match_idx=Some(0), last_match_idx=Some(0))
+trace: DefaultHunkFinder::find_candidate_locations: match block len=4, required_match_span=1, target lines=3666
+trace:   find_hunk_location_internal: match_block has 4 lines (entropy=true), target has 3666 lines
+trace:   find_hunk_location_internal called for a hunk with 4 lines to match against 3666 target lines.
+trace:     Attempting exact match for hunk (match block has 4 line(s))...
+trace: tie_break_with_line_number: strategy='exact', hint=Some(1062), entropy=true
+trace:       Found 1 exact match candidate at index: 1062
+trace:     tie_break: Only one match found for 'exact' match at index 1062. No tie-break needed.
+debug:     Strategy 1 (Exact): found unique exact match at index 1062.
+trace:   Pruned candidates by min_span 1: 1 -> 1 candidate(s)
+trace: DefaultHunkFinder::find_candidate_locations: returning 1 candidate(s)
+debug:   Found 1 candidate location(s) for hunk. Testing sequentially...
+trace:   Evaluating candidate 1/1 at location HunkLocation { start_index: 1062, length: 4 } (match_type: Exact)
+debug:   Found location HunkLocation { start_index: 1062, length: 4 } with match type Exact. Applying changes.
+debug:   try_apply_hunk_at_location: target line 1063 (length 4), match_type=Exact, total target lines=3666.
+trace: Hunk::get_match_block: extracted 4 match line(s)
+trace:     Match block lines: 4 | Total hunk lines: 5
+trace:     Target slice to replace: ["failed5:", "    rm_shutdown_rm(sp);", "", "    NV_KMEM_CACHE_FREE_STACK(sp);"]
+trace:     Ellipsis flags: has_ellipsis=false, is_literal_match=false, is_wildcard_gap_match=false
+trace:     Applying hunk via exact logic.
+debug:     Exact match replacement generated 5 line(s) to replace 4 line(s).
+trace:     Replacement block content: ["failed5:", "    nv_workqueue_shutdown();", "    rm_shutdown_rm(sp);", "", "    NV_KMEM_CACHE_FREE_STACK(sp);"]
+trace:   Splicing final replacement block into target lines: range [1062..1066], replacement line count=5
+  try_apply_hunk_at_location: successfully spliced hunk at line 1063 (replaced 4 line(s), resulting target lines=3667)
+trace:     Replaced lines: ["failed5:", "    rm_shutdown_rm(sp);", "", "    NV_KMEM_CACHE_FREE_STACK(sp);"]
+debug:   Candidate 1/1 at HunkLocation { start_index: 1062, length: 4 } succeeded! Hunk applied cleanly.
+debug:   HunkApplier: hunk 3 application outcome: Applied { location: HunkLocation { start_index: 1062, length: 4 }, match_type: Exact, replaced_lines: ["failed5:", "    rm_shutdown_rm(sp);", "", "    NV_KMEM_CACHE_FREE_STACK(sp);"] }
+trace:   HunkApplier: hunk 3 applied at line 1063 (len=4), delta=1, target lines now=3667
+  Applying Hunk 3/7...
+debug:     Successfully applied Hunk 3 at line 1063 via Exact
+trace:     Replaced lines:
+trace:       - failed5:
+trace:       -     rm_shutdown_rm(sp);
+trace:       - 
+trace:       -     NV_KMEM_CACHE_FREE_STACK(sp);
+trace:   HunkApplier: shifting hunk 4 line hint from 1107 to 1120 (cumulative delta=13)
+debug: apply_hunk_to_lines: applying hunk with 5 line(s) against target with 3667 line(s)
+trace: Hunk::get_match_block: extracted 4 match line(s)
+trace:   Match block: ["    // Shutdown the resource manager", "    rm_shutdown_rm(sp);", "", "#if defined(NVCPU_X86_64) && defined(CONFIG_IA32_EMULATION) && \\"]
+trace: Hunk::get_replace_block: extracted 5 replacement line(s)
+trace:   Replace block: ["    // Shutdown the resource manager", "    nv_workqueue_shutdown();", "    rm_shutdown_rm(sp);", "", "#if defined(NVCPU_X86_64) && defined(CONFIG_IA32_EMULATION) && \\"]
+trace: Hunk::has_changes: true
+trace: Hunk::get_match_block: extracted 4 match line(s)
+trace: Hunk::required_match_span: calculated required match span as 1 line(s) (first_match_idx=Some(0), last_match_idx=Some(0))
+trace: DefaultHunkFinder::find_candidate_locations: match block len=4, required_match_span=1, target lines=3667
+trace:   find_hunk_location_internal: match_block has 4 lines (entropy=true), target has 3667 lines
+trace:   find_hunk_location_internal called for a hunk with 4 lines to match against 3667 target lines.
+trace:     Attempting exact match for hunk (match block has 4 line(s))...
+trace: tie_break_with_line_number: strategy='exact', hint=Some(1120), entropy=true
+trace:       Found 1 exact match candidate at index: 1120
+trace:     tie_break: Only one match found for 'exact' match at index 1120. No tie-break needed.
+debug:     Strategy 1 (Exact): found unique exact match at index 1120.
+trace:   Pruned candidates by min_span 1: 1 -> 1 candidate(s)
+trace: DefaultHunkFinder::find_candidate_locations: returning 1 candidate(s)
+debug:   Found 1 candidate location(s) for hunk. Testing sequentially...
+trace:   Evaluating candidate 1/1 at location HunkLocation { start_index: 1120, length: 4 } (match_type: Exact)
+debug:   Found location HunkLocation { start_index: 1120, length: 4 } with match type Exact. Applying changes.
+debug:   try_apply_hunk_at_location: target line 1121 (length 4), match_type=Exact, total target lines=3667.
+trace: Hunk::get_match_block: extracted 4 match line(s)
+trace:     Match block lines: 4 | Total hunk lines: 5
+trace:     Target slice to replace: ["    // Shutdown the resource manager", "    rm_shutdown_rm(sp);", "", "#if defined(NVCPU_X86_64) && defined(CONFIG_IA32_EMULATION) && \\"]
+trace:     Ellipsis flags: has_ellipsis=false, is_literal_match=false, is_wildcard_gap_match=false
+trace:     Applying hunk via exact logic.
+debug:     Exact match replacement generated 5 line(s) to replace 4 line(s).
+trace:     Replacement block content: ["    // Shutdown the resource manager", "    nv_workqueue_shutdown();", "    rm_shutdown_rm(sp);", "", "#if defined(NVCPU_X86_64) && defined(CONFIG_IA32_EMULATION) && \\"]
+trace:   Splicing final replacement block into target lines: range [1120..1124], replacement line count=5
+  try_apply_hunk_at_location: successfully spliced hunk at line 1121 (replaced 4 line(s), resulting target lines=3668)
+trace:     Replaced lines: ["    // Shutdown the resource manager", "    rm_shutdown_rm(sp);", "", "#if defined(NVCPU_X86_64) && defined(CONFIG_IA32_EMULATION) && \\"]
+debug:   Candidate 1/1 at HunkLocation { start_index: 1120, length: 4 } succeeded! Hunk applied cleanly.
+debug:   HunkApplier: hunk 4 application outcome: Applied { location: HunkLocation { start_index: 1120, length: 4 }, match_type: Exact, replaced_lines: ["    // Shutdown the resource manager", "    rm_shutdown_rm(sp);", "", "#if defined(NVCPU_X86_64) && defined(CONFIG_IA32_EMULATION) && \\"] }
+trace:   HunkApplier: hunk 4 applied at line 1121 (len=4), delta=1, target lines now=3668
+  Applying Hunk 4/7...
+debug:     Successfully applied Hunk 4 at line 1121 via Exact
+trace:     Replaced lines:
+trace:       -     // Shutdown the resource manager
+trace:       -     rm_shutdown_rm(sp);
+trace:       - 
+trace:       - #if defined(NVCPU_X86_64) && defined(CONFIG_IA32_EMULATION) && \
+trace:   HunkApplier: shifting hunk 5 line hint from 1407 to 1421 (cumulative delta=14)
+debug: apply_hunk_to_lines: applying hunk with 15 line(s) against target with 3668 line(s)
+trace: Hunk::get_match_block: extracted 11 match line(s)
+trace:   Match block: ["        if (NV_IS_GVI_DEVICE(nv))", "        {", "            rc = request_irq(nv->interrupt_line, nv_gvi_kern_isr,", "                             IRQF_SHARED, NV_DEV_NAME, (void *)nvl);", "            if (rc == 0)", "            {", "                nvl->work.data = (void *)nvl;", "                NV_TASKQUEUE_INIT(&nvl->work.task, nv_gvi_kern_bh,", "                                  (void *)&nvl->work);", "                rm_init_gvi_device(sp, nv);", "                goto done;"]
+trace: Hunk::get_replace_block: extracted 12 replacement line(s)
+trace:   Replace block: ["        if (NV_IS_GVI_DEVICE(nv))", "        {", "            nvl->work.data = (void *)nvl;", "            NV_TASKQUEUE_INIT(&nvl->work.task, nv_gvi_kern_bh,", "                              (void *)&nvl->work);", "            nv->flags &= ~NV_FLAG_GVI_STOPPING;", "            rc = request_irq(nv->interrupt_line, nv_gvi_kern_isr,", "                             IRQF_SHARED, NV_DEV_NAME, (void *)nvl);", "            if (rc == 0)", "            {", "                rm_init_gvi_device(sp, nv);", "                goto done;"]
+trace: Hunk::has_changes: true
+trace: Hunk::get_match_block: extracted 11 match line(s)
+trace: Hunk::required_match_span: calculated required match span as 8 line(s) (first_match_idx=Some(1), last_match_idx=Some(8))
+trace: DefaultHunkFinder::find_candidate_locations: match block len=11, required_match_span=8, target lines=3668
+trace:   find_hunk_location_internal: match_block has 11 lines (entropy=true), target has 3668 lines
+trace:   find_hunk_location_internal called for a hunk with 11 lines to match against 3668 target lines.
+trace:     Attempting exact match for hunk (match block has 11 line(s))...
+trace: tie_break_with_line_number: strategy='exact', hint=Some(1421), entropy=true
+trace:       Found 1 exact match candidate at index: 1420
+trace:     tie_break: Only one match found for 'exact' match at index 1420. No tie-break needed.
+debug:     Strategy 1 (Exact): found unique exact match at index 1420.
+trace:   Pruned candidates by min_span 8: 1 -> 1 candidate(s)
+trace: DefaultHunkFinder::find_candidate_locations: returning 1 candidate(s)
+debug:   Found 1 candidate location(s) for hunk. Testing sequentially...
+trace:   Evaluating candidate 1/1 at location HunkLocation { start_index: 1420, length: 11 } (match_type: Exact)
+debug:   Found location HunkLocation { start_index: 1420, length: 11 } with match type Exact. Applying changes.
+debug:   try_apply_hunk_at_location: target line 1421 (length 11), match_type=Exact, total target lines=3668.
+trace: Hunk::get_match_block: extracted 11 match line(s)
+trace:     Match block lines: 11 | Total hunk lines: 15
+trace:     Target slice to replace: ["        if (NV_IS_GVI_DEVICE(nv))", "        {", "            rc = request_irq(nv->interrupt_line, nv_gvi_kern_isr,", "                             IRQF_SHARED, NV_DEV_NAME, (void *)nvl);", "            if (rc == 0)", "            {", "                nvl->work.data = (void *)nvl;", "                NV_TASKQUEUE_INIT(&nvl->work.task, nv_gvi_kern_bh,", "                                  (void *)&nvl->work);", "                rm_init_gvi_device(sp, nv);", "                goto done;"]
+trace:     Ellipsis flags: has_ellipsis=false, is_literal_match=false, is_wildcard_gap_match=false
+trace:     Applying hunk via exact logic.
+debug:     Exact match replacement generated 12 line(s) to replace 11 line(s).
+trace:     Replacement block content: ["        if (NV_IS_GVI_DEVICE(nv))", "        {", "            nvl->work.data = (void *)nvl;", "            NV_TASKQUEUE_INIT(&nvl->work.task, nv_gvi_kern_bh,", "                              (void *)&nvl->work);", "            nv->flags &= ~NV_FLAG_GVI_STOPPING;", "            rc = request_irq(nv->interrupt_line, nv_gvi_kern_isr,", "                             IRQF_SHARED, NV_DEV_NAME, (void *)nvl);", "            if (rc == 0)", "            {", "                rm_init_gvi_device(sp, nv);", "                goto done;"]
+trace:   Splicing final replacement block into target lines: range [1420..1431], replacement line count=12
+  try_apply_hunk_at_location: successfully spliced hunk at line 1421 (replaced 11 line(s), resulting target lines=3669)
+trace:     Replaced lines: ["        if (NV_IS_GVI_DEVICE(nv))", "        {", "            rc = request_irq(nv->interrupt_line, nv_gvi_kern_isr,", "                             IRQF_SHARED, NV_DEV_NAME, (void *)nvl);", "            if (rc == 0)", "            {", "                nvl->work.data = (void *)nvl;", "                NV_TASKQUEUE_INIT(&nvl->work.task, nv_gvi_kern_bh,", "                                  (void *)&nvl->work);", "                rm_init_gvi_device(sp, nv);", "                goto done;"]
+debug:   Candidate 1/1 at HunkLocation { start_index: 1420, length: 11 } succeeded! Hunk applied cleanly.
+debug:   HunkApplier: hunk 5 application outcome: Applied { location: HunkLocation { start_index: 1420, length: 11 }, match_type: Exact, replaced_lines: ["        if (NV_IS_GVI_DEVICE(nv))", "        {", "            rc = request_irq(nv->interrupt_line, nv_gvi_kern_isr,", "                             IRQF_SHARED, NV_DEV_NAME, (void *)nvl);", "            if (rc == 0)", "            {", "                nvl->work.data = (void *)nvl;", "                NV_TASKQUEUE_INIT(&nvl->work.task, nv_gvi_kern_bh,", "                                  (void *)&nvl->work);", "                rm_init_gvi_device(sp, nv);", "                goto done;"] }
+trace:   HunkApplier: hunk 5 applied at line 1421 (len=11), delta=1, target lines now=3669
+  Applying Hunk 5/7...
+debug:     Successfully applied Hunk 5 at line 1421 via Exact
+trace:     Replaced lines:
+trace:       -         if (NV_IS_GVI_DEVICE(nv))
+trace:       -         {
+trace:       -             rc = request_irq(nv->interrupt_line, nv_gvi_kern_isr,
+trace:       -                              IRQF_SHARED, NV_DEV_NAME, (void *)nvl);
+trace:       -             if (rc == 0)
+trace:       -             {
+trace:       -                 nvl->work.data = (void *)nvl;
+trace:       -                 NV_TASKQUEUE_INIT(&nvl->work.task, nv_gvi_kern_bh,
+trace:       -                                   (void *)&nvl->work);
+trace:       -                 rm_init_gvi_device(sp, nv);
+trace:       -                 goto done;
+trace:   HunkApplier: shifting hunk 6 line hint from 1567 to 1582 (cumulative delta=15)
+debug: apply_hunk_to_lines: applying hunk with 10 line(s) against target with 3669 line(s)
+trace: Hunk::get_match_block: extracted 6 match line(s)
+trace:   Match block: ["        if (NV_IS_GVI_DEVICE(nv))", "        {", "            rm_shutdown_gvi_device(sp, nv);", "            NV_TASKQUEUE_FLUSH();", "            free_irq(nv->interrupt_line, (void *)nvl);", "        }"]
+trace: Hunk::get_replace_block: extracted 9 replacement line(s)
+trace:   Replace block: ["        if (NV_IS_GVI_DEVICE(nv))", "        {", "            nv->flags |= NV_FLAG_GVI_STOPPING;", "            synchronize_irq(nv->interrupt_line);", "            NV_TASKQUEUE_FLUSH();", "            rm_shutdown_gvi_device(sp, nv);", "            synchronize_irq(nv->interrupt_line);", "            free_irq(nv->interrupt_line, (void *)nvl);", "        }"]
+trace: Hunk::has_changes: true
+trace: Hunk::get_match_block: extracted 6 match line(s)
+trace: Hunk::required_match_span: calculated required match span as 2 line(s) (first_match_idx=Some(2), last_match_idx=Some(3))
+trace: DefaultHunkFinder::find_candidate_locations: match block len=6, required_match_span=2, target lines=3669
+trace:   find_hunk_location_internal: match_block has 6 lines (entropy=true), target has 3669 lines
+trace:   find_hunk_location_internal called for a hunk with 6 lines to match against 3669 target lines.
+trace:     Attempting exact match for hunk (match block has 6 line(s))...
+trace: tie_break_with_line_number: strategy='exact', hint=Some(1582), entropy=true
+trace:       Found 1 exact match candidate at index: 1581
+trace:     tie_break: Only one match found for 'exact' match at index 1581. No tie-break needed.
+debug:     Strategy 1 (Exact): found unique exact match at index 1581.
+trace:   Pruned candidates by min_span 2: 1 -> 1 candidate(s)
+trace: DefaultHunkFinder::find_candidate_locations: returning 1 candidate(s)
+debug:   Found 1 candidate location(s) for hunk. Testing sequentially...
+trace:   Evaluating candidate 1/1 at location HunkLocation { start_index: 1581, length: 6 } (match_type: Exact)
+debug:   Found location HunkLocation { start_index: 1581, length: 6 } with match type Exact. Applying changes.
+debug:   try_apply_hunk_at_location: target line 1582 (length 6), match_type=Exact, total target lines=3669.
+trace: Hunk::get_match_block: extracted 6 match line(s)
+trace:     Match block lines: 6 | Total hunk lines: 10
+trace:     Target slice to replace: ["        if (NV_IS_GVI_DEVICE(nv))", "        {", "            rm_shutdown_gvi_device(sp, nv);", "            NV_TASKQUEUE_FLUSH();", "            free_irq(nv->interrupt_line, (void *)nvl);", "        }"]
+trace:     Ellipsis flags: has_ellipsis=false, is_literal_match=false, is_wildcard_gap_match=false
+trace:     Applying hunk via exact logic.
+debug:     Exact match replacement generated 9 line(s) to replace 6 line(s).
+trace:     Replacement block content: ["        if (NV_IS_GVI_DEVICE(nv))", "        {", "            nv->flags |= NV_FLAG_GVI_STOPPING;", "            synchronize_irq(nv->interrupt_line);", "            NV_TASKQUEUE_FLUSH();", "            rm_shutdown_gvi_device(sp, nv);", "            synchronize_irq(nv->interrupt_line);", "            free_irq(nv->interrupt_line, (void *)nvl);", "        }"]
+trace:   Splicing final replacement block into target lines: range [1581..1587], replacement line count=9
+  try_apply_hunk_at_location: successfully spliced hunk at line 1582 (replaced 6 line(s), resulting target lines=3672)
+trace:     Replaced lines: ["        if (NV_IS_GVI_DEVICE(nv))", "        {", "            rm_shutdown_gvi_device(sp, nv);", "            NV_TASKQUEUE_FLUSH();", "            free_irq(nv->interrupt_line, (void *)nvl);", "        }"]
+debug:   Candidate 1/1 at HunkLocation { start_index: 1581, length: 6 } succeeded! Hunk applied cleanly.
+debug:   HunkApplier: hunk 6 application outcome: Applied { location: HunkLocation { start_index: 1581, length: 6 }, match_type: Exact, replaced_lines: ["        if (NV_IS_GVI_DEVICE(nv))", "        {", "            rm_shutdown_gvi_device(sp, nv);", "            NV_TASKQUEUE_FLUSH();", "            free_irq(nv->interrupt_line, (void *)nvl);", "        }"] }
+trace:   HunkApplier: hunk 6 applied at line 1582 (len=6), delta=3, target lines now=3672
+  Applying Hunk 6/7...
+debug:     Successfully applied Hunk 6 at line 1582 via Exact
+trace:     Replaced lines:
+trace:       -         if (NV_IS_GVI_DEVICE(nv))
+trace:       -         {
+trace:       -             rm_shutdown_gvi_device(sp, nv);
+trace:       -             NV_TASKQUEUE_FLUSH();
+trace:       -             free_irq(nv->interrupt_line, (void *)nvl);
+trace:       -         }
+trace:   HunkApplier: shifting hunk 7 line hint from 3010 to 3028 (cumulative delta=18)
+debug: apply_hunk_to_lines: applying hunk with 18 line(s) against target with 3672 line(s)
+trace: Hunk::get_match_block: extracted 5 match line(s)
+trace:   Match block: ["        {", "            rm_disable_gpu_state_persistence(sp, nv);", "        }", "        NV_SHUTDOWN_ADAPTER(sp, nv, nvl);", "        NV_KMEM_CACHE_FREE_STACK(nvl->timer_sp);"]
+trace: Hunk::get_replace_block: extracted 17 replacement line(s)
+trace:   Replace block: ["        {", "            rm_disable_gpu_state_persistence(sp, nv);", "        }", "        if (NV_IS_GVI_DEVICE(nv))", "        {", "            nv->flags |= NV_FLAG_GVI_STOPPING;", "            synchronize_irq(nv->interrupt_line);", "            NV_TASKQUEUE_FLUSH();", "            rm_shutdown_gvi_device(sp, nv);", "            synchronize_irq(nv->interrupt_line);", "            free_irq(nv->interrupt_line, (void *)nvl);", "        }", "        else", "        {", "            NV_SHUTDOWN_ADAPTER(sp, nv, nvl);", "        }", "        NV_KMEM_CACHE_FREE_STACK(nvl->timer_sp);"]
+trace: Hunk::has_changes: true
+trace: Hunk::get_match_block: extracted 5 match line(s)
+trace: Hunk::required_match_span: calculated required match span as 1 line(s) (first_match_idx=Some(3), last_match_idx=Some(3))
+trace: DefaultHunkFinder::find_candidate_locations: match block len=5, required_match_span=1, target lines=3672
+trace:   find_hunk_location_internal: match_block has 5 lines (entropy=true), target has 3672 lines
+trace:   find_hunk_location_internal called for a hunk with 5 lines to match against 3672 target lines.
+trace:     Attempting exact match for hunk (match block has 5 line(s))...
+trace: tie_break_with_line_number: strategy='exact', hint=Some(3028), entropy=true
+trace:       Found 1 exact match candidate at index: 3027
+trace:     tie_break: Only one match found for 'exact' match at index 3027. No tie-break needed.
+debug:     Strategy 1 (Exact): found unique exact match at index 3027.
+trace:   Pruned candidates by min_span 1: 1 -> 1 candidate(s)
+trace: DefaultHunkFinder::find_candidate_locations: returning 1 candidate(s)
+debug:   Found 1 candidate location(s) for hunk. Testing sequentially...
+trace:   Evaluating candidate 1/1 at location HunkLocation { start_index: 3027, length: 5 } (match_type: Exact)
+debug:   Found location HunkLocation { start_index: 3027, length: 5 } with match type Exact. Applying changes.
+debug:   try_apply_hunk_at_location: target line 3028 (length 5), match_type=Exact, total target lines=3672.
+trace: Hunk::get_match_block: extracted 5 match line(s)
+trace:     Match block lines: 5 | Total hunk lines: 18
+trace:     Target slice to replace: ["        {", "            rm_disable_gpu_state_persistence(sp, nv);", "        }", "        NV_SHUTDOWN_ADAPTER(sp, nv, nvl);", "        NV_KMEM_CACHE_FREE_STACK(nvl->timer_sp);"]
+trace:     Ellipsis flags: has_ellipsis=false, is_literal_match=false, is_wildcard_gap_match=false
+trace:     Applying hunk via exact logic.
+debug:     Exact match replacement generated 17 line(s) to replace 5 line(s).
+trace:     Replacement block content: ["        {", "            rm_disable_gpu_state_persistence(sp, nv);", "        }", "        if (NV_IS_GVI_DEVICE(nv))", "        {", "            nv->flags |= NV_FLAG_GVI_STOPPING;", "            synchronize_irq(nv->interrupt_line);", "            NV_TASKQUEUE_FLUSH();", "            rm_shutdown_gvi_device(sp, nv);", "            synchronize_irq(nv->interrupt_line);", "            free_irq(nv->interrupt_line, (void *)nvl);", "        }", "        else", "        {", "            NV_SHUTDOWN_ADAPTER(sp, nv, nvl);", "        }", "        NV_KMEM_CACHE_FREE_STACK(nvl->timer_sp);"]
+trace:   Splicing final replacement block into target lines: range [3027..3032], replacement line count=17
+  try_apply_hunk_at_location: successfully spliced hunk at line 3028 (replaced 5 line(s), resulting target lines=3684)
+trace:     Replaced lines: ["        {", "            rm_disable_gpu_state_persistence(sp, nv);", "        }", "        NV_SHUTDOWN_ADAPTER(sp, nv, nvl);", "        NV_KMEM_CACHE_FREE_STACK(nvl->timer_sp);"]
+debug:   Candidate 1/1 at HunkLocation { start_index: 3027, length: 5 } succeeded! Hunk applied cleanly.
+debug:   HunkApplier: hunk 7 application outcome: Applied { location: HunkLocation { start_index: 3027, length: 5 }, match_type: Exact, replaced_lines: ["        {", "            rm_disable_gpu_state_persistence(sp, nv);", "        }", "        NV_SHUTDOWN_ADAPTER(sp, nv, nvl);", "        NV_KMEM_CACHE_FREE_STACK(nvl->timer_sp);"] }
+trace:   HunkApplier: hunk 7 applied at line 3028 (len=5), delta=12, target lines now=3684
+  Applying Hunk 7/7...
+debug:     Successfully applied Hunk 7 at line 3028 via Exact
+trace:     Replaced lines:
+trace:       -         {
+trace:       -             rm_disable_gpu_state_persistence(sp, nv);
+trace:       -         }
+trace:       -         NV_SHUTDOWN_ADAPTER(sp, nv, nvl);
+trace:       -         NV_KMEM_CACHE_FREE_STACK(nvl->timer_sp);
+debug: HunkApplier::into_content: assembling final content from 3684 line(s) (eof_newline=None, patch_ends_with_newline=true, original_ends_with_newline=true)
+trace: HunkApplier::into_content: resulting content has 104646 bytes (3684 lines, ends_with_newline=true)
+  DRY RUN: Evaluated changes for 'nv.c' (7 hunks, clean=true)
+trace:   Generating diff for dry run...
+debug: apply_patches_to_dir: completed 9 patch(es). all_succeeded=true, all_applied_cleanly=false
+
+>>> Operation 1/9
+----- Proposed Changes for nv-linux.h -----
+--- a/nv-linux.h
++++ b/nv-linux.h
+@@ -1704,9 +1704,17 @@
+     void *data;
+ } nv_work_t;
+ 
+-#define NV_TASKQUEUE_SCHEDULE(work) schedule_work(work)
+-#define NV_TASKQUEUE_FLUSH()                           \
+-    flush_scheduled_work();
++int NV_API_CALL nv_workqueue_init(void);
++void NV_API_CALL nv_workqueue_shutdown(void);
++int NV_API_CALL nv_workqueue_schedule(nv_task_t *work);
++void NV_API_CALL nv_workqueue_complete(void);
++void NV_API_CALL nv_workqueue_flush(void);
++
++int nvidia_340xx_wq_queue(nv_task_t *work);
++void nvidia_340xx_wq_flush(void);
++
++#define NV_TASKQUEUE_SCHEDULE(work) nv_workqueue_schedule(work)
++#define NV_TASKQUEUE_FLUSH() nv_workqueue_flush()
+ #if (NV_INIT_WORK_ARGUMENT_COUNT == 2)
+ #define NV_TASKQUEUE_INIT(tq,handler,data)             \
+     {                                                  \
+------------------------------------
+
+>>> Operation 2/9
+----- Proposed Changes for nv.h -----
+--- a/nv.h
++++ b/nv.h
+@@ -389,6 +389,7 @@
+ #define NV_FLAG_IN_RECOVERY            0x1000
+ #define NV_FLAG_SKIP_CFG_CHECK         0x2000
+ #define NV_FLAG_UNBIND_LOCK            0x4000
++#define NV_FLAG_GVI_STOPPING           0x8000
+ 
+ #define NV_PM_ACPI_HIBERNATE    0x0001
+ #define NV_PM_ACPI_STANDBY      0x0002
+------------------------------------
+
+>>> Operation 3/9
+----- Proposed Changes for Makefile -----
+--- a/Makefile
++++ b/Makefile
+@@ -202,6 +202,16 @@
+ src ?= .
+ include $(src)/nvidia-modules-common.mk
+ 
++# Build the helper once for a normal module, or alongside the frontend in
++# multiple-instance mode. Do not rebuild it concurrently for every instance.
++ifeq ($(NV_MODULE_SUFFIX),)
++obj-m += nvidia-340xx-wq.o
++nvidia-340xx-wq-y := nv-workqueue.o
++else ifeq ($(NV_MODULE_SUFFIX),frontend)
++obj-m += nvidia-340xx-wq.o
++nvidia-340xx-wq-y := nv-workqueue.o
++endif
++
+ #
+ # Generate multiple targets at runtime depending on the items present in
+ # the lists $(BUILD_MODULES_LIST) and $(BUILD_MODULE_FRONTEND) for multiple
+------------------------------------
+
+>>> Operation 4/9
+----- Proposed Changes for nvidia-modules-common.mk -----
+--- a/nvidia-modules-common.mk
++++ b/nvidia-modules-common.mk
+@@ -128,6 +128,10 @@
+ #
+ 
+ MODULE_OBJECT := $(MODULE_NAME).ko
++NVIDIA_MODULE_OBJECTS := $(MODULE_OBJECT)
++ifeq ($(MODULE_BASENAME),nvidia)
++NVIDIA_MODULE_OBJECTS += nvidia-340xx-wq.ko
++endif
+ 
+ ifneq ($(KERNELRELEASE),)
+ # Begin of Kbuild section
+@@ -316,7 +320,7 @@
+ # kernel module case only the specified module is built and signed.
+ #
+ 
+-module-sign: $(MODULE_OBJECT)
++module-sign: module
+ 	$(NVQ)if [ -z "$(MODSECKEY)" ] || [ -z "$(MODPUBKEY)" ]; then \
+ 	 echo "ERROR: MODSECKEY and MODPUBKEY must be set to sign modules!"; \
+ 	 exit 1; \
+@@ -331,17 +335,19 @@
+ 	 exit 1; \
+ 	fi
+ 	HASH=$(CONFIG_MODULE_SIG_HASH); \
++	HASH_RC=0; \
+  if [ -z "$$HASH" ]; then \
+ 	 HASH=$$($(CONFTEST) guess_module_signing_hash | sed s/\"//g); \
++	 HASH_RC=$$?; \
+ 	fi; \
+-	if [ $$? -eq 0 ] && [ -n $$HASH ]; then \
+-	 "$(MOD_SIGN_CMD)" $$HASH "$(MODSECKEY)" "$(MODPUBKEY)" \
+- "$(MODULE_OBJECT)"; \
+-	 if [ $$? -eq 0 ]; then \
+-	 exit 0; \
++	for MODULE in $(NVIDIA_MODULE_OBJECTS); do \
++	 if [ $$HASH_RC -eq 0 ] && [ -n "$$HASH" ]; then \
++	  if "$(MOD_SIGN_CMD)" "$$HASH" "$(MODSECKEY)" "$(MODPUBKEY)" "$$MODULE"; then \
++	   continue; \
++	  fi; \
+ 	 fi; \
+-	fi; \
+-	"$(MOD_SIGN_CMD)" "$(MODSECKEY)" "$(MODPUBKEY)" $(MODULE_OBJECT)
++	 "$(MOD_SIGN_CMD)" "$(MODSECKEY)" "$(MODPUBKEY)" "$$MODULE" || exit $$?; \
++	done
+ 
+ #
+ # Build the NVIDIA kernel module with KBUILD. Verify that the user posesses
+@@ -350,7 +356,7 @@
+ 
+ module-install: suser-sanity-check module
+ 	$(NVQ)mkdir -p $(MODULE_ROOT)/video; \
+-	install -m 0664 -o root -g root $(MODULE_OBJECT) $(MODULE_ROOT)/video; \
++	install -m 0664 -o root -g root $(NVIDIA_MODULE_OBJECTS) $(MODULE_ROOT)/video; \
+ 	PATH="$(PATH):/bin:/sbin" depmod -a
+ 
+ #
+@@ -393,6 +399,7 @@
+ clean:
+ 	$(NVQ)$(RM) -f $(MODULE_GLUE_OBJS) $(KERNEL_GLUE_OBJS)
+ 	$(NVQ)$(RM) -f build-in.o nv-linux*.o *.d .*.cmd .*.flags
++	$(NVQ)$(RM) -f nv-workqueue.o
+ 	$(NVQ)$(RM) -f $(MODULE_NAME)*.o $(MODULE_NAME)*.ko*
+ 	$(NVQ)$(RM) -f $(MODULE_NAME)*.mod* $(VERSION_HEADER) *~
+ 	$(NVQ)$(RM) -f conftest*.c conftest.h
+------------------------------------
+
+>>> Operation 5/9
+----- Proposed Changes for dkms.conf -----
+------------------------------------
+error: --- FAILED to apply patch for: dkms.conf
+warning:   - Hunk 1 failed: Best fuzzy match at line 4 (score: 0.692) was below threshold (0.700)
+warning:     Failed Hunk Content:
+warning:        DEST_MODULE_LOCATION[1]="/kernel/drivers/video"
+warning:        MAKE[0]+="; IGNORE_PREEMPT_RT_PRESENCE=1 make -C uvm module KERNEL_UNAME=${kernelver} KBUILD_EXTMOD=${dkms_tree}/${PACKAGE_NAME}/${PACKAGE_VERSION}/build/uvm"
+warning:        clean+="; IGNORE_PREEMPT_RT_PRESENCE=1 make -C uvm clean"
+warning:       +BUILT_MODULE_NAME[2]="nvidia-340xx-wq"
+warning:       +BUILT_MODULE_LOCATION[2]="."
+warning:       +DEST_MODULE_LOCATION[2]="/kernel/drivers/video"
+trace: Hunk::get_match_block: extracted 3 match line(s)
+trace: format_inline_diff: comparing 3 expected line(s) with 4 actual line(s)
+debug: format_inline_diff: formatted inline diff generated (412 bytes, 7 lines, 7 tokens)
+warning:     Near-miss candidate at line 4 (similarity: 69.2%, required: 70.0%):
+warning:       - DEST_MODULE_LOCATION[1]="/kernel/drivers/video"
+warning:       - MAKE[0]+="; IGNORE_PREEMPT_RT_PRESENCE=1 make -C uvm module KERNEL_UNAME=${kernelver} KBUILD_EXTMOD=${dkms_tree}/${PACKAGE_NAME}/${PACKAGE_VERSION}/build/uvm"
+warning:       - clean+="; IGNORE_PREEMPT_RT_PRESENCE=1 make -C uvm clean"
+warning:       + DEST_MODULE_LOCATION[0]="/kernel/drivers/video"
+warning:       + MAKE[0]="make module KERNEL_UNAME=${kernelver}"
+warning:       + CLEAN="make clean"
+warning:       + AUTOINSTALL="yes"
+
+>>> Operation 6/9
+----- Proposed Changes for os-interface.c -----
+--- a/os-interface.c
++++ b/os-interface.c
+@@ -9,6 +9,13 @@
+  */
+ 
+ #define  __NO_VERSION__
++#include <linux/atomic.h>
++#include <linux/errno.h>
++#include <linux/spinlock.h>
++#include <linux/version.h>
++#include <linux/wait.h>
++#include <linux/workqueue.h>
++
+ #include "nv-misc.h"
+ 
+ #include "os-interface.h"
+@@ -664,6 +671,11 @@
+ 
+ 
+ 
++static DEFINE_SPINLOCK(nv_workqueue_state_lock);
++static DECLARE_WAIT_QUEUE_HEAD(nv_workqueue_wait_queue);
++static atomic_t nv_workqueue_pending = ATOMIC_INIT(0);
++static NvBool nv_workqueue_accepting = NV_FALSE;
++
+ #define MAX_ERROR_STRING 512
+ 
+ /*
+@@ -1018,6 +1030,104 @@
+     }
+ }
+ 
++/*
++ * Keep NVIDIA work on a private queue. Flushing a system-wide workqueue can
++ * wait for unrelated kernel work and can introduce lock-ordering problems.
++ */
++static void nv_workqueue_flush_private_queue(void)
++{
++    nvidia_340xx_wq_flush();
++}
++
++int NV_API_CALL nv_workqueue_init(void)
++{
++    unsigned long flags;
++    int status = 0;
++
++    spin_lock_irqsave(&nv_workqueue_state_lock, flags);
++
++    if (nv_workqueue_accepting ||
++        atomic_read(&nv_workqueue_pending) != 0)
++    {
++        status = -EBUSY;
++    }
++    else
++    {
++        nv_workqueue_accepting = NV_TRUE;
++    }
++
++    spin_unlock_irqrestore(&nv_workqueue_state_lock, flags);
++
++    return status;
++}
++
++void NV_API_CALL nv_workqueue_shutdown(void)
++{
++    unsigned long flags;
++
++    for (;;)
++    {
++        wait_event(nv_workqueue_wait_queue,
++                   atomic_read(&nv_workqueue_pending) == 0);
++
++        spin_lock_irqsave(&nv_workqueue_state_lock, flags);
++
++        if (atomic_read(&nv_workqueue_pending) == 0)
++        {
++            nv_workqueue_accepting = NV_FALSE;
++            spin_unlock_irqrestore(&nv_workqueue_state_lock, flags);
++            break;
++        }
++
++        spin_unlock_irqrestore(&nv_workqueue_state_lock, flags);
++    }
++
++    nv_workqueue_flush_private_queue();
++}
++
++int NV_API_CALL nv_workqueue_schedule(nv_task_t *work)
++{
++    unsigned long flags;
++    int queued;
++    int wake = 0;
++
++    spin_lock_irqsave(&nv_workqueue_state_lock, flags);
++
++    if (!nv_workqueue_accepting)
++    {
++        spin_unlock_irqrestore(&nv_workqueue_state_lock, flags);
++        return 0;
++    }
++
++    atomic_inc(&nv_workqueue_pending);
++
++    /* Queue before releasing the lock so shutdown cannot miss this item. */
++    queued = nvidia_340xx_wq_queue(work);
++    if (!queued)
++        wake = atomic_dec_and_test(&nv_workqueue_pending);
++
++    spin_unlock_irqrestore(&nv_workqueue_state_lock, flags);
++
++    if (wake)
++        wake_up(&nv_workqueue_wait_queue);
++
++    return queued;
++}
++
++void NV_API_CALL nv_workqueue_complete(void)
++{
++    if (atomic_dec_and_test(&nv_workqueue_pending))
++        wake_up(&nv_workqueue_wait_queue);
++}
++
++void NV_API_CALL nv_workqueue_flush(void)
++{
++    wait_event(nv_workqueue_wait_queue,
++               atomic_read(&nv_workqueue_pending) == 0);
++
++    nv_workqueue_flush_private_queue();
++}
++
+ static void os_execute_work_item(
+     NV_TASKQUEUE_DATA_T *data
+ )
+@@ -1026,17 +1136,18 @@
+     nv_stack_t *sp = NULL;
+ 
+     NV_KMEM_CACHE_ALLOC_STACK(sp);
+-    if (sp == NULL)
++    if (sp != NULL)
++    {
++        rm_execute_work_item(sp, work->data);
++        NV_KMEM_CACHE_FREE_STACK(sp);
++    }
++    else
+     {
+         nv_printf(NV_DBG_ERRORS, "NVRM: failed to allocate stack!\n");
+-        return;
+     }
+-
+-    rm_execute_work_item(sp, work->data);
+ 
+     os_free_mem((void *)work);
+-
+-    NV_KMEM_CACHE_FREE_STACK(sp);
++    nv_workqueue_complete();
+ }
+ 
+ RM_STATUS NV_API_CALL os_queue_work_item(
+@@ -1055,8 +1166,13 @@
+ 
+     NV_TASKQUEUE_INIT(&work->task, os_execute_work_item,
+                       (void *)work);
+-    NV_TASKQUEUE_SCHEDULE(&work->task);
+ 
++    if (!NV_TASKQUEUE_SCHEDULE(&work->task))
++    {
++        os_free_mem((void *)work);
++        return RM_ERR_NOT_READY;
++    }
++
+     return RM_OK;
+ }
+ 
+------------------------------------
+
+>>> Operation 7/9
+----- Proposed Changes for nv-workqueue.c -----
+--- a/nv-workqueue.c
++++ b/nv-workqueue.c
+@@ -0,0 +1,63 @@
++// SPDX-License-Identifier: GPL-2.0-only
++/*
++ * Dedicated workqueue for the NVIDIA 340xx kernel module.
++ *
++ * This helper is GPL-licensed because workqueue allocation and destruction
++ * are GPL-only kernel APIs. The proprietary nvidia.ko module uses only the
++ * non-GPL exported queue and flush wrappers below.
++ */
++
++#include <linux/errno.h>
++#include <linux/export.h>
++#include <linux/init.h>
++#include <linux/module.h>
++#include <linux/version.h>
++#include <linux/workqueue.h>
++
++static struct workqueue_struct *nvidia_340xx_wq;
++
++int nvidia_340xx_wq_queue(struct work_struct *work);
++void nvidia_340xx_wq_flush(void);
++
++int nvidia_340xx_wq_queue(struct work_struct *work)
++{
++    return queue_work(nvidia_340xx_wq, work);
++}
++EXPORT_SYMBOL(nvidia_340xx_wq_queue);
++
++void nvidia_340xx_wq_flush(void)
++{
++    __flush_workqueue(nvidia_340xx_wq);
++}
++EXPORT_SYMBOL(nvidia_340xx_wq_flush);
++
++static int __init nvidia_340xx_wq_module_init(void)
++{
++#if LINUX_VERSION_CODE >= KERNEL_VERSION(6, 18, 0)
++    nvidia_340xx_wq = alloc_workqueue("nvidia-340xx", WQ_PERCPU, 0);
++#else
++    nvidia_340xx_wq = alloc_workqueue("nvidia-340xx", 0, 0);
++#endif
++
++    if (nvidia_340xx_wq == NULL)
++        return -ENOMEM;
++
++    return 0;
++}
++
++static void __exit nvidia_340xx_wq_module_exit(void)
++{
++    if (nvidia_340xx_wq != NULL)
++    {
++        drain_workqueue(nvidia_340xx_wq);
++        destroy_workqueue(nvidia_340xx_wq);
++        nvidia_340xx_wq = NULL;
++    }
++}
++
++module_init(nvidia_340xx_wq_module_init);
++module_exit(nvidia_340xx_wq_module_exit);
++
++MODULE_DESCRIPTION("Dedicated workqueue for NVIDIA 340xx");
++MODULE_LICENSE("GPL");
++
+------------------------------------
+
+>>> Operation 8/9
+----- Proposed Changes for nv-gvi.c -----
+--- a/nv-gvi.c
++++ b/nv-gvi.c
+@@ -30,7 +30,8 @@
+     BOOL ret = TRUE;
+ 
+     ret = rm_gvi_isr(nvl->isr_sp, nv, &need_to_run_bottom_half);
+-    if (need_to_run_bottom_half && !(nv->flags & NV_FLAG_GVI_IN_SUSPEND))
++    if (need_to_run_bottom_half &&
++        !(nv->flags & (NV_FLAG_GVI_IN_SUSPEND | NV_FLAG_GVI_STOPPING)))
+     {
+         NV_TASKQUEUE_SCHEDULE(&nvl->work.task);
+     }
+@@ -47,7 +48,9 @@
+     nv_linux_state_t *nvl = (nv_linux_state_t *)work->data;
+     nv  = NV_STATE_PTR(nvl);
+ 
+-    rm_gvi_bh(nvl->isr_bh_sp, nv);
++    if (!(nv->flags & NV_FLAG_GVI_STOPPING))
++        rm_gvi_bh(nvl->isr_bh_sp, nv);
++    nv_workqueue_complete();
+ }
+ 
+ #if defined(NV_PM_SUPPORT_DEVICE_DRIVER_MODEL)
+@@ -80,16 +83,19 @@
+ 
+     nv = NV_STATE_PTR(lnv);
+ 
++    nv->flags |= NV_FLAG_GVI_IN_SUSPEND;
++
++    synchronize_irq(nv->interrupt_line);
++    NV_TASKQUEUE_FLUSH();
++
+     status = rm_shutdown_gvi_device(sp, nv);
+     if (status != 0)
+     {
++        nv->flags &= ~NV_FLAG_GVI_IN_SUSPEND;
+         nv_printf(NV_DBG_ERRORS, "NVGVI: failed to stop gvi!\n");
+         goto failed;
+     }
+-        
+-    nv->flags |= NV_FLAG_GVI_IN_SUSPEND;
+-
+-    NV_TASKQUEUE_FLUSH();
++    synchronize_irq(nv->interrupt_line);
+ 
+     status = rm_gvi_suspend(sp, nv);
+     if (status != 0)
+@@ -131,9 +137,11 @@
+     }
+ 
+     nv = NV_STATE_PTR(lnv);
++    /* rm_gvi_resume may re-enable GVI interrupts before it returns. */
++    nv->flags &= ~NV_FLAG_GVI_IN_SUSPEND;
+     status = rm_gvi_resume(sp, nv);
+-    if (status == RM_OK)
+-        nv->flags &= ~NV_FLAG_GVI_IN_SUSPEND;
++    if (status != RM_OK)
++        nv->flags |= NV_FLAG_GVI_IN_SUSPEND;
+     NV_KMEM_CACHE_FREE_STACK(sp);
+     return status;
+ }
+------------------------------------
+
+>>> Operation 9/9
+----- Proposed Changes for nv.c -----
+--- a/nv.c
++++ b/nv.c
+@@ -777,8 +777,19 @@
+         goto failed4;
+     }
+ 
++    rc = nv_workqueue_init();
++    if (rc != 0)
++    {
++        nv_printf(NV_DBG_ERRORS,
++                  "NVRM: failed to initialize work tracking: %d\n", rc);
++        NV_KMEM_CACHE_FREE_STACK(sp);
++        NV_KMEM_CACHE_DESTROY(nv_stack_t_cache);
++        goto failed4;
++    }
++
+     if (!rm_init_rm(sp))
+     {
++        nv_workqueue_shutdown();
+         NV_KMEM_CACHE_FREE_STACK(sp);
+         NV_KMEM_CACHE_DESTROY(nv_stack_t_cache);
+         nv_printf(NV_DBG_ERRORS, "NVRM: rm_init_rm() failed!\n");
+@@ -823,6 +834,7 @@
+     {
+         rc = -ENODEV;
+         nv_printf(NV_DBG_ERRORS, "NVRM: No NVIDIA graphics adapter found!\n");
++        nv_workqueue_shutdown();
+         goto failed4;
+     }
+ 
+@@ -1049,6 +1061,7 @@
+     nv_unregister_procfs();
+ 
+ failed5:
++    nv_workqueue_shutdown();
+     rm_shutdown_rm(sp);
+ 
+     NV_KMEM_CACHE_FREE_STACK(sp);
+@@ -1106,6 +1119,7 @@
+     nv_nvmap_destroy_client();
+ #endif
+     // Shutdown the resource manager
++    nv_workqueue_shutdown();
+     rm_shutdown_rm(sp);
+ 
+ #if defined(NVCPU_X86_64) && defined(CONFIG_IA32_EMULATION) && \
+@@ -1406,13 +1420,14 @@
+ 
+         if (NV_IS_GVI_DEVICE(nv))
+         {
++            nvl->work.data = (void *)nvl;
++            NV_TASKQUEUE_INIT(&nvl->work.task, nv_gvi_kern_bh,
++                              (void *)&nvl->work);
++            nv->flags &= ~NV_FLAG_GVI_STOPPING;
+             rc = request_irq(nv->interrupt_line, nv_gvi_kern_isr,
+                              IRQF_SHARED, NV_DEV_NAME, (void *)nvl);
+             if (rc == 0)
+             {
+-                nvl->work.data = (void *)nvl;
+-                NV_TASKQUEUE_INIT(&nvl->work.task, nv_gvi_kern_bh,
+-                                  (void *)&nvl->work);
+                 rm_init_gvi_device(sp, nv);
+                 goto done;
+             }
+@@ -1566,8 +1581,11 @@
+     {
+         if (NV_IS_GVI_DEVICE(nv))
+         {
++            nv->flags |= NV_FLAG_GVI_STOPPING;
++            synchronize_irq(nv->interrupt_line);
++            NV_TASKQUEUE_FLUSH();
+             rm_shutdown_gvi_device(sp, nv);
+-            NV_TASKQUEUE_FLUSH();
++            synchronize_irq(nv->interrupt_line);
+             free_irq(nv->interrupt_line, (void *)nvl);
+         }
+         else
+@@ -3010,7 +3028,19 @@
+         {
+             rm_disable_gpu_state_persistence(sp, nv);
+         }
+-        NV_SHUTDOWN_ADAPTER(sp, nv, nvl);
++        if (NV_IS_GVI_DEVICE(nv))
++        {
++            nv->flags |= NV_FLAG_GVI_STOPPING;
++            synchronize_irq(nv->interrupt_line);
++            NV_TASKQUEUE_FLUSH();
++            rm_shutdown_gvi_device(sp, nv);
++            synchronize_irq(nv->interrupt_line);
++            free_irq(nv->interrupt_line, (void *)nvl);
++        }
++        else
++        {
++            NV_SHUTDOWN_ADAPTER(sp, nv, nvl);
++        }
+         NV_KMEM_CACHE_FREE_STACK(nvl->timer_sp);
+         NV_KMEM_CACHE_FREE_STACK(nvl->isr_bh_sp);
+         NV_KMEM_CACHE_FREE_STACK(nvl->pci_cfgchk_sp);
+------------------------------------
+
+--- Summary ---
+Successful operations: 8
+Failed operations:     1
+DRY RUN completed. No files were modified.
+warning: Review the log for errors. Some files may be in a partially patched state.
+error: Completed with 1 failed patch operations.
