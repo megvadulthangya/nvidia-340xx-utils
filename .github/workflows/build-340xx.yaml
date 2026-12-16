@@ -6,6 +6,7 @@ on:
     branches:
       - develop
       - debian-state
+      - AUR
 
 permissions:
   contents: write
