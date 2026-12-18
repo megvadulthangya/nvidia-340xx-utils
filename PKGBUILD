@@ -460,7 +460,7 @@ package_opencl-nvidia-340xx-debian-based() {
 package_nvidia-340xx-dkms-debian-based() {
     pkgdesc="NVIDIA driver sources for linux, 340xx legacy branch"
     depends=('dkms' "nvidia-340xx-utils-debian-based=${pkgver}")
-    provides=('NVIDIA-MODULE' "nvidia-dkms=${pkgver}")
+    provides=('NVIDIA-MODULE' "nvidia-dkms=${pkgver}" "nvidia-340xx-dkms=${pkgver}")
     conflicts=('nvidia-dkms' 'nvidia-340xx-dkms')
 
     cd "${_pkg}"
@@ -479,7 +479,7 @@ package_nvidia-340xx-utils-debian-based() {
                 'opencl-nvidia-340xx-debian-based: OpenCL support'
                 'lib32-nvidia-340xx-utils-debian-based: 32-bit application support')
     conflicts=('nvidia-utils' 'nvidia-304xx-utils' 'nvidia-340xx-libgl' 'nvidia-340xx-utils')
-    provides=('opengl-driver' 'nvidia-libgl' "nvidia-utils=${pkgver}" 'nvidia-340xx-libgl')
+    provides=('opengl-driver' 'nvidia-libgl' "nvidia-utils=${pkgver}" "nvidia-340xx-utils=${pkgver}" 'nvidia-340xx-libgl')
     replaces=('nvidia-340xx-libgl')
     install="nvidia-340xx-utils.install"
 

@@ -216,6 +216,7 @@ pkgname = nvidia-340xx-utils-debian-based
 	provides = opengl-driver
 	provides = nvidia-libgl
 	provides = nvidia-utils=340.108
+	provides = nvidia-340xx-utils=340.108
 	provides = nvidia-340xx-libgl
 	conflicts = nvidia-utils
 	conflicts = nvidia-304xx-utils
@@ -238,5 +239,6 @@ pkgname = nvidia-340xx-dkms-debian-based
 	depends = nvidia-340xx-utils-debian-based=340.108
 	provides = NVIDIA-MODULE
 	provides = nvidia-dkms=340.108
+	provides = nvidia-340xx-dkms=340.108
 	conflicts = nvidia-dkms
 	conflicts = nvidia-340xx-dkms
