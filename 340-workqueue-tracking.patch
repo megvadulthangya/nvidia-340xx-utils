@@ -109,11 +109,18 @@
  	PATH="$(PATH):/bin:/sbin" depmod -a
  
  #
-@@ -394,3 +400,4 @@
-    $(NVQ)$(RM) -f $(MODULE_GLUE_OBJS) $(KERNEL_GLUE_OBJS)
-    $(NVQ)$(RM) -f build-in.o nv-linux*.o *.d .*.cmd .*.flags
-+   $(NVQ)$(RM) -f nv-workqueue.o
-    $(NVQ)$(RM) -f $(MODULE_NAME)*.o $(MODULE_NAME)*.ko*
+@@ -395,10 +395,11 @@
+ #
+ # Support hack, KBUILD isn't prepared to clean up after external modules.
+ #
+ 
+ clean:
++	$(NVQ)$(RM) -f nv-workqueue.o
+ 	$(NVQ)$(RM) -f $(MODULE_GLUE_OBJS) $(KERNEL_GLUE_OBJS)
+ 	$(NVQ)$(RM) -f build-in.o nv-linux*.o *.d .*.cmd .*.flags
+ 	$(NVQ)$(RM) -f $(MODULE_NAME)*.o $(MODULE_NAME)*.ko*
+ 	$(NVQ)$(RM) -f $(MODULE_NAME)*.mod* $(VERSION_HEADER) *~
+ 	$(NVQ)$(RM) -f conftest*.c conftest.h
 --- a/os-interface.c
 +++ b/os-interface.c
 @@ -9,6 +9,13 @@

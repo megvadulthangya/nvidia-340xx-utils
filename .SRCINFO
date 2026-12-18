@@ -202,7 +202,7 @@ pkgbase = nvidia-340xx-utils-debian-based
 	sha256sums = 0ce6dd386a9fc1e8393b3f97c7b17cb9d1aab824ae7026d936738c3dae255fa3
 	sha256sums = eb5ffb5e147b8177de411a7bc19785535e49a64724f502b410396555adcc1eac
 	sha256sums = 85de626e0e007b00bff41d14ac71d46c5f7652e4e960b1317cfe8c985858a50b
-	sha256sums = 1fbdb3bb5e2f622e78869687078198a385910d98136f56aeb06664a34aa72d3e
+	sha256sums = 9d29dc428e4ba9c4bd1e2cf884e384c89ac749608b30fc8b81579bad3991ca6b
 
 pkgname = nvidia-340xx-utils-debian-based
 	pkgdesc = NVIDIA drivers utilities
