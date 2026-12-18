@@ -1,10 +1,6 @@
 --- a/conftest.sh
 +++ b/conftest.sh
-@@ -2527,7 +2527,27 @@
-             CODE="
-             #include <linux/proc_fs.h>
- 
-             struct proc_ops p_ops;
+@@ -2531,6 +2531,26 @@
              "
  
              compile_check_conftest "$CODE" "NV_PROC_OPS_PRESENT" "" "types"

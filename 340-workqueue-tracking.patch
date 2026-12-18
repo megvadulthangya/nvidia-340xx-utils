@@ -61,47 +61,54 @@
  
  ifneq ($(KERNELRELEASE),)
  # Begin of Kbuild section
-@@ -316,9 +320,9 @@
- # Sign the NVIDIA kernel module with the provided key. In the multiple NVIDIA
+@@ -320,7 +320,7 @@
  # kernel module case only the specified module is built and signed.
  #
  
 -module-sign: $(MODULE_OBJECT)
--   $(NVQ)if [ -z "$(MODSECKEY)" ] || [ -z "$(MODPUBKEY)" ]; then \
 +module-sign: module
-+   $(NVQ)if [ -z "$(MODSECKEY)" ] || [ -z "$(MODPUBKEY)" ]; then \
-     echo "ERROR: MODSECKEY and MODPUBKEY must be set to sign modules!"; \
-     exit 1; \
-    elif ! [ -f "$(MODSECKEY)" ]; then \
-@@ -334,12 +338,14 @@
-    HASH=$(CONFIG_MODULE_SIG_HASH); \
-+   HASH_RC=0; \
-  if [ -z "$$HASH" ]; then \
-     HASH=$$($(CONFTEST) guess_module_signing_hash | sed s/\"//g); \
-+    HASH_RC=$$?; \
-    fi; \
--   if [ $$? -eq 0 ] && [ -n $$HASH ]; then \
--    "$(MOD_SIGN_CMD)" $$HASH "$(MODSECKEY)" "$(MODPUBKEY)" \
+ 	$(NVQ)if [ -z "$(MODSECKEY)" ] || [ -z "$(MODPUBKEY)" ]; then \
+ 	 echo "ERROR: MODSECKEY and MODPUBKEY must be set to sign modules!"; \
+ 	 exit 1; \
+@@ -335,17 +335,19 @@
+ 	 exit 1; \
+ 	fi
+ 	HASH=$(CONFIG_MODULE_SIG_HASH); \
+- if [ -z "$$HASH" ]; then \
+-	 HASH=$$($(CONFTEST) guess_module_signing_hash | sed s/\"//g); \
++	HASH_RC=0; \
++	if [ -z "$$HASH" ]; then \
++		HASH=$$($(CONFTEST) guess_module_signing_hash | sed s/\"//g); \
++		HASH_RC=$$?; \
+ 	fi; \
+-	if [ $$? -eq 0 ] && [ -n $$HASH ]; then \
+-	 "$(MOD_SIGN_CMD)" $$HASH "$(MODSECKEY)" "$(MODPUBKEY)" \
 - "$(MODULE_OBJECT)"; \
--    if [ $$? -eq 0 ]; then \
--    exit 0; \
--    fi; \
--   fi; \
--   "$(MOD_SIGN_CMD)" "$(MODSECKEY)" "$(MODPUBKEY)" $(MODULE_OBJECT)
-+   for MODULE in $(NVIDIA_MODULE_OBJECTS); do \
-+    if [ $$HASH_RC -eq 0 ] && [ -n "$$HASH" ]; then \
-+     if "$(MOD_SIGN_CMD)" "$$HASH" "$(MODSECKEY)" "$(MODPUBKEY)" "$$MODULE"; then \
-+      continue; \
-+     fi; \
-+    fi; \
-+    "$(MOD_SIGN_CMD)" "$(MODSECKEY)" "$(MODPUBKEY)" "$$MODULE" || exit $$?; \
-+   done
-@@ -350,4 +356,4 @@
+-	 if [ $$? -eq 0 ]; then \
+-	 exit 0; \
+-	 fi; \
+-	fi; \
+-	"$(MOD_SIGN_CMD)" "$(MODSECKEY)" "$(MODPUBKEY)" $(MODULE_OBJECT)
++	for MODULE in $(NVIDIA_MODULE_OBJECTS); do \
++		if [ $$HASH_RC -eq 0 ] && [ -n "$$HASH" ]; then \
++			if "$(MOD_SIGN_CMD)" "$$HASH" "$(MODSECKEY)" "$(MODPUBKEY)" "$$MODULE"; then \
++				continue; \
++			fi; \
++		fi; \
++		"$(MOD_SIGN_CMD)" "$(MODSECKEY)" "$(MODPUBKEY)" "$$MODULE" || exit $$?; \
++	done
+ 
+ #
+ # Build the NVIDIA kernel module with KBUILD. Verify that the user posesses
+@@ -354,7 +356,7 @@
+ 
  module-install: suser-sanity-check module
-    $(NVQ)mkdir -p $(MODULE_ROOT)/video; \
--   install -m 0664 -o root -g root $(MODULE_OBJECT) $(MODULE_ROOT)/video; \
-+   install -m 0664 -o root -g root $(NVIDIA_MODULE_OBJECTS) $(MODULE_ROOT)/video; \
-    PATH="$(PATH):/bin:/sbin" depmod -a
+ 	$(NVQ)mkdir -p $(MODULE_ROOT)/video; \
+-	install -m 0664 -o root -g root $(MODULE_OBJECT) $(MODULE_ROOT)/video; \
++	install -m 0664 -o root -g root $(NVIDIA_MODULE_OBJECTS) $(MODULE_ROOT)/video; \
+ 	PATH="$(PATH):/bin:/sbin" depmod -a
+ 
+ #
 @@ -394,3 +400,4 @@
     $(NVQ)$(RM) -f $(MODULE_GLUE_OBJS) $(KERNEL_GLUE_OBJS)
     $(NVQ)$(RM) -f build-in.o nv-linux*.o *.d .*.cmd .*.flags
@@ -355,8 +362,7 @@
      {
          NV_TASKQUEUE_SCHEDULE(&nvl->work.task);
      }
-@@ -47,6 +48,8 @@
-     nv_work_t *work = NV_TASKQUEUE_UNPACK_DATA(data);
+@@ -48,7 +48,9 @@
      nv_linux_state_t *nvl = (nv_linux_state_t *)work->data;
      nv  = NV_STATE_PTR(nvl);
  
@@ -365,6 +371,8 @@
 +        rm_gvi_bh(nvl->isr_bh_sp, nv);
 +    nv_workqueue_complete();
  }
+ 
+ #if defined(NV_PM_SUPPORT_DEVICE_DRIVER_MODEL)
 @@ -80,14 +83,17 @@
      nv = NV_STATE_PTR(lnv);
  
