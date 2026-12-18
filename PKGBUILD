@@ -442,7 +442,7 @@ package_opencl-nvidia-340xx-debian-based() {
     pkgdesc="OpenCL implemention for NVIDIA"
     depends=('zlib')
     optdepends=('opencl-headers: headers necessary for OpenCL development')
-    provides=("opencl-nvidia=${pkgver}" 'opencl-driver')
+    provides=("opencl-nvidia=${pkgver}" 'opencl-driver' "opencl-nvidia-340xx=${pkgver}")
     conflicts=('opencl-nvidia' 'opencl-nvidia-340xx')
 
     cd "${_pkg}"

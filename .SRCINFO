@@ -230,6 +230,7 @@ pkgname = opencl-nvidia-340xx-debian-based
 	optdepends = opencl-headers: headers necessary for OpenCL development
 	provides = opencl-nvidia=340.108
 	provides = opencl-driver
+	provides = opencl-nvidia-340xx=340.108
 	conflicts = opencl-nvidia
 	conflicts = opencl-nvidia-340xx
 
