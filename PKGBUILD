@@ -13,7 +13,7 @@ pkgname=(
     'nvidia-340xx-dkms-debian-based'
 )
 pkgver=340.108
-pkgrel=1
+pkgrel=2
 arch=('x86_64')
 url="https://www.nvidia.com/"
 license=('custom')
@@ -468,7 +468,7 @@ package_nvidia-340xx-dkms-debian-based() {
     install -dm 755 "${pkgdir}"/usr/src
     cp -dr --no-preserve='ownership' kernel "${pkgdir}/usr/src/nvidia-${pkgver}"
 
-    install -Dt "${pkgdir}/usr/share/licenses/${pkgname}" -m644 "${srcdir}/${_pkg}/LICENSE"
+    install -Dt "${pkgdir}/usr/share/licenses/nvidia-340xx-dkms" -m644 "${srcdir}/${_pkg}/LICENSE"
 }
 
 package_nvidia-340xx-utils-debian-based() {
