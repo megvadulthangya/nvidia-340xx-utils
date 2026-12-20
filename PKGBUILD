@@ -13,11 +13,12 @@ pkgname=(
     'nvidia-340xx-dkms-debian-based'
 )
 pkgver=340.108
-pkgrel=2
+pkgrel=3
 arch=('x86_64')
 url="https://www.nvidia.com/"
 license=('custom')
 options=('!strip')
+makedepends=('patchelf')
 _pkg="NVIDIA-Linux-x86_64-${pkgver}-no-compat32"
 
 # ---- Debian patch list (order must match series.resolved) ----
@@ -450,6 +451,16 @@ package_opencl-nvidia-340xx-debian-based() {
     install -Dm644 nvidia.icd "${pkgdir}/etc/OpenCL/vendors/nvidia.icd"
     install -Dm755 "libnvidia-compiler.so.${pkgver}" "${pkgdir}/usr/lib/libnvidia-compiler.so.${pkgver}"
     install -Dm755 "libnvidia-opencl.so.${pkgver}" "${pkgdir}/usr/lib/libnvidia-opencl.so.${pkgver}"
+
+    # NVIDIA 340.108 ships this library with an executable GNU_STACK.
+    # Modern glibc rejects loading it through the OpenCL ICD.
+    local _opencl_lib="${pkgdir}/usr/lib/libnvidia-opencl.so.${pkgver}"
+    patchelf --clear-execstack "${_opencl_lib}"
+
+    if readelf -W -l "${_opencl_lib}" | grep -Eq 'GNU_STACK.*RWE'; then
+        echo "ERROR: executable GNU_STACK flag remains set on ${_opencl_lib}" >&2
+        return 1
+    fi
 
     create_links
 

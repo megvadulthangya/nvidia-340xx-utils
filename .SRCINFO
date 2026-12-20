@@ -1,9 +1,10 @@
 pkgbase = nvidia-340xx-utils-debian-based
 	pkgver = 340.108
-	pkgrel = 2
+	pkgrel = 3
 	url = https://www.nvidia.com/
 	arch = x86_64
 	license = custom
+	makedepends = patchelf
 	options = !strip
 	source = https://us.download.nvidia.com/XFree86/Linux-x86_64/340.108/NVIDIA-Linux-x86_64-340.108-no-compat32.run
 	source = nvidia-340xx-utils.install
