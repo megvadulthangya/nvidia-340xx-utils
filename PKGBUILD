@@ -449,7 +449,7 @@ sha256sums=('995d44fef587ff5284497a47a95d71adbee0c13020d615e940ac928f180f5b77'
             'ee60e3d664c317045da6c509ee500674df1c126977ec87526bd30c2c919b4546'
             '85de626e0e007b00bff41d14ac71d46c5f7652e4e960b1317cfe8c985858a50b'
             '27bb26bba4dd6e8fb71188301907ce6fc4494084e928dae56b01ded8ff7511e4'
-            '757635a6eb82bb3c547afc4e67d98c302cc0e748059c9b2aa3c96cc7a78eb138')
+            '861db6453ed647b1cecfb21c73606ed331799aa360775a56bb6453e2e1552d19')
 
 # =============================================================================
 # SYMLINK GENERÁTOR – a .so SONAME-ekhez szükséges linkek létrehozása.

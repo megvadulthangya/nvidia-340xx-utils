@@ -9,17 +9,19 @@ Set FOP_UNSIGNED_OFFSET on the NVIDIA DRM file operations when
 the kernel supports it.
 
 ---
- kernel/conftest.sh | 11 +++++++++++
- kernel/nv-drm.c    |  3 +++
- 2 files changed, 14 insertions(+)
+ conftest.sh | 10 ++++++++++
+ nv-drm.c    | 3 +++
+ 2 files changed, 13 insertions(+)
 
 diff --git a/conftest.sh b/conftest.sh
 --- a/conftest.sh
 +++ b/conftest.sh
-@@ -1452,6 +1452,16 @@
-
+@@ -1448,10 +1448,20 @@
+             int conftest_file_operations(void) {
+                 return offsetof(struct file_operations, compat_ioctl);
+             }"
+ 
              compile_check_conftest "$CODE" "NV_FILE_OPERATIONS_HAS_COMPAT_IOCTL" "" "types"
-
 +            CODE="
 +            #include <linux/fs.h>
 +            int conftest_file_operations(void) {
@@ -31,8 +33,10 @@ diff --git a/conftest.sh b/conftest.sh
 +
 +            compile_check_conftest "$CODE" "NV_FILE_OPERATIONS_FOP_UNSIGNED_OFFSET_PRESENT" "" "types"
          ;;
-
+ 
          sg_init_table)
+             #
+             # Determine if the sg_init_table() function is present.
 diff --git a/nv-drm.c b/nv-drm.c
 --- a/nv-drm.c
 +++ b/nv-drm.c
