@@ -13,7 +13,7 @@ pkgname=(
     'nvidia-340xx-dkms-debian-based'
 )
 pkgver=340.108
-pkgrel=4
+pkgrel=5
 arch=('x86_64')
 url="https://www.nvidia.com/"
 license=('custom')
@@ -130,7 +130,7 @@ source=("https://us.download.nvidia.com/XFree86/Linux-x86_64/${pkgver}/${_pkg}.r
 # Hash-ek: mind SKIP (9 fix fájl + 89 Debian patch = 98 db), hogy a gyakran
 # frissülő Debian patchek és helper fájlok ne okozzanak felesleges build-hibát.
 sha256sums=('995d44fef587ff5284497a47a95d71adbee0c13020d615e940ac928f180f5b77'
-            '70bda885867c2c7e6cd0bea739f44cf8ba885ee356df44e886bad93a2bf38cf3'
+            '0d729021ddb96ec0c3eb9f278deaeaac2cc8b39395e6ab507ed55a8dbde24fe3'
             'd8d1caa5d72c71c6430c2a0d9ce1a674787e9272ccce28b9d5898ca24e60a167'
             '0e54249a7754b668b436f0f7aa7e95fff68edbb12a93dbee4660e09a8c695f84'
             'fe911103252ccdad62aa069b6c1d58ec10740b5ce363a6eddea14bddd980e237'

@@ -40,6 +40,12 @@ _nvidia_340xx_has_explicit_xorg_config() {
 
 _nvidia_340xx_configure_xorg() {
   local saved_hash current_hash
+  local tmp_dir tmp_conf tmp_state
+
+  # Remove an empty leftover from older package versions; it is not a usable config.
+  if [[ -f "${_nvidia_340xx_xorg_conf}" && ! -s "${_nvidia_340xx_xorg_conf}" ]]; then
+    rm -f "${_nvidia_340xx_xorg_conf}"
+  fi
 
   # Never overwrite an existing administrator-managed configuration.
   if [[ -e "${_nvidia_340xx_xorg_conf}" ]]; then
@@ -80,27 +86,70 @@ _nvidia_340xx_configure_xorg() {
 
   install -d -m755 "$(dirname "${_nvidia_340xx_xorg_conf}")" || return 0
 
-  if ! nvidia-xconfig -o "${_nvidia_340xx_xorg_conf}" --composite >/dev/null 2>&1 || \
-     [[ ! -s "${_nvidia_340xx_xorg_conf}" ]]; then
-    rm -f "${_nvidia_340xx_xorg_conf}"
+  # Generate in a private temporary directory. The final .conf is only
+  # published after nvidia-xconfig has produced a non-empty output.
+  tmp_dir=$(mktemp -d "$(dirname "${_nvidia_340xx_xorg_conf}")/.nvidia-340xx.XXXXXX") || {
+    echo "WARNING: could not create a temporary directory for the NVIDIA Xorg configuration."
+    return 0
+  }
+  tmp_conf="${tmp_dir}/$(basename "${_nvidia_340xx_xorg_conf}")"
+
+  if ! nvidia-xconfig -o "${tmp_conf}" --composite >/dev/null 2>&1 || \
+     [[ ! -s "${tmp_conf}" ]]; then
+    rm -rf "${tmp_dir}"
     echo "WARNING: nvidia-xconfig could not generate the NVIDIA Xorg configuration."
     return 0
   fi
 
   # Keep the settings used by the Manjaro NVIDIA 340xx profile.
-  sed -i '/Section "Device"/,/EndSection/ s/EndSection/    Option "NoLogo" "1"\nEndSection/' \
-    "${_nvidia_340xx_xorg_conf}"
-
-  install -d -m755 "${_nvidia_340xx_state_dir}" || return 0
-  current_hash=$(sha256sum "${_nvidia_340xx_xorg_conf}" 2>/dev/null | awk '{print $1}')
-  if [[ -n "${current_hash}" ]]; then
-    printf '%s\n' "${current_hash}" > "${_nvidia_340xx_state_file}"
-    chmod 600 "${_nvidia_340xx_state_file}"
-    echo "Generated NVIDIA Xorg configuration for the single-NVIDIA-GPU system."
-  else
-    rm -f "${_nvidia_340xx_xorg_conf}"
-    echo "WARNING: could not record the generated NVIDIA Xorg configuration state."
+  if ! sed -i '/Section "Device"/,/EndSection/ s/EndSection/    Option "NoLogo" "1"\nEndSection/' "${tmp_conf}" || \
+     [[ ! -s "${tmp_conf}" ]]; then
+    rm -rf "${tmp_dir}"
+    echo "WARNING: could not finalize the generated NVIDIA Xorg configuration."
+    return 0
   fi
+
+  install -d -m755 "${_nvidia_340xx_state_dir}" || {
+    rm -rf "${tmp_dir}"
+    return 0
+  }
+
+  current_hash=$(sha256sum "${tmp_conf}" 2>/dev/null | awk '{print $1}')
+  if [[ -z "${current_hash}" ]]; then
+    rm -rf "${tmp_dir}"
+    echo "WARNING: could not calculate the generated NVIDIA Xorg configuration checksum."
+    return 0
+  fi
+
+  tmp_state=$(mktemp "${_nvidia_340xx_state_file}.tmp.XXXXXX") || {
+    rm -rf "${tmp_dir}"
+    echo "WARNING: could not create the NVIDIA Xorg configuration state file."
+    return 0
+  }
+
+  if ! printf '%s\n' "${current_hash}" > "${tmp_state}" || ! chmod 600 "${tmp_state}"; then
+    rm -f "${tmp_state}"
+    rm -rf "${tmp_dir}"
+    echo "WARNING: could not write the NVIDIA Xorg configuration state file."
+    return 0
+  fi
+
+  if ! mv -f "${tmp_conf}" "${_nvidia_340xx_xorg_conf}"; then
+    rm -f "${tmp_state}"
+    rm -rf "${tmp_dir}"
+    echo "WARNING: could not install the generated NVIDIA Xorg configuration."
+    return 0
+  fi
+
+  if ! mv -f "${tmp_state}" "${_nvidia_340xx_state_file}"; then
+    rm -f "${_nvidia_340xx_xorg_conf}" "${tmp_state}"
+    rm -rf "${tmp_dir}"
+    echo "WARNING: could not save the NVIDIA Xorg configuration state."
+    return 0
+  fi
+
+  rmdir "${tmp_dir}" 2>/dev/null || true
+  echo "Generated NVIDIA Xorg configuration for the single-NVIDIA-GPU system."
 }
 
 post_upgrade() {
@@ -115,7 +164,10 @@ post_install() {
 post_remove() {
   local saved_hash current_hash
 
-  if [[ -f "${_nvidia_340xx_xorg_conf}" && -f "${_nvidia_340xx_state_file}" ]]; then
+  if [[ -f "${_nvidia_340xx_xorg_conf}" && ! -s "${_nvidia_340xx_xorg_conf}" ]]; then
+    rm -f "${_nvidia_340xx_xorg_conf}"
+    echo "Removed the stale empty NVIDIA Xorg configuration."
+  elif [[ -f "${_nvidia_340xx_xorg_conf}" && -f "${_nvidia_340xx_state_file}" ]]; then
     IFS= read -r saved_hash < "${_nvidia_340xx_state_file}"
     current_hash=$(sha256sum "${_nvidia_340xx_xorg_conf}" 2>/dev/null | awk '{print $1}')
 
