@@ -13,9 +13,9 @@ the kernel supports it.
  kernel/nv-drm.c    |  3 +++
  2 files changed, 14 insertions(+)
 
-diff --git a/kernel/conftest.sh b/kernel/conftest.sh
---- a/kernel/conftest.sh
-+++ b/kernel/conftest.sh
+diff --git a/conftest.sh b/conftest.sh
+--- a/conftest.sh
++++ b/conftest.sh
 @@ -1452,6 +1452,16 @@
 
              compile_check_conftest "$CODE" "NV_FILE_OPERATIONS_HAS_COMPAT_IOCTL" "" "types"
@@ -33,9 +33,9 @@ diff --git a/kernel/conftest.sh b/kernel/conftest.sh
          ;;
 
          sg_init_table)
-diff --git a/kernel/nv-drm.c b/kernel/nv-drm.c
---- a/kernel/nv-drm.c
-+++ b/kernel/nv-drm.c
+diff --git a/nv-drm.c b/nv-drm.c
+--- a/nv-drm.c
++++ b/nv-drm.c
 @@ -506,6 +506,9 @@ static const struct file_operations nv_drm_fops = {
      .poll = drm_poll,
      .read = drm_read,
