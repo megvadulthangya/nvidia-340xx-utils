@@ -114,6 +114,7 @@ _debian_patches=(
     '340-procfs-next-compat.patch'
     '340-msr-rdmsrq-compat.patch'
     '340-workqueue-tracking.patch'
+    '340-backport-file_operations_fop_unsigned_offset_present.patch'
 )
 
 source=("https://us.download.nvidia.com/XFree86/Linux-x86_64/${pkgver}/${_pkg}.run"
@@ -134,7 +135,7 @@ sha256sums=('995d44fef587ff5284497a47a95d71adbee0c13020d615e940ac928f180f5b77'
             'fabc5529ff58ffdc274c809e6dec7db14926dfe3f0946daf1deba10a9710326e'
             'd8d1caa5d72c71c6430c2a0d9ce1a674787e9272ccce28b9d5898ca24e60a167'
             '0e54249a7754b668b436f0f7aa7e95fff68edbb12a93dbee4660e09a8c695f84'
-            'fe911103252ccdad62aa069b6c1d58ec10740b5ce363a6eddea14bddd980e237'
+            'eadb24d5544a90c09989c189ec369dede7766e31d920e587205ade2d64bbb147'
             '6169ef2f701e19ed91ea726999e95b71916c1ff9b5c7c9fa487f0b2ab14443ae'
             '9609bfed3a6070e810637ae1b100195ac139b0badba42bbc0f6c6426ddfba948'
             '5a18519bb8cbc560be65306b27e438471e427f8c6fc5233327038fc3c8293e10'
@@ -229,7 +230,8 @@ sha256sums=('995d44fef587ff5284497a47a95d71adbee0c13020d615e940ac928f180f5b77'
             '0ce6dd386a9fc1e8393b3f97c7b17cb9d1aab824ae7026d936738c3dae255fa3'
             'eb5ffb5e147b8177de411a7bc19785535e49a64724f502b410396555adcc1eac'
             '85de626e0e007b00bff41d14ac71d46c5f7652e4e960b1317cfe8c985858a50b'
-            '9d29dc428e4ba9c4bd1e2cf884e384c89ac749608b30fc8b81579bad3991ca6b')
+            '9d29dc428e4ba9c4bd1e2cf884e384c89ac749608b30fc8b81579bad3991ca6b'
+            '861db6453ed647b1cecfb21c73606ed331799aa360775a56bb6453e2e1552d19')
 
 # =============================================================================
 # SYMLINK GENERÁTOR – a .so SONAME-ekhez szükséges linkek létrehozása.
