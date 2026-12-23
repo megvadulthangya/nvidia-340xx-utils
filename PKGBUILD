@@ -131,7 +131,7 @@ source=("https://us.download.nvidia.com/XFree86/Linux-x86_64/${pkgver}/${_pkg}.r
 # Hash-ek: mind SKIP (9 fix fájl + 89 Debian patch = 98 db), hogy a gyakran
 # frissülő Debian patchek és helper fájlok ne okozzanak felesleges build-hibát.
 sha256sums=('995d44fef587ff5284497a47a95d71adbee0c13020d615e940ac928f180f5b77'
-            'c8eb98f91351945275a18ab6845ce80928c24c64c7cbc093210301ae53a5397e'
+            'fabc5529ff58ffdc274c809e6dec7db14926dfe3f0946daf1deba10a9710326e'
             'd8d1caa5d72c71c6430c2a0d9ce1a674787e9272ccce28b9d5898ca24e60a167'
             '0e54249a7754b668b436f0f7aa7e95fff68edbb12a93dbee4660e09a8c695f84'
             'fe911103252ccdad62aa069b6c1d58ec10740b5ce363a6eddea14bddd980e237'
