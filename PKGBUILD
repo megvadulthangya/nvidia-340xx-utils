@@ -13,7 +13,7 @@ pkgname=(
     'nvidia-340xx-dkms-debian-based'
 )
 pkgver=340.108
-pkgrel=3
+pkgrel=4
 arch=('x86_64')
 url="https://www.nvidia.com/"
 license=('custom')
