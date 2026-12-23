@@ -13,7 +13,7 @@ pkgname=(
     'nvidia-340xx-dkms-debian-based'
 )
 pkgver=340.108
-pkgrel=7
+pkgrel=8
 arch=('x86_64')
 url="https://www.nvidia.com/"
 license=('custom')
@@ -136,8 +136,8 @@ sha256sums=('995d44fef587ff5284497a47a95d71adbee0c13020d615e940ac928f180f5b77'
             '0e54249a7754b668b436f0f7aa7e95fff68edbb12a93dbee4660e09a8c695f84'
             'fe911103252ccdad62aa069b6c1d58ec10740b5ce363a6eddea14bddd980e237'
             '6169ef2f701e19ed91ea726999e95b71916c1ff9b5c7c9fa487f0b2ab14443ae'
-            'be99ff3def641bb900c2486cce96530394c5dc60548fc4642f19d3a4c784134d'
-            'cb3980feb97f8952b1b2c67009958e31ca412487b9a6cbfc5bacaf8d562c5034'
+            '9609bfed3a6070e810637ae1b100195ac139b0badba42bbc0f6c6426ddfba948'
+            '5a18519bb8cbc560be65306b27e438471e427f8c6fc5233327038fc3c8293e10'
             '942bb852968290c7e6dfc6b79c3fea8af19429a30c9bad4d433b890b13e0dd7d'
             '53db3bbf450dbacc6257194002535c5f8a6e6359d4c4fde5ec29603b2e085eb5'
             '36b5094922db3c925aa370ecc6fbd2d36980ff7147f64fadf81ac401503f5f1d'
