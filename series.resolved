@@ -89,3 +89,4 @@ fixup-warnings.patch
 340-procfs-next-compat.patch
 340-msr-rdmsrq-compat.patch
 340-workqueue-tracking.patch
+340-backport-file_operations_fop_unsigned_offset_present.patch

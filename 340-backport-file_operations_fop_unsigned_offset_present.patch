@@ -1,0 +1,50 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Gyöngyösi Gábor <gabor at gshoots dot hu>
+Subject: [PATCH] backport file_operations fop_unsigned_offset support
+
+Detect whether struct file_operations provides the fop_flags field
+and FOP_UNSIGNED_OFFSET flag.
+
+Set FOP_UNSIGNED_OFFSET on the NVIDIA DRM file operations when
+the kernel supports it.
+
+---
+ kernel/conftest.sh | 11 +++++++++++
+ kernel/nv-drm.c    |  3 +++
+ 2 files changed, 14 insertions(+)
+
+diff --git a/kernel/conftest.sh b/kernel/conftest.sh
+--- a/kernel/conftest.sh
++++ b/kernel/conftest.sh
+@@ -1452,6 +1452,16 @@
+
+             compile_check_conftest "$CODE" "NV_FILE_OPERATIONS_HAS_COMPAT_IOCTL" "" "types"
+
++            CODE="
++            #include <linux/fs.h>
++            int conftest_file_operations(void) {
++                struct file_operations fops = {
++                    .fop_flags = FOP_UNSIGNED_OFFSET,
++                };
++                return fops.fop_flags;
++            }"
++
++            compile_check_conftest "$CODE" "NV_FILE_OPERATIONS_FOP_UNSIGNED_OFFSET_PRESENT" "" "types"
+         ;;
+
+         sg_init_table)
+diff --git a/kernel/nv-drm.c b/kernel/nv-drm.c
+--- a/kernel/nv-drm.c
++++ b/kernel/nv-drm.c
+@@ -506,6 +506,9 @@ static const struct file_operations nv_drm_fops = {
+     .poll = drm_poll,
+     .read = drm_read,
+     .llseek = noop_llseek,
++#if defined(NV_FILE_OPERATIONS_FOP_UNSIGNED_OFFSET_PRESENT)
++    .fop_flags = FOP_UNSIGNED_OFFSET,
++#endif
+ };
+
+ static struct drm_driver nv_drm_driver = {
+-- 
+2.52.0
